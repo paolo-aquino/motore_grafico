@@ -25,6 +25,8 @@ $RECYCLE.BIN/
 *.suo
 *.userosscache
 *.sln.docstates
+*.sln
+*.workspace
 
 # Ignore build output directories
 client/x64/Debug/
