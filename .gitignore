@@ -26,6 +26,21 @@ $RECYCLE.BIN/
 *.userosscache
 *.sln.docstates
 
+# Ignore build output directories
+client/x64/Debug/
+client/x64/Release/
+engine/x64/Debug/
+engine/x64/Release/
+
+# Ignore build-related files
+*.exe
+*.ilk
+*.pdb
+*.idb
+*.obj
+*.tlog
+
+
 ## Build results
 [Dd]ebug*/
 [Rr]elease*/
