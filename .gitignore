@@ -16,6 +16,68 @@ $RECYCLE.BIN/
 
 # Ignore common IDEs and editors
 ##############################
+# Visual Studio
+##############################
+## User-specific files
+.vscode/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug*/
+[Rr]elease*/
+x64/
+x86/
+[Aa][Rr][Mm]*/
+[Aa][Rr][Mm]64*/
+bld/
+[Bb]uild*/
+[Bb]in/
+[Oo]bj/
+
+## Enable "RunCodeAnalysis" build property to avoid storing PDBs
+*.pdb
+
+## Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+## Templated project files
+*.t4
+*.t4log
+
+## SQL Server files
+*.mdf
+*.ldf
+
+## NuGet
+*.nupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Entity Framework
+*_MigrationHistory/
+
+## Windows image file caches
+*.iobj
+*.ipdb
+
+## Web and Azure-related files
+publish/
+*.publishsettings
+*.azurePubxml
+*.azurePubxml.user
+
+
+
 # Visual Studio Code
 .vscode/
 *.code-workspace
