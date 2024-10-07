@@ -17,6 +17,10 @@
    // C/C++:
    #include <iostream>
 
+	//GLM
+	#define GLM_ENABLE_EXPERIMENTAL
+	#include <glm/glm.hpp>
+	#include <glm/gtx/string_cast.hpp>
 
 
 //////////
@@ -44,5 +48,9 @@ int main(int argc, char *argv[])
 
    // Done:
    std::cout << "\n[application terminated]" << std::endl;
+
+   //vec3 print
+   glm::vec3 a(1.0f, 0.0f, 0.0f);
+   std::cout << glm::to_string(a) << std::endl;
    return 0;
 }
