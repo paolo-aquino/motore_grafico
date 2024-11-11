@@ -1,0 +1,281 @@
+# Ignore OS-specific files
+############################
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.Trash-*
+
+# Ignore common IDEs and editors
+##############################
+# Visual Studio
+##############################
+## User-specific files
+.vscode/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Ignore build output directories
+client/x64/Debug/
+client/x64/Release/
+engine/x64/Debug/
+engine/x64/Release/
+
+# Ignore build-related files
+*.exe
+*.ilk
+*.pdb
+*.idb
+*.obj
+*.tlog
+
+
+## Build results
+[Dd]ebug*/
+[Rr]elease*/
+x64/
+x86/
+[Aa][Rr][Mm]*/
+[Aa][Rr][Mm]64*/
+bld/
+[Bb]uild*/
+[Bb]in/
+[Oo]bj/
+
+## Enable "RunCodeAnalysis" build property to avoid storing PDBs
+*.pdb
+
+## Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+## Templated project files
+*.t4
+*.t4log
+
+## SQL Server files
+*.mdf
+*.ldf
+
+## NuGet
+*.nupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Entity Framework
+*_MigrationHistory/
+
+## Windows image file caches
+*.iobj
+*.ipdb
+
+## Web and Azure-related files
+publish/
+*.publishsettings
+*.azurePubxml
+*.azurePubxml.user
+
+
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains (IntelliJ, WebStorm, PyCharm, etc.)
+.idea/
+*.iml
+*.iws
+out/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/vcs.xml
+.idea/jsLibraryMappings.xml
+
+# Ignore logs, temp, and cache files
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/gradle.xml
+.idea/libraries/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Eclipse
+.project
+.classpath
+.cproject
+.settings/
+
+# Vim
+*.swp
+*.swo
+
+# Ignore Python-specific files
+##############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyp
+
+# Ignore virtual environments
+venv/
+env/
+.venv/
+
+# Ignore Node.js-specific files
+##############################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore Java-specific files
+##############################
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven files
+target/
+
+# Gradle files
+.gradle/
+build/
+
+# Ignore C/C++-specific files
+##############################
+*.o
+*.out
+*.a
+*.dSYM/
+*.so
+*.exe
+*.dll
+
+# Ignore logs and temporary files
+##############################
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.pid
+*.seed
+
+# Ignore compiled binary files (C#, Java, etc.)
+##############################
+bin/
+obj/
+
+# Ignore database files
+##############################
+*.sqlite
+*.db
+*.sql
+
+# Ignore environment/config files
+##############################
+.env
+.env.local
+.env.*.local
+
+# Ignore backup and temporary files
+##############################
+*.bak
+*.orig
+*.old
+
+# Ignore specific project build files
+##############################
+# Laravel (PHP framework)
+vendor/
+storage/
+.env
+
+# Ruby on Rails
+*.gem
+log/
+tmp/
+*.rbc
+.sass-cache/
+.rspec
+
+# JavaScript/React/Angular/Frontend
+dist/
+build/
+
+# Ignore Git-related files
+##############################
+*.lock
+*.idx
+*.pack
+.git/
+
+# Ignore Docker and container-related files
+##############################
+docker-compose.override.yml
+.docker/
+
+# Ignore coverage reports
+##############################
+coverage/
+*.lcov
+.nyc_output/
+
+# Ignore test logs and reports
+##############################
+test_output/
+junit-output/
+
+# Ignore IntelliJ project files
+##############################
+.idea/
+*.iml
+*.iws
+out/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/vcs.xml
+.idea/jsLibraryMappings.xml
+
+# Ignore logs, temp, and cache files
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/gradle.xml
+.idea/libraries/
+
+# Ignore Python Bytecode
+##############################
+__pycache__/
+*.py[cod]
+
+# Ignore temporary files created by build tools
+##############################
+*.log
+*.tmp
