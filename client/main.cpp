@@ -19,8 +19,8 @@
 
 	//GLM
 	#define GLM_ENABLE_EXPERIMENTAL
-	#include <glm/glm.hpp>
-	#include <glm/gtx/string_cast.hpp>
+	#include <glm\glm.hpp>
+	#include <glm\gtx/string_cast.hpp>
 
 
 //////////
