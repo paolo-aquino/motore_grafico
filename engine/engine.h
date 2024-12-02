@@ -2,7 +2,8 @@
  * @file		engine.h
  * @brief	Graphics engine main include file
  *
- * @author	Achille Peternier (C) SUPSI [achille.peternier@supsi.ch] << change this to your group members
+ * @author	Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author	Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
  */
 #pragma once
 

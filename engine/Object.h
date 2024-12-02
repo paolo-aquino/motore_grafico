@@ -17,17 +17,19 @@ public:  //
 ///////////
 
 	Object();
-	Object(std::string, unsigned int);
+	Object(std::string);
 
 	std::string getName(void);
 	void setName(std::string);
 	unsigned int getID(void);
-	void setID(unsigned int);
-	virtual glm::mat4 render(void);
+	
+	virtual glm::mat4 render(void) = 0;
 
 ///////////
 private: //
 ///////////
+	static unsigned int nextID;
+	static unsigned int getNextID();
 
 	std::string name;
 	unsigned int id;

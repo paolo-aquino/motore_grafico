@@ -23,7 +23,7 @@ public:  //
     Node();
     Node(glm::mat4, Node*);
 
-    glm::mat4 getLocalMatrix(void);//TODO perche sei arrabiato ??
+    glm::mat4 getLocalMatrix(void);
     void setLocalMatrix(glm::mat4);
 
     Node* getParent(void);
@@ -32,9 +32,10 @@ public:  //
     glm::mat4 getFinalMatrix(void);
 
     void addChild(Node*);
-    Node* getChild(unsigned int); //TODO da capire, da confrontare con findById
+    Node* getChildByIndex(unsigned int); //get child by index
     unsigned int getNumberOfChildren(void);
-    void removeChild(unsigned int);
+    void removeChildByIndex(unsigned int);
+    bool removeChildByID(unsigned int, bool onCascade=false);
 
     Node* findByID(unsigned int);
     Node* findByName(std::string);

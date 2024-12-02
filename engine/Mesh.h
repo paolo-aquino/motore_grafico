@@ -4,6 +4,5 @@
 class Mesh :
     public Node
 {
-    
+    public 
 };
-
