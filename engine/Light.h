@@ -48,7 +48,7 @@ private: //
 ///////////
 
 	static unsigned int nextNumber;
-	
+
 	unsigned int m_lightNumber;
 	
 	glm::vec4 m_ambient;
