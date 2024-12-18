@@ -3,13 +3,47 @@ AR = ar
 LD = g++
 WINDRES = windres
 
-INC = -I../engine -I../dependencies/glm/include
+INC = -I../engine -I../dependencies/glm/include 
 CFLAGS = -Wall -std=c++20 -fexceptions
 RCFLAGS = 
 RESINC = 
-LIBDIR = 
+LIBDIR = -L../engine/bin/Debug
 LIB = -lengine
-LDFLAGS = 
+LDFLAGS = -lgtest -lgtest_main -pthread
+
+OBJDIR_TEST = obj/Test
+OUT_TEST = bin/Test/tests
+
+SRC_TEST = ../engine/lightTest.cpp \
+           ../engine/materialTest.cpp \
+           ../engine/meshTest.cpp \
+           ../engine/nodeTest.cpp \
+           ../engine/textureTest.cpp
+
+OBJ_TEST = $(patsubst %.cpp, $(OBJDIR_TEST)/%.o, $(notdir $(SRC_TEST)))
+
+all: test
+
+clean: clean_test
+
+before_test: 
+	test -d bin/Test || mkdir -p bin/Test
+	test -d $(OBJDIR_TEST) || mkdir -p $(OBJDIR_TEST)
+
+test: before_test $(OBJ_TEST)
+	$(LD) -o $(OUT_TEST) $(OBJ_TEST) $(LDFLAGS)
+	./$(OUT_TEST) # Esegui i test dopo la build
+
+# Compilazione dei file di test
+$(OBJDIR_TEST)/%.o: ../engine/%.cpp
+	$(CXX) $(CFLAGS) $(INC) -c $< -o $@
+
+clean_test: 
+	rm -f $(OBJ_TEST) $(OUT_TEST)
+	rm -rf bin/Test
+	rm -rf $(OBJDIR_TEST)
+
+.PHONY: before_test clean_test
 
 INC_DEBUG = $(INC)
 CFLAGS_DEBUG = $(CFLAGS) -g -D_DEBUG

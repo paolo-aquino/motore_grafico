@@ -81,11 +81,16 @@
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="light.cpp" />
     <ClCompile Include="lightClass.cpp" />
+    <ClCompile Include="lightTest.cpp" />
     <ClCompile Include="material.cpp" />
+    <ClCompile Include="materialTest.cpp" />
     <ClCompile Include="mesh.cpp" />
+    <ClCompile Include="meshTest.cpp" />
     <ClCompile Include="node.cpp" />
+    <ClCompile Include="nodeTest.cpp" />
     <ClCompile Include="object.cpp" />
     <ClCompile Include="texture.cpp" />
+    <ClCompile Include="textureTest.cpp" />
     <ClCompile Include="vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
