@@ -7,45 +7,27 @@
  * @author      Alex Petralli
  */
 
-#include "Camera.h"
-#include <glm/gtc/matrix_transform.hpp> // For glm::lookAt
+#include "engine.h"
 
- // Constructor
-Camera::Camera()
-    : m_projectMatrix(glm::mat4(1.0f)),       
-    m_upVector(glm::vec3(0.0f, 1.0f, 0.0f)) 
-{}
-Camera::Camera(glm::mat4 projectionMatrix, glm::vec3 upVector)
-    : m_projectMatrix(projectionMatrix),
-    m_upVector(upVector)
-{}
+ENG_API Eng::Camera::Camera(std::string name) : Eng::Node::Node{ name } {}
+ENG_API Eng::Camera::~Camera(void) {}
 
-// Getter and Setter
-glm::mat4 Camera::getProjectionMatrix(void) {
-    return m_projectMatrix;
+ENG_API glm::mat4 Eng::Camera::getViewMatrix(void) const {
+	return glm::inverse(getFinalMatrix());
 }
-void Camera::setProjectionMatrix(glm::mat4 projectionMatrix) {
-    m_projectMatrix = projectionMatrix;
+ENG_API glm::mat4 Eng::Camera::lookAt(const glm::vec3& center, const glm::vec3& up) const {
+	glm::vec3 eye{ glm::vec3{getFinalMatrix()[3]} };
+	return glm::lookAt(eye, center, up);
 }
 
-// LookAt method
-void Camera::lookAt(void) {
-    //TODO TO CHECK IF IS RIGHT
-    glm::vec3 eye = glm::vec3(0.0f, 0.0f, 5.0f);   // Camera position
-    glm::vec3 center = glm::vec3(0.0f, 0.0f, 0.0f); // Target position
+ENG_API glm::mat4 Eng::Camera::getInverseMatrix(void) const {
+	return glm::inverse(getLocalMatrix());
+}
+ENG_API void Eng::Camera::setUserLocalMatrix(float x, float y, float z, float rx, float ry, float rz) {
+	glm::mat4 local{ glm::translate(glm::mat4{1.0f}, glm::vec3{x, y, z}) };
+	local = glm::rotate(local, glm::radians(rx), glm::vec3{ 1.0f, 0.0f, 0.0f });
+	local = glm::rotate(local, glm::radians(ry), glm::vec3{ 0.0f, 1.0f, 0.0f });
+	local = glm::rotate(local, glm::radians(rz), glm::vec3{ 0.0f, 0.0f, 1.0f });
 
-    // Compute the view matrix using glm::lookAt
-    glm::mat4 viewMatrix = glm::lookAt(eye, center, m_upVector);
-
-    // Combine the projection and view matrices
-    m_projectMatrix = m_projectMatrix * viewMatrix;
-
-    // Debug print
-    std::cout << "View Matrix:\n";
-    for (int i = 0; i < 4; ++i) {
-        for (int j = 0; j < 4; ++j) {
-            std::cout << viewMatrix[i][j] << " ";
-        }
-        std::cout << "\n";
-    }
+	setLocalMatrix(local);
 }

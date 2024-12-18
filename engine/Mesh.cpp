@@ -1,70 +1,49 @@
-#include "Mesh.h"
-#include "Node.h"
-#include "Material.h"
-#include "Texture.h"
-#include "Vertex.h"
+#include "engine.h"
 
-// FreeGLUT:   
-#include <GL/freeglut.h>
+ENG_API Eng::Mesh::Mesh(std::string name, Eng::Material material) : Eng::Node::Node{name},
+	m_material{ material } {}
+ENG_API Eng::Mesh::~Mesh() {}
 
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
-
-
-
-
-// Constructor
-Mesh::Mesh() : material(nullptr), texture(nullptr) {}
-
-Mesh::Mesh(Material *material, Texture *texture) : material(material), texture(texture) {}
-
-//Getter and Setter
-
-Material* Mesh::getMaterial() const {
-    return material;
-}
-void Mesh::setMaterial(Material* newMaterial) {//TODO: check if we need to destroi material, or if its shared
-    material = newMaterial; 
+ENG_API void Eng::Mesh::addVertex(Eng::Vertex* v, unsigned int lod) {
+    if (m_vertices.size() <= lod) {
+        std::vector<Vertex*> tempVec;
+        tempVec.push_back(v);
+        m_vertices.push_back(tempVec);
+    }
+    else
+        m_vertices.at(lod).push_back(v);
 }
 
-void Mesh::renderShadowMesh(glm::mat4 mat) {
-    }
+ENG_API std::vector<Eng::Vertex*> Eng::Mesh::getVertices(unsigned int lod) const {
+    return m_vertices.at(lod);
+}
 
-glm::mat4 render() {
-    if (material) {
-        // material->bind();
-    }
-    if (texture) {
-        // texture->bind();
-    }
+ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* ptr) {
+
+    m_material.render(matrix, ptr);
+    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
+    glFrontFace(GL_CCW);
     glBegin(GL_TRIANGLES);
-    for (GLuint index : cubeIndices) {
-        Vertex& v = cubeVertices[index];
-        glNormal3f(v.normalVector.x, v.normalVector.y, v.normalVector.nz); // Set normal
-        glVertex3f(v.x, v.y, v.z);   // Set vertex
+
+    for (Vertex* v : m_vertices.at(m_lod)) {
+        glColor4fv(glm::value_ptr(getColorBasedOnID(getID())));
+        glNormal3fv(glm::value_ptr(v->getNormal() * getScale()));
+        glTexCoord2fv(glm::value_ptr(v->getTextureCoordinates() * getScale()));
+        glVertex3fv(glm::value_ptr(v->getPosition() * getScale()));
     }
     glEnd();
+    return true;
 }
 
-#pragma region  vertex handling
-
-// Add a vertex to the mesh
-void Mesh::addVertex(const Vertex& v) {
-    vertex.push_back(v);
+ENG_API Eng::Material* Eng::Mesh::getMaterial(void) const {
+    return &m_material;
 }
 
-// Get the vertex at a specific index
-Vertex Mesh::getVertex(unsigned int index) const {
-    if (index < vertex.size()) {
-        return vertex[index];
-    }
-    throw std::out_of_range("Vertex index out of bounds");
+ENG_API glm::vec4 Eng::Mesh::getColorBasedOnID(unsigned int id)
+{
+    float r = (float)((id >> 16) & 0xFF) / 255.0f;
+    float g = (float)((id >> 8) & 0xFF) / 255.0f;
+    float b = (float)((id >> 0) & 0xFF) / 255.0f;
+    glm::vec4 color = glm::vec4(r, g, b, 1.0f);
+    return color;
 }
-
-// Clear all vertices
-void Mesh::clearVertices() {
-    vertex.clear();
-}
-#pragma endregion
-

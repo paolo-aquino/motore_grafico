@@ -6,30 +6,58 @@
  * @author	Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
  * @author	Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
  */
+
 #pragma once
 
-#include "Node.h"
-#include <iostream>
-#include <glm/glm.hpp>
-class Light :
-    public Node
+class ENG_API Light : public Eng::Node
 {
 ///////////
 public:  //
 ///////////
 
-    Light();
-    Light(glm::vec3, bool);
+	Light(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	~Light(void);
 
-    glm::vec3 getColor(void);
-    void setColor(glm::vec3);
+	unsigned int getLightNumber(void) const;
 
-    void toggleLight(void);
-    bool isEnable(void);
+	glm::vec4 getPosition(void) const;
+	void setPosition(glm::vec4);
+	void setFinalPosition(void);
+
+	float getConstantAttenuation(void) const;
+	void setConstantAttenuation(float);
+	
+	float getLinearAttenuation(void) const;
+	void setLinearAttenuation(float);
+
+	float getQuadraticAttenuation(void) const;
+	void setQuadraticAttenuation(float);
+
+	void setIntensity(float);
+
+	static unsigned int getNextLightNumber(void);
+
+	virtual bool render(glm::mat4, void*) override;
+
+	virtual void setLocalMatrix(glm::mat4) override;
+
+	static int test(void);
 
 ///////////
 private: //
 ///////////
-    glm::vec3 m_color;
-    bool m_enable;
+
+	static unsigned int nextNumber;
+	
+	unsigned int m_lightNumber;
+	
+	glm::vec4 m_ambient;
+	glm::vec4 m_diffuse;
+	glm::vec4 m_specular;
+	glm::vec4 m_position;
+
+	float m_constantAttenuation;
+	float m_linearAttenuation;
+	float m_quadraticAttenuation;
+	float m_intensity;
 };

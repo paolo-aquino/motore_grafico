@@ -1,91 +1,76 @@
-#include "Node.h"
+#include "engine.h"
 
-//Constructors
-Node::Node() : Object(), m_localMatrix(glm::mat4(1.0f)), m_node(nullptr) {}
-Node::Node(glm::mat4 localMatrix, Node* parent)
-    : Object(), m_localMatrix(localMatrix), m_node(parent) {}
 
-//Getter and Setter
-glm::mat4 Node::getLocalMatrix(void) {
-    return m_localMatrix;
+ENG_API Eng::Node::Node(std::string name) : Eng::Object::Object{ name }, m_parent{ nullptr }, m_localMatrix{ glm::mat4{ 1.0f } }, m_scale{ 1.0f } {}
+ENG_API Eng::Node::~Node() {}
+
+ENG_API Eng::Node* Eng::Node::getParent(void) const {
+    return m_parent;
+}
+ENG_API void Eng::Node::setParent(Eng::Node* parent) {
+    m_parent = parent;
 }
 
-void Node::setLocalMatrix(glm::mat4 localMatrix) {
+ENG_API glm::mat4 Eng::Node::getLocalMatrix(void) const {
+    return m_localMatrix;
+}
+ENG_API void Eng::Node::setLocalMatrix(glm::mat4 localMatrix) {
     m_localMatrix = localMatrix;
 }
 
-Node* Node::getParent(void) {
-    return m_node;
+ENG_API bool Eng::Node::addChild(Eng::Node* child) {
+    if (!child)
+        return false;
+    
+    child->setParent(this);
+    m_children.push_back(child);
+    
+    return true;
 }
+ENG_API bool Eng::Node::removeChild(Eng::Node* child) {
+    auto found = std::find(m_children.begin(), m_children.end(), child);
 
-void Node::setParent(Node* parent) {
-    m_node = parent;
-}
-
-glm::mat4 Node::getFinalMatrix(void) {
-    if (m_node) {
-        // Combine the parent's final matrix with the local matrix
-        return m_node->getFinalMatrix() * m_localMatrix;
+    if ( found != m_children.end() ) {
+        m_children.erase(found);
+        return true;
     }
-    return m_localMatrix;
-}
 
-//Cildren Node
-void Node::addChild(Node* child) {
-    if (child) {
-        child->setParent(this);
-        m_children.push_back(child);
-    }
+    return false;
 }
+ENG_API Eng::Node* Eng::Node::getChildAt(unsigned int index) const {
+    if (m_children.empty() || index >= m_children.size())
+        return nullptr;
 
-Node* Node::getChildByIndex(unsigned int index) {
-    if (index < m_children.size()) {
-        return m_children.at(index);
-    }
-    return nullptr;
+    return m_children.at(index);
 }
-
-unsigned int Node::getNumberOfChildren(void) {
+ENG_API std::vector<Eng::Node*> Eng::Node::getChildren(void) const {
+    return m_children;
+}
+ENG_API unsigned int Eng::Node::getNumberOfChildren(void) const {
     return m_children.size();
 }
 
-void Node::removeChildByIndex(unsigned int index) {
-    if (index < m_children.size()) {
-        Node* child = m_children.at(index);
-        m_children.erase(m_children.begin() + index);
-        delete child;
-    }
+ENG_API glm::vec3 Eng::Node::getWorldPosition(void) const {
+    return glm::vec3(getFinalMatrix()[3]);
+}
+ENG_API void Eng::Node::setWorldPosition(glm::vec3 position) {
+    m_localMatrix[3] = glm::vec4{ position, 1.0f };
 }
 
-bool Node::removeChildByID(unsigned int id, bool onCascade=false) {
-    for (unsigned int i = 0; i < m_children.size(); ++i) {
-        Node* child = m_children.at(i);
-        if (child->getID() == id) {
-            m_children.erase(m_children.begin() + i);
-            delete child;
-            return true;
-        }
-        else if (onCascade) {
-            child->removeChildByID(id, true);
-        }
+ENG_API float Eng::Node::getScale(void) const {
+    return m_scale;
+}
+ENG_API void Eng::Node::setScale(float scale) {
+    m_scale = scale;
+}
+
+ENG_API glm::mat4 Eng::Node::getFinalMatrix(void) const {
+    if (m_parent) {
+        return m_parent->getFinalMatrix() * m_localMatrix;
     }
+
+    return m_localMatrix;
+}
+ENG_API bool Eng::Node::render(glm::mat4 matrix, void* data) {
     return false;
 }
-
-Node* Node::findByID(unsigned int id) {
-    if (getID() == id) {
-        return this;
-    }
-    for (Node* child : m_children) {
-        Node* result = child->findByID(id);
-        if (result) {
-            return result;
-        }
-    }
-    return nullptr;
-}
-
-Node* findByName(std::string) {
-
-}
-

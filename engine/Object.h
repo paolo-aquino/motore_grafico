@@ -6,31 +6,58 @@
  * @author	Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
  * @author	Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
  */
+
 #pragma once
 
-#include <iostream>
-#include <glm/glm.hpp>
-class Object
+
+class ENG_API Object
 {
 ///////////
 public:  //
 ///////////
 
-	Object();
 	Object(std::string);
+	virtual ~Object() = default;
 
-	std::string getName(void);
+	/**
+	 * @brief Get the name of the object.
+	 * @return The name of the object.
+	 */
+	std::string getName(void) const;
+
+	/**
+	 * @brief Set the ID of the object.
+	 * @param id The new ID for the object.
+	 */
 	void setName(std::string);
-	unsigned int getID(void);
+
+	/**
+     * @brief Get the ID of the object.
+	 * @return The ID of the object.
+	 */
+	unsigned int getID(void) const;
 	
-	virtual glm::mat4 render(void) = 0;
+	/**
+	 * @brief Render function for the object.
+	 *
+	 * This function is a pure virtual function that must be implemented by derived classes.
+	 *
+	 * @param transform The transformation matrix for rendering the object.
+	 * @param data Additional data for rendering (optional).
+	 * @return A boolean indicating the success of the rendering operation.
+	 */
+	virtual bool render(glm::mat4 transform, void* data) = 0;
 
 ///////////
 private: //
 ///////////
+
+	/**
+	 * @brief ID counter to assign unique id
+	 */
 	static unsigned int nextID;
 	static unsigned int getNextID();
 
-	std::string name;
-	unsigned int id;
+	std::string m_name;
+	unsigned int m_id;
 };

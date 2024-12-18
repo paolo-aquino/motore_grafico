@@ -5,16 +5,37 @@
  * @author	Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
  * @author	Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
  */
+
 #pragma once
 
 
  
-//////////////
-// #INCLUDE //
-//////////////
+ //////////////
+ // #INCLUDE //
+ //////////////
 
-   // C/C++:         
-   #include <memory> 
+   // C/C++:
+   
+    #define GLM_ENABLE_EXPERIMENTAL
+    #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
+    #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
+
+    #include <iostream>
+    #include <memory> 
+    #include <vector>
+    #include <string>
+    #include "glm/glm.hpp"
+    #include <glm/gtc/type_ptr.hpp>
+    #include <glm/gtc/matrix_transform.hpp>
+    #include <glm/gtx/string_cast.hpp>
+    #include <GL/freeglut.h>
+    #include <FreeImage.h>
+    #include <fstream>
+    #include <sstream>
+
+
+
+    
 
 
 
@@ -53,11 +74,22 @@
 
 namespace Eng {
 
+ //////////////
+ // #INCLUDE //
+ //////////////   
+
+#include "camera.h"
+#include "light.h"
+#include "material.h"
+#include "mesh.h"
+#include "node.h"
+#include "object.h"
+#include "texture.h"
+#include "vertex.h"
 
 
-//////////////
-// #INCLUDE //
-//////////////   
+
+
 
    // You can subinclude here other headers of your engine...
 

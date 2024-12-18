@@ -6,29 +6,23 @@
  * @author	Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
  * @author	Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
  */
+
 #pragma once
 
-#include "Node.h"
-#include <iostream>
-#include <glm/glm.hpp>
-
-class Camera :
-    public Node
+class ENG_API Camera : public Eng::Node
 {
 ///////////
 public:  //
 ///////////
 
-    Camera();
-    Camera(glm::mat4, glm::vec3);
+    Camera(std::string);
+    virtual ~Camera(void);
     
-    glm::mat4 getProjectionMatrix(void);
-    void setProjectionMatrix(glm::mat4);
-    void lookAt(void); //TODO da rivedere
+    virtual glm::mat4 getProjectionMatrix(void) const = 0;
+    
+    glm::mat4 getViewMatrix(void) const;
+    glm::mat4 lookAt(const glm::vec3&, const glm::vec3& = glm::vec3{0,1,0}) const;
 
-///////////
-private: //
-///////////
-    glm::mat4 m_projectMatrix;
-    glm::vec3 m_upVector;
+    glm::mat4 getInverseMatrix(void) const;
+    void setUserLocalMatrix(float, float, float, float, float, float);
 };

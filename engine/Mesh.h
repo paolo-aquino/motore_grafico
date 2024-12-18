@@ -1,29 +1,27 @@
 #pragma once
 
-#include "Node.h"
-#include "Material.h"
-#include "Texture.h"
-#include"Vertex.h"
-class Mesh :
-    public Node
+
+class ENG_API Mesh : public Eng::Node
 {
 public:
-    Mesh();
-    Mesh(Material* material, Texture* texture);
-    Material* getMaterial() const;
 
-    void setMaterial(Material* material);
-    void renderShadowMesh(glm::mat4 mat);
-    glm::mat4 render();
+    Mesh(std::string, Eng::Material);
+    ~Mesh();
+
+    void addVertex(Eng::Vertex*, unsigned int);
+    std::vector<Eng::Vertex*> getVertices(unsigned int) const;
+
+    virtual bool render(glm::mat4, void*) override;
+
+    Eng::Material* getMaterial(void) const;
     
-    void addVertex(const Vertex& v);
-    Vertex getVertex(unsigned int index) const;
-    void clearVertices();
+    glm::vec4 getColorBasedOnID(unsigned int);
 
+    static int test(void);
 
 private:
-    Material *material;
-    Texture *texture;
-    std::vector<Vertex> vertex;
-    
+
+    unsigned int m_lod;
+    Eng::Material m_material;
+    std::vector<std::vector<Eng::Vertex*>> m_vertices;
 };

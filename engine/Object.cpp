@@ -6,24 +6,23 @@
  * @author      Alex Petralli
  */
 
-#include "Object.h"
-unsigned int Object::nextID{ 1 };
-unsigned int Object::getNextID() {
+#include "engine.h"
+
+ENG_API Eng::Object::Object(std::string name) : m_name{ name }, m_id{getNextID()} {}
+
+ENG_API unsigned int Eng::Object::nextID{1};
+ENG_API unsigned int Eng::Object::getNextID() {
     return nextID++;
 }
 
-//Constructors
-Object::Object() : name("Unnamed"), id(Object::getID()) {}
-Object::Object(std::string name) : name(name), id(Object::getID()) {}
-
 //Getter and Setter
-unsigned int Object::getID(void) {
-    return id;
-}
-std::string Object::getName(void) {
-    return name;
+ENG_API unsigned int Eng::Object::getID(void) const {
+    return m_id;
 }
 
-void Object::setName(std::string newName) {
-    name = newName;
+ENG_API std::string Eng::Object::getName(void) const {
+    return m_name;
+}
+ENG_API void Eng::Object::setName(std::string name) {
+    m_name = name;
 }
