@@ -14,6 +14,7 @@
 
    // Main include:
    #include "engine.h"
+   #include <algorithm>
    
    // C/C++:
    #include <iostream>   
@@ -51,7 +52,7 @@ struct Eng::Base::Reserved
 /**
  * Constructor.
  */
-ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
+ENG_API Eng::Base::Base() : m_reserved(std::make_unique<Eng::Base::Reserved>())
 {  
 #ifdef _DEBUG   
    std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
@@ -91,17 +92,22 @@ Eng::Base ENG_API &Eng::Base::getInstance()
 bool ENG_API Eng::Base::init()
 {
    // Already initialized?
-   if (reserved->initFlag)
+   if (m_reserved->initFlag)
    {
       std::cout << "ERROR: engine already initialized" << std::endl;
       return false;
    }
 
-   // Here you can initialize most of the graphics engine's dependencies and default settings...
+   if (!initOpenGL()) {
+       std::cout << "ERROR: failed to initialize OpenGL" << std::endl;
+       return false;
+   }
+
+   registerCallBacks();
    
    // Done:
    std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
-   reserved->initFlag = true;
+   m_reserved->initFlag = true;
    return true;
 }
 
@@ -114,16 +120,46 @@ bool ENG_API Eng::Base::init()
 bool ENG_API Eng::Base::free()
 {
    // Not initialized?
-   if (!reserved->initFlag)
+   if (!m_reserved->initFlag)
    {
       std::cout << "ERROR: engine not initialized" << std::endl;
       return false;
    }
 
-   // Here you can properly dispose of any allocated resource (including third-party dependencies)...
+   freeOpenGL();
 
    // Done:
    std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
-   reserved->initFlag = false;
+   m_reserved->initFlag = false;
    return true;
+}
+
+ENG_API bool Eng::Base::initOpenGL() {
+
+    int argc = 1;
+    char* argv[] = { (char*)"engine" };
+
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH);
+    m_windowID = glutCreateWindow("Graphics Engine");
+
+    if (!glutGetWindow()) {
+        std::cout << "ERROR: Failed to create OpenGL context" << std::endl;
+        return false;
+    }
+
+    glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_LIGHTING);
+
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+
+    std::cout << "OpenGL context initialized successfully" << std::endl;
+
+    std::cout << "OpenGL context" << std::endl;
+    std::cout << "  version   . . . : " << glGetString(GL_VERSION) << std::endl;
+    std::cout << "  vendor    . . . : " << glGetString(GL_VENDOR) << std::endl;
+    std::cout << "  renderer  . . . : " << glGetString(GL_RENDERER) << std::endl;
+
+    return true;
 }

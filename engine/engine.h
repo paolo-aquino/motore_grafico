@@ -32,6 +32,8 @@
     #include <FreeImage.h>
     #include <fstream>
     #include <sstream>
+    #include <stack>
+    #include <unordered_map>
 
 
 
@@ -122,6 +124,14 @@ public: //
    bool init();
    bool free();   
 
+   void renderScene();
+   void loadScene(const std::string&);
+
+   void setActiveCamera(std::shared_ptr<Eng::Camera>);
+   std::shared_ptr<Eng::Camera> getActiveCamera(void) const;
+
+   void run(void);
+   void requestExit(void);
 
 ///////////
 private: //
@@ -129,10 +139,25 @@ private: //
 
    // Reserved:
    struct Reserved;
-   std::unique_ptr<Reserved> reserved;
+   std::unique_ptr<Reserved> m_reserved;
 
    // Const/dest:
    Base();
+   ~Base();
+
+   bool initOpenGL();
+   void freeOpenGL();
+   void registerCallBacks() const;
+   void calculateFPS();
+
+   std::shared_ptr<Eng::Camera> m_activeCamera;
+
+   bool m_exitFlag;
+   int m_windowID;
+
+   int m_frameCount;
+   float m_fps;
+   float m_lastFpsUpdateTime;
 };
 
 }; // end of namespace Eng::
