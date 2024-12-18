@@ -4,9 +4,7 @@ ENG_API Eng::Light::Light(const std::string name, const unsigned int lightNumber
 	: Eng::Node::Node{ name }, m_lightNumber{ lightNumber }, m_ambient{ ambient }, m_diffuse{ diffuse }, m_specular{ specular },
 	m_position{ 0.0f, 0.0f, 0.0f, 1.0f }, m_constantAttenuation{ 1.0f }, m_linearAttenuation{ 0.0f }, m_quadraticAttenuation{ 0.0f },
 	m_intensity{ 7.0f } {
-	glEnable(GL_LIGHTING);
 	glEnable(m_lightNumber);
-	glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
 }
 ENG_API Eng::Light::~Light(void) {
 	Eng::Light::nextNumber--;

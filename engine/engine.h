@@ -32,10 +32,8 @@
     #include <FreeImage.h>
     #include <fstream>
     #include <sstream>
-
-
-
-    
+    #include <stack>
+    #include <unordered_map>
 
 
 
@@ -88,12 +86,11 @@ namespace Eng {
 #include "vertex.h"
 
 
-
-
-
-   // You can subinclude here other headers of your engine...
-
-
+    void displayCallback();
+    void reshapeCallback(int, int);
+    void keyboardCallback(unsigned char, int, int);
+    void specialCallback(int, int, int);
+    void closeCallback();
 
 ///////////////////////
 // MAIN ENGINE CLASS //
@@ -122,6 +119,14 @@ public: //
    bool init();
    bool free();   
 
+   void renderScene();
+   void loadScene(const std::string&);
+
+   void setActiveCamera(Eng::Camera*);
+   Eng::Camera* getActiveCamera(void) const;
+
+   void run(void);
+   void requestExit(void);
 
 ///////////
 private: //
@@ -129,10 +134,28 @@ private: //
 
    // Reserved:
    struct Reserved;
-   std::unique_ptr<Reserved> reserved;
+   std::unique_ptr<Reserved> m_reserved;
 
    // Const/dest:
    Base();
+   ~Base();
+
+   bool initOpenGL();
+   void freeOpenGL();
+   void registerCallBacks() const;
+   void calculateFPS();
+
+   Eng::Node* m_rootNode;
+   void traverseAndAddToRenderList(const Node* node);
+
+   Eng::Camera* m_activeCamera;
+
+   bool m_exitFlag;
+   int m_windowID;
+
+   int m_frameCount;
+   float m_fps;
+   float m_lastFpsUpdateTime;
 };
 
 }; // end of namespace Eng::
