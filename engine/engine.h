@@ -37,10 +37,6 @@
 
 
 
-    
-
-
-
 /////////////
 // VERSION //
 /////////////
@@ -90,12 +86,11 @@ namespace Eng {
 #include "vertex.h"
 
 
-
-
-
-   // You can subinclude here other headers of your engine...
-
-
+    void displayCallback();
+    void reshapeCallback(int, int);
+    void keyboardCallback(unsigned char, int, int);
+    void specialCallback(int, int, int);
+    void closeCallback();
 
 ///////////////////////
 // MAIN ENGINE CLASS //
@@ -127,8 +122,8 @@ public: //
    void renderScene();
    void loadScene(const std::string&);
 
-   void setActiveCamera(std::shared_ptr<Eng::Camera>);
-   std::shared_ptr<Eng::Camera> getActiveCamera(void) const;
+   void setActiveCamera(Eng::Camera*);
+   Eng::Camera* getActiveCamera(void) const;
 
    void run(void);
    void requestExit(void);
@@ -150,7 +145,10 @@ private: //
    void registerCallBacks() const;
    void calculateFPS();
 
-   std::shared_ptr<Eng::Camera> m_activeCamera;
+   Eng::Node* m_rootNode;
+   void traverseAndAddToRenderList(const Node* node);
+
+   Eng::Camera* m_activeCamera;
 
    bool m_exitFlag;
    int m_windowID;

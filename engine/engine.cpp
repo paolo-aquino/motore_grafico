@@ -134,6 +134,7 @@ bool ENG_API Eng::Base::free()
    return true;
 }
 
+
 ENG_API bool Eng::Base::initOpenGL() {
 
     int argc = 1;
@@ -163,3 +164,206 @@ ENG_API bool Eng::Base::initOpenGL() {
 
     return true;
 }
+
+ENG_API void Eng::Base::freeOpenGL() {
+    glutDestroyWindow(glutGetWindow());
+    std::cout << "OpenGL context destroyed" << std::endl;
+}
+
+ENG_API void Eng::Base::setActiveCamera(Eng::Camera* camera) {
+    m_activeCamera = camera;
+}
+
+ENG_API Eng::Camera* Eng::Base::getActiveCamera() const {
+    return m_activeCamera;
+}
+
+ENG_API void Eng::Base::renderScene() {
+    if (!m_activeCamera) {
+        std::cerr << "ERROR: No active camera set for rendering" << std::endl;
+        return;
+    }
+
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glm::mat4 viewMatrix = m_activeCamera->getFinalMatrix();
+
+    glm::mat4 projectionMatrix = m_activeCamera->getProjectionMatrix();
+
+    calculateFPS();
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadMatrixf(glm::value_ptr(projectionMatrix));
+    glMatrixMode(GL_MODELVIEW);
+
+    //TODO CLEAR LIST
+
+    traverseAndAddToRenderList(m_rootNode);
+
+    //TODO RENDER ALL NODES
+
+    glutSwapBuffers();
+}
+
+ENG_API void Eng::Base::calculateFPS() {
+    m_frameCount++;
+    float currentTime = glutGet(GLUT_ELAPSED_TIME) / 1000.0f;
+    float elapsed = currentTime - m_lastFpsUpdateTime;
+
+    if (elapsed >= 1.0f) {
+        m_fps = m_frameCount / elapsed;
+        m_frameCount = 0;
+        m_lastFpsUpdateTime = currentTime;
+    }
+
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0, glutGet(GLUT_WINDOW_WIDTH), 0, glutGet(GLUT_WINDOW_HEIGHT), -1, 1);
+
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    glDisable(GL_LIGHTING);
+    glDisable(GL_DEPTH_TEST);
+
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glRasterPos2i(10, glutGet(GLUT_WINDOW_HEIGHT) - 20);
+    std::string fpsText = "FPS: " + std::to_string(static_cast<int>(m_fps));
+    for (char c : fpsText) {
+        glutBitmapCharacter(GLUT_BITMAP_HELVETICA_12, c);
+    }
+
+    glEnable(GL_LIGHTING);
+    glEnable(GL_DEPTH_TEST);
+
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+    glPopMatrix();
+}
+
+ENG_API void Eng::Base::traverseAndAddToRenderList(const Node* node) {
+    glm::mat4 worldCoordinates = node->getFinalMatrix();
+
+    //TODO add node to render list
+
+    for (const auto& child : node->getChildren()) {
+        traverseAndAddToRenderList(child);
+    }
+}
+
+ENG_API void Eng::Base::requestExit() {
+    m_exitFlag = true;
+}
+
+ENG_API void Eng::Base::run() {
+    glutMainLoop();
+}
+
+ENG_API void Eng::Base::loadScene(const std::string& fileName) {
+    //TODO ovoreader
+
+    std::cout << "Printing scene " << fileName << std::endl;
+
+    //TODO render graph
+}
+
+ENG_API void Eng::Base::registerCallBacks() const {
+    glutDisplayFunc(displayCallback);
+    glutReshapeFunc(reshapeCallback);
+    glutKeyboardFunc(keyboardCallback);
+    glutSpecialFunc(specialCallback);
+    glutCloseFunc(closeCallback);
+
+    glutIdleFunc([]() {
+        glutPostRedisplay();
+        });
+}
+
+void Eng::displayCallback() {
+    auto& engine = Eng::Base::getInstance();
+
+    engine.renderScene();
+}
+
+void Eng::reshapeCallback(int width, int height) {
+    std::cout << "[reshape func invoked]" << std::endl;
+
+    if (height == 0)
+        height = 1;
+
+    float aspectRatio = static_cast<float>(width) / height;
+
+    glViewport(0, 0, width, height);
+
+    auto& engine = Eng::Base::getInstance();
+    auto activeCamera = engine.getActiveCamera();
+
+    if (activeCamera) {
+        //TODO DA COMPLETARE
+        glm::mat4 projection = activeCamera->getProjectionMatrix();
+        glMatrixMode(GL_PROJECTION);
+        glLoadMatrixf(glm::value_ptr(projection));
+        glMatrixMode(GL_MODELVIEW);
+    }
+    else {
+        std::cout << "ERROR: No active camera available" << std::endl;
+    }
+}
+
+void Eng::keyboardCallback(unsigned char key, int x, int y) {
+    auto& engine = Eng::Base::getInstance();
+    static bool wireframe = false;
+
+    switch (key) {
+    case 27:
+        engine.requestExit();
+        glutLeaveMainLoop();
+        break;
+
+    case 'w':
+        wireframe = !wireframe;
+        glPolygonMode(GL_FRONT_AND_BACK, wireframe ? GL_LINE : GL_FILL);
+        break;
+
+    default:
+        std::cout << "Unhandled key: " << key << std::endl;
+    }
+
+    glutPostRedisplay();
+}
+
+void Eng::specialCallback(int key, int x, int y) {
+    const float rotationSpeed = 1.0f;
+    auto& engine = Eng::Base::getInstance();
+
+    switch (key) {
+    case GLUT_KEY_UP:
+        std::cout << "Up key pressed" << std::endl;
+        break;
+
+    case GLUT_KEY_DOWN:
+        std::cout << "Down key pressed" << std::endl;
+        break;
+
+    case GLUT_KEY_LEFT:
+        std::cout << "Left key pressed" << std::endl;
+        break;
+
+    case GLUT_KEY_RIGHT:
+        std::cout << "Right key pressed" << std::endl;
+        break;
+
+    default:
+        std::cout << "Unhandled special key: " << key << std::endl;
+    }
+
+    glutPostRedisplay();
+}
+
+void Eng::closeCallback() {
+    std::cout << "[close func invoked]" << std::endl;
+}
+
