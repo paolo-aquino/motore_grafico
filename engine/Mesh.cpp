@@ -18,10 +18,10 @@ ENG_API std::vector<Eng::Vertex*> Eng::Mesh::getVertices(unsigned int lod) const
     return m_vertices.at(lod);
 }
 
-ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* ptr) {
+ENG_API bool Eng::Mesh::render() {
 
-    m_material.render(matrix, ptr);
-    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
+    m_material.render(); //render material, that render texture
+    //glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix())); //DONE OUTSIDE THE RENDER METHOD
     glFrontFace(GL_CCW);
     glBegin(GL_TRIANGLES);
 

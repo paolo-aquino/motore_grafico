@@ -46,7 +46,7 @@ public:  //
 	 * @param data Additional data for rendering (optional).
 	 * @return A boolean indicating the success of the rendering operation.
 	 */
-	virtual bool render(glm::mat4 transform, void* data) = 0;
+	virtual bool render() = 0;
 
 ///////////
 private: //
