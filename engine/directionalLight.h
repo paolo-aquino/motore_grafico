@@ -1,4 +1,4 @@
-/**
+/** 
  * @file
  * @brief
  *
@@ -9,5 +9,6 @@
 #pragma once
 class ENG_API DirectionalLights : public Eng::Light
 {
+	
 };
 

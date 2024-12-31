@@ -1,4 +1,4 @@
-/**
+/** 
  * @file		
  * @brief	
  *
@@ -13,8 +13,8 @@ class ENG_API SpotLights : public Eng::Light
 public:  //
 	///////////
 
-	Light(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
-	~Light(void);
+	SpotLight(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	~SpotLight(void);
 
 	unsigned int getLightNumber(void) const;
 
@@ -44,10 +44,6 @@ public:  //
 	///////////
 private: //
 	///////////
-
-	static unsigned int nextNumber;
-
-	unsigned int m_lightNumber;
 
 	glm::vec4 m_ambient;
 	glm::vec4 m_diffuse;

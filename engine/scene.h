@@ -1,4 +1,4 @@
- /**
+ /** 
   * @file		Object.h
   * @brief	This file defines the Scene class, which serves as a container for the list
   *          of all objects and scene-related settings.

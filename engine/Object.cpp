@@ -1,4 +1,4 @@
-/**
+/** 
  * @file        Object.cpp
  * @brief       Implementation of the Object class methods.
  *
