@@ -49,10 +49,10 @@ ENG_API void Eng::Material::setTexture(Texture* texture) {
 	m_texture = texture;
 }
 
-ENG_API bool Eng::Material::render() {
+ENG_API bool Eng::Material::render(glm::mat4 matrix, void* ptr) {
 
 	if (m_texture != nullptr)
-		m_texture->render();
+		m_texture->render(matrix, ptr);
 
 	glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, m_shininess);
 	glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(m_ambient));

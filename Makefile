@@ -1,4 +1,4 @@
-MAKE = make
+MAKE = mingw32-make
 
 all: build_engine build_client
 

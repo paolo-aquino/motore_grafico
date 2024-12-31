@@ -37,7 +37,7 @@ public:  //
 
 	static unsigned int getNextLightNumber(void);
 
-	virtual bool render() override;
+	virtual bool render(glm::mat4, void*) override;
 
 	virtual void setLocalMatrix(glm::mat4) override;
 

@@ -11,7 +11,7 @@ public:
     void addVertex(Eng::Vertex*, unsigned int);
     std::vector<Eng::Vertex*> getVertices(unsigned int) const;
 
-    virtual bool render() override;
+    virtual bool render(glm::mat4, void*) override;
 
     Eng::Material* getMaterial(void) const;
     

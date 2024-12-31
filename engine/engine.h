@@ -19,8 +19,7 @@
     #define GLM_ENABLE_EXPERIMENTAL
     #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
     #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
-    
-    #include <list>
+
     #include <iostream>
     #include <memory> 
     #include <vector>
@@ -76,19 +75,14 @@ namespace Eng {
  //////////////
  // #INCLUDE //
  //////////////   
-
+#include "vertex.h"
+#include "object.h"
+#include "node.h"
 #include "camera.h"
 #include "light.h"
-#include "pointLight.h"
-#include "spotLight.h"
-#include "directionalLight.h"
+#include "texture.h"
 #include "material.h"
 #include "mesh.h"
-#include "node.h"
-#include "object.h"
-#include "texture.h"
-#include "vertex.h"
-#include "scene.h"
 
     void displayCallback();
     void reshapeCallback(int, int);

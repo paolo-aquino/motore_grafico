@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -78,7 +78,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="camera.cpp" />
-    <ClCompile Include="directionalLights.cpp" />
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="light.cpp" />
     <ClCompile Include="lightClass.cpp" />
@@ -90,25 +89,18 @@
     <ClCompile Include="node.cpp" />
     <ClCompile Include="nodeTest.cpp" />
     <ClCompile Include="object.cpp" />
-    <ClCompile Include="pointLights.cpp" />
-    <ClCompile Include="scene.cpp" />
-    <ClCompile Include="spotLights.cpp" />
     <ClCompile Include="texture.cpp" />
     <ClCompile Include="textureTest.cpp" />
     <ClCompile Include="vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="camera.h" />
-    <ClInclude Include="directionalLights.h" />
     <ClInclude Include="engine.h" />
     <ClInclude Include="light.h" />
     <ClInclude Include="material.h" />
     <ClInclude Include="mesh.h" />
     <ClInclude Include="node.h" />
     <ClInclude Include="object.h" />
-    <ClInclude Include="pointLights.h" />
-    <ClInclude Include="scene.h" />
-    <ClInclude Include="spotLights.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vertex.h" />
   </ItemGroup>

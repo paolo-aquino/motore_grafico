@@ -15,7 +15,7 @@ public:
 
 	void setTextureID(std::string);
 
-	virtual bool render() override;
+	virtual bool render(glm::mat4, void*) override;
 
 	unsigned int getWidth() const;
 	unsigned int getHeight() const;
