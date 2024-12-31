@@ -39,7 +39,7 @@ public:  //
     void setScale(float);
 
     glm::mat4 getFinalMatrix(void) const;
-    virtual bool render(glm::mat4, void*) override;
+    virtual bool render() override;
 
     static int test();
 

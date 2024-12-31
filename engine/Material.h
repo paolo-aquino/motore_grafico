@@ -26,7 +26,7 @@ public:
 	Eng::Texture* getTexture(void) const;
 	void setTexture(Eng::Texture*);
 
-	virtual bool render(glm::mat4, void*) override;
+	virtual bool render() override;
 
 	static int test();
 

@@ -61,13 +61,24 @@ ENG_API void Eng::Light::setQuadraticAttenuation(float quadraticAttenuation) {
     m_quadraticAttenuation = quadraticAttenuation;
 }
 
-ENG_API void Eng::Light::setIntensity(float intensity)
-{
+ENG_API void Eng::Light::setIntensity(float intensity){
     m_intensity = intensity;
 }
 
-ENG_API bool Eng::Light::render(glm::mat4 matrix, void* ptr) {
-    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
+ENG_API bool Eng::Light::render() {
+    /*
+        // Dynamically compute the macro for the light
+    GLenum lightId = GL_LIGHT0 + index;
+
+    // Enable light
+    glEnable(GL_LIGHTING);
+    glEnable(lightId);
+
+    // Call the base setup
+    setupLightBase(lightId);
+    configureLight(lightId);*/
+
+    //glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
   
     glLightfv(m_lightNumber, GL_AMBIENT, glm::value_ptr(m_ambient));
     glLightfv(m_lightNumber, GL_DIFFUSE, glm::value_ptr(m_diffuse * m_intensity));
@@ -78,6 +89,6 @@ ENG_API bool Eng::Light::render(glm::mat4 matrix, void* ptr) {
     glLightfv(m_lightNumber, GL_QUADRATIC_ATTENUATION, &m_quadraticAttenuation);
 
     glLightfv(m_lightNumber, GL_POSITION, glm::value_ptr(glm::vec4{ 0.0f, 0.0f, 0.0f, m_position.w }));
-
+       
     return true;
 }
