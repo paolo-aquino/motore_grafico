@@ -83,6 +83,8 @@ namespace Eng {
 #include "texture.h"
 #include "material.h"
 #include "mesh.h"
+#include "directionalLight.h"
+#include "pointLight.h"
 
     void displayCallback();
     void reshapeCallback(int, int);

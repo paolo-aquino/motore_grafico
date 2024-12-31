@@ -1,12 +1,14 @@
-ENG_API Eng::PointLights::PointLights()
+#include "engine.h"
+
+ENG_API Eng::PointLight::PointLight()
     : position{ 0.0f, 0.0f, 0.0f }, cutoff{ 180.0f }
 {}
 
-PointLights::PointLights(float x, float y, float z, float cutoff)
+ENG_API Eng::PointLight::PointLight(float x, float y, float z, float cutoff)
     : position{ x, y, z }, cutoff{ cutoff }
 {}
 
-PointLights::PointLights(glm::vec3 position, float cutoff)
+ENG_API Eng::PointLight::PointLight(glm::vec3 position, float cutoff)
     : position{ position }, cutoff{ cutoff }
 {}
 

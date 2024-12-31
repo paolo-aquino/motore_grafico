@@ -7,8 +7,7 @@
  */
 
 #pragma once
-class ENG_API DirectionalLights : public Eng::Light
+class ENG_API DirectionalLight : public Eng::Light
 {
 	
 };
-
