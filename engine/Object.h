@@ -1,4 +1,4 @@
-/**
+/** 
  * @file		Object.h
  * @brief	This file defines the Object class, which serves as the base class for
  *          all entities in the 3D scene

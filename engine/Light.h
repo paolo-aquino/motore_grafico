@@ -1,4 +1,4 @@
-/**
+/** 
  * @file		Light.h
  * @brief	This file defines the Light class, which represents a light source in a 3D
  *          scene.

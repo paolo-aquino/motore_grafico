@@ -1,4 +1,4 @@
-#include "engine.h"
+#include "engine.h" 
 
 ENG_API Eng::Light::Light(const std::string name, const unsigned int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular) 
 	: Eng::Node::Node{ name }, m_lightNumber{ lightNumber }, m_ambient{ ambient }, m_diffuse{ diffuse }, m_specular{ specular },

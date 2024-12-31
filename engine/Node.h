@@ -1,4 +1,4 @@
-/**
+/** 
  * @file		node.h
  * @brief	This file defines the Node class, which represents a basic building block
  *          in a scene graph. It extends the Object class, allowing it to be part of
