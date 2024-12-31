@@ -7,23 +7,25 @@
  */
 
 #pragma once
-class ENG_API PointLights : public Eng::Light
+class ENG_API PointLight : public Eng::Light
 {
 public:
-	PointLights();
-	PointLights(float x, float y, float z, float cutoff = 180.0f);
-	PointLights(glm::vec3 position, float cutoff = 180.0f);
+	PointLight();
+	PointLight(const float x, const float y, const float z);
 
-	~PointLights();
-
+	~PointLight();
+	
+	//getter
 	glm::vec4 getPosition() const;
 	float getCutOff() const;
 
+	//setter
 	void setPosition(float, float, float);
-	void setCutOff(float);
+
+	//render
 	void render();
 private:
-	glm::vec3 position{ 0.0f, 0.0f, 0.0f };
-	float cutoff{180.0f};
+	glm::vec4 position;
+	float cutoff; //180
 };
 

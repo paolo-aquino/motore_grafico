@@ -7,52 +7,34 @@
  */
 
 #pragma once
-class ENG_API SpotLights : public Eng::Light
+class ENG_API SpotLight : public Eng::Light
 {
 	///////////
 public:  //
 	///////////
 
-	SpotLight(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	SpotLight(const std::string, const unsigned int, const glm::vec4, const glm::vec3, const float cutoff = 0.0f);
 	~SpotLight(void);
 
-	unsigned int getLightNumber(void) const;
+	//getter
+	glm::vec4 getPosition() const;
+	glm::vec3 getDirection() const;
+	float getCutOff() const;
+	//setter
+	void setPosition(float, float, float);
+	void setDirection(float, float, float);
+	void setCutOff(float);
 
-	glm::vec4 getPosition(void) const;
-	void setPosition(glm::vec4);
-	void setFinalPosition(void);
-
-	float getConstantAttenuation(void) const;
-	void setConstantAttenuation(float);
-
-	float getLinearAttenuation(void) const;
-	void setLinearAttenuation(float);
-
-	float getQuadraticAttenuation(void) const;
-	void setQuadraticAttenuation(float);
-
-	void setIntensity(float);
-
-	static unsigned int getNextLightNumber(void);
-
-	virtual bool render() override;
-
-	virtual void setLocalMatrix(glm::mat4) override;
-
-	static int test(void);
+	//render
+	void render();
 
 	///////////
 private: //
 	///////////
 
-	glm::vec4 m_ambient;
-	glm::vec4 m_diffuse;
-	glm::vec4 m_specular;
-	glm::vec4 m_position;
+    glm::vec4 position;
+    glm::vec3 direction;
+    float cutoff; //between 0 - 90
 
-	float m_constantAttenuation;
-	float m_linearAttenuation;
-	float m_quadraticAttenuation;
-	float m_intensity;
 };
 

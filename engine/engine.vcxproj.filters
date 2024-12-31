@@ -45,13 +45,13 @@
     <ClCompile Include="scene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="pointLights.cpp">
+    <ClCompile Include="spotLight.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="spotLights.cpp">
+    <ClCompile Include="directionalLight.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="directionalLights.cpp">
+    <ClCompile Include="pointLight.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -86,13 +86,13 @@
     <ClInclude Include="scene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="pointLights.h">
+    <ClInclude Include="directionalLight.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="spotLights.h">
+    <ClInclude Include="pointLight.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="directionalLights.h">
+    <ClInclude Include="spotLight.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

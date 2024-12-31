@@ -1,38 +1,32 @@
-ENG_API Eng::PointLights::PointLights()
-    : position{ 0.0f, 0.0f, 0.0f }, cutoff{ 180.0f }
-{}
+#include "engine.h"
 
-PointLights::PointLights(float x, float y, float z, float cutoff)
-    : position{ x, y, z }, cutoff{ cutoff }
-{}
+ENG_API Eng::PointLight::PointLight(const std::string name, const unsigned int lightNumber)
+    : Eng::Light::Light(name, lightNumber),
+    position{ 0.0f, 0.0f, 0.0f, 1.0f}, cutoff{ 180.0f }{}
 
-PointLights::PointLights(glm::vec3 position, float cutoff)
-    : position{ position }, cutoff{ cutoff }
-{}
+ENG_API Eng::PointLight::PointLight(const std::string name, const unsigned int lightNumber, const float x, const float y, const float z)
+    : Eng::Light::Light(name, lightNumber),
+    position{ x, y, z, 1.0f}, cutoff{ 180 }{}
 
-PointLights::~PointLights(){}
+ENG_API Eng::PointLight::~PointLight(){}
 
-glm::vec4 PointLights::getPosition() const
+ENG_API glm::vec4  Eng::PointLight::getPosition() const{    return glm::vec4(position);}
+ENG_API float Eng::PointLight::getCutOff() const{    return cutoff;}
+
+
+ENG_API void  Eng::PointLight::setPosition(float x, float y, float z){position = glm::vec4{ x, y, z , 1.0f};}
+
+
+ENG_API void  Eng::PointLight::render()
 {
-    return glm::vec4(position, 1.0f);
-}
+    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
+    Eng::Light::initLight();
+    int lightNumber = Eng::Light::getLightNumber();
 
-float PointLights::getCutOff() const
-{
-    return cutoff;
-}
+    glLightfv(lightNumber, GL_POSITION, glm::value_ptr(position));
+    glLightfv(lightNumber, GL_SPOT_CUTOFF, cutoff);
 
-void PointLights::setPosition(float x, float y, float z)
-{
-    position = glm::vec3{ x, y, z };
-}
-
-void PointLights::setCutOff(float cutoff)
-{
-    this->cutoff = cutoff;
-}
-
-void PointLights::render()
-{
-   
+    glLightf(lightNumber, GL_CONSTANT_ATTENUATION, m_constantAttenuation);
+    glLightf(lightNumber, GL_LINEAR_ATTENUATION, m_linearAttenuation);
+    glLightf(lightNumber, GL_QUADRATIC_ATTENUATION, m_quadraticAttenuation);
 }

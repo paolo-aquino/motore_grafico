@@ -15,7 +15,7 @@ class ENG_API Light : public Eng::Node
 public:  //
 ///////////
 
-	Light(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	Light(const std::string, const unsigned int);
 	~Light(void);
 
 	unsigned int getLightNumber(void) const;
@@ -48,7 +48,6 @@ private: //
 ///////////
 
 	static unsigned int nextNumber;
-	
 	unsigned int m_lightNumber;
 	
 	glm::vec4 m_ambient;
@@ -56,8 +55,10 @@ private: //
 	glm::vec4 m_specular;
 	glm::vec4 m_position;
 
-	float m_constantAttenuation;
-	float m_linearAttenuation;
-	float m_quadraticAttenuation;
-	float m_intensity;
+    float m_constantAttenuation;
+    float m_linearAttenuation;
+    float m_quadraticAttenuation;
+    float m_intensity;
+
+    void initLight();
 };

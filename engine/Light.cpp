@@ -42,53 +42,21 @@ ENG_API unsigned int Eng::Light::getLightNumber() const {
     return m_lightNumber;
 }
 
-ENG_API float Eng::Light::getConstantAttenuation() const {
-    return m_constantAttenuation;
-}
-ENG_API float Eng::Light::getLinearAttenuation() const {
-    return m_linearAttenuation;
-}
-ENG_API float Eng::Light::getQuadraticAttenuation() const {
-    return m_quadraticAttenuation;
-}
-ENG_API void Eng::Light::setConstantAttenuation(float constantAttenuation) {
-    m_constantAttenuation = constantAttenuation;
-}
-ENG_API void Eng::Light::setLinearAttenuation(float linearAttenuation) {
-    m_linearAttenuation = linearAttenuation;
-}
-ENG_API void Eng::Light::setQuadraticAttenuation(float quadraticAttenuation) {
-    m_quadraticAttenuation = quadraticAttenuation;
-}
+ENG_API float Eng::Light::getConstantAttenuation() const { return m_constantAttenuation; }
+ENG_API float Eng::Light::getLinearAttenuation() const { return m_linearAttenuation; }
+ENG_API float Eng::Light::getQuadraticAttenuation() const { return m_quadraticAttenuation; }
+ENG_API float Eng::Light::getIntensity() const { return m_intensity; }
 
-ENG_API void Eng::Light::setIntensity(float intensity){
-    m_intensity = intensity;
-}
+ENG_API void Eng::Light::setConstantAttenuation(float constantAttenuation) { m_constantAttenuation = constantAttenuation; }
+ENG_API void Eng::Light::setLinearAttenuation(float linearAttenuation) { m_linearAttenuation = linearAttenuation; }
+ENG_API void Eng::Light::setQuadraticAttenuation(float quadraticAttenuation) { m_quadraticAttenuation = quadraticAttenuation; }
+ENG_API void Eng::Light::setIntensity(float intensity) { m_intensity = intensity; }
 
-ENG_API bool Eng::Light::render() {
-    /*
-        // Dynamically compute the macro for the light
-    GLenum lightId = GL_LIGHT0 + index;
-
-    // Enable light
-    glEnable(GL_LIGHTING);
+ENG_API void Eng::Light::initLight() {
+    GLenum lightId = GL_LIGHT0 + m_lightNumber;
     glEnable(lightId);
 
-    // Call the base setup
-    setupLightBase(lightId);
-    configureLight(lightId);*/
-
-    //glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
-  
     glLightfv(m_lightNumber, GL_AMBIENT, glm::value_ptr(m_ambient));
     glLightfv(m_lightNumber, GL_DIFFUSE, glm::value_ptr(m_diffuse * m_intensity));
     glLightfv(m_lightNumber, GL_SPECULAR, glm::value_ptr(m_specular));
-
-    glLightfv(m_lightNumber, GL_CONSTANT_ATTENUATION, &m_constantAttenuation);
-    glLightfv(m_lightNumber, GL_LINEAR_ATTENUATION, &m_linearAttenuation);
-    glLightfv(m_lightNumber, GL_QUADRATIC_ATTENUATION, &m_quadraticAttenuation);
-
-    glLightfv(m_lightNumber, GL_POSITION, glm::value_ptr(glm::vec4{ 0.0f, 0.0f, 0.0f, m_position.w }));
-       
-    return true;
 }
