@@ -1,116 +1,48 @@
+BASE_NAME := client
+TARGET_DIR = .
+TARGET := $(TARGET_DIR)/$(BASE_NAME) 
+TARGET_ARCHIVE := $(BASE_NAME).tar.gz
+MAIN_SRC_FILES := $(wildcard *.cpp)
+MAIN_OBJ_FILES := $(patsubst %.cpp,%.o,$(MAIN_SRC_FILES))
+ENGINE_BASE_NAME := engine
+ENGINE_DIR := ../$(ENGINE_BASE_NAME)
+ENGINE_LIB_NAME := $(ENGINE_BASE_NAME)
+ENGINE_LIB_FILENAME := lib$(ENGINE_LIB_NAME).so
+ENGINE_LIB_PATH := ../engine/$(ENGINE_LIB_FILENAME)
+DEPENDENCIES_DIR := dependencies
+
 CXX = g++
-AR = ar
-LD = g++
-WINDRES = windres
+CXX_FLAGS = -std=c++11 -O2
+CXX_FLAGS += -I$(ENGINE_DIR)
+LDFLAGS = -L$(ENGINE_DIR) -Wl,-rpath=./$(ENGINE_BASE_NAME) -l$(ENGINE_LIB_NAME)
+TAR_GZ = tar zcvf
 
-INC = -I../engine -I../dependencies/glm/include 
-CFLAGS = -Wall -std=c++20 -fexceptions
-RCFLAGS = 
-RESINC = 
-LIBDIR = -L../engine/bin/Debug
-LIB = -lengine
-LDFLAGS = -lgtest -lgtest_main -pthread
+package: $(TARGET_ARCHIVE)
+	@echo "all done!"
 
-OBJDIR_TEST = obj/Test
-OUT_TEST = bin/Test/tests
+$(TARGET_ARCHIVE): $(TARGET)
+	# package your distribution tar gz archive here with the necessary distribution artifacts
+	$(TAR_GZ) $(TARGET_ARCHIVE) $(TARGET) $(ENGINE_LIB_PATH)
+	@echo "$(TARGET) package done!"
 
-SRC_TEST = ../engine/lightTest.cpp \
-           ../engine/materialTest.cpp \
-           ../engine/meshTest.cpp \
-           ../engine/nodeTest.cpp \
-           ../engine/textureTest.cpp
+$(TARGET): $(MAIN_OBJ_FILES) $(ENGINE_LIB_FILENAME)
+	# build your client here
+	$(CXX) $(CXX_FLAGS) -o $(TARGET) $(MAIN_OBJ_FILES) $(LDFLAGS)
+	@echo "$(TARGET) compile done!"
 
-OBJ_TEST = $(patsubst %.cpp, $(OBJDIR_TEST)/%.o, $(notdir $(SRC_TEST)))
+%.o: %.cpp
+	# compile your sources here
+	$(CXX) $(CXX_FLAGS) -c -o $@ $<
 
-all: test
+$(ENGINE_LIB_FILENAME):
+	# Build the engine library
+	$(MAKE) -C $(ENGINE_DIR)
 
-clean: clean_test
+clean:
+	@rm -f $(TARGET_ARCHIVE)
+	@rm -f $(TARGET)
+	@rm -f $(MAIN_OBJ_FILES)
+	$(MAKE) -C $(ENGINE_DIR) clean
 
-before_test: 
-	test -d bin/Test || mkdir -p bin/Test
-	test -d $(OBJDIR_TEST) || mkdir -p $(OBJDIR_TEST)
+.PHONY: clean package debug
 
-test: before_test $(OBJ_TEST)
-	$(LD) -o $(OUT_TEST) $(OBJ_TEST) $(LDFLAGS)
-	./$(OUT_TEST) # Esegui i test dopo la build
-
-# Compilazione dei file di test
-$(OBJDIR_TEST)/%.o: ../engine/%.cpp
-	$(CXX) $(CFLAGS) $(INC) -c $< -o $@
-
-clean_test: 
-	rm -f $(OBJ_TEST) $(OUT_TEST)
-	rm -rf bin/Test
-	rm -rf $(OBJDIR_TEST)
-
-.PHONY: before_test clean_test
-
-INC_DEBUG = $(INC)
-CFLAGS_DEBUG = $(CFLAGS) -g -D_DEBUG
-RESINC_DEBUG = $(RESINC)
-RCFLAGS_DEBUG = $(RCFLAGS)
-LIBDIR_DEBUG = $(LIBDIR) -L../engine/bin/Debug
-LIB_DEBUG = $(LIB)
-LDFLAGS_DEBUG = $(LDFLAGS)
-OBJDIR_DEBUG = obj/Debug
-DEP_DEBUG = 
-OUT_DEBUG = bin/Debug/client
-
-INC_RELEASE = $(INC)
-CFLAGS_RELEASE = $(CFLAGS) -O2
-RESINC_RELEASE = $(RESINC)
-RCFLAGS_RELEASE = $(RCFLAGS)
-LIBDIR_RELEASE = $(LIBDIR) -L../engine/bin/Release
-LIB_RELEASE = $(LIB)
-LDFLAGS_RELEASE = $(LDFLAGS) -s
-OBJDIR_RELEASE = obj/Release
-DEP_RELEASE = 
-OUT_RELEASE = bin/Release/client
-
-OBJ_DEBUG = $(OBJDIR_DEBUG)/main.o
-
-OBJ_RELEASE = $(OBJDIR_RELEASE)/main.o
-
-all: debug release
-
-clean: clean_debug clean_release
-
-before_debug: 
-	test -d bin/Debug || mkdir -p bin/Debug
-	test -d $(OBJDIR_DEBUG) || mkdir -p $(OBJDIR_DEBUG)
-
-after_debug: 
-
-debug: before_debug out_debug after_debug
-
-out_debug: before_debug $(OBJ_DEBUG) $(DEP_DEBUG)
-	$(LD) $(LIBDIR_DEBUG) -o $(OUT_DEBUG) $(OBJ_DEBUG)  $(LDFLAGS_DEBUG) $(LIB_DEBUG)
-
-$(OBJDIR_DEBUG)/main.o: main.cpp
-	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c main.cpp -o $(OBJDIR_DEBUG)/main.o
-
-clean_debug: 
-	rm -f $(OBJ_DEBUG) $(OUT_DEBUG)
-	rm -rf bin/Debug
-	rm -rf $(OBJDIR_DEBUG)
-
-before_release: 
-	test -d bin/Release || mkdir -p bin/Release
-	test -d $(OBJDIR_RELEASE) || mkdir -p $(OBJDIR_RELEASE)
-
-after_release: 
-
-release: before_release out_release after_release
-
-out_release: before_release $(OBJ_RELEASE) $(DEP_RELEASE)
-	$(LD) $(LIBDIR_RELEASE) -o $(OUT_RELEASE) $(OBJ_RELEASE)  $(LDFLAGS_RELEASE) $(LIB_RELEASE)
-
-$(OBJDIR_RELEASE)/main.o: main.cpp
-	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c main.cpp -o $(OBJDIR_RELEASE)/main.o
-
-clean_release: 
-	rm -f $(OBJ_RELEASE) $(OUT_RELEASE)
-	rm -rf bin/Release
-	rm -rf $(OBJDIR_RELEASE)
-
-.PHONY: before_debug after_debug clean_debug before_release after_release clean_release

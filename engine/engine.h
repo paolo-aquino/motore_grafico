@@ -75,16 +75,14 @@ namespace Eng {
  //////////////
  // #INCLUDE //
  //////////////   
-
+#include "vertex.h"
+#include "object.h"
+#include "node.h"
 #include "camera.h"
 #include "light.h"
+#include "texture.h"
 #include "material.h"
 #include "mesh.h"
-#include "node.h"
-#include "object.h"
-#include "texture.h"
-#include "vertex.h"
-
 
     void displayCallback();
     void reshapeCallback(int, int);
