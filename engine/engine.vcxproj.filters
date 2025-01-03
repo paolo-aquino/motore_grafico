@@ -60,6 +60,9 @@
     <ClCompile Include="textureTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovoReader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="camera.h">
@@ -87,6 +90,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="vertex.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovoReader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovLight.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

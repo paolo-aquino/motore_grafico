@@ -77,6 +77,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovoReader.cpp" />
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="light.cpp" />
@@ -94,6 +95,10 @@
     <ClCompile Include="vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovLight.h" />
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovMesh.h" />
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovObject.h" />
+    <ClInclude Include="..\..\CG_TEST\Carlo\openGL-game\engine\ovoReader.h" />
     <ClInclude Include="camera.h" />
     <ClInclude Include="engine.h" />
     <ClInclude Include="light.h" />
