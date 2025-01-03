@@ -13,6 +13,7 @@ class ENG_API Scene
 {
 public:
     Scene(Eng::Camera);
+    Scene(Eng::Camera, Eng::Node);
     Scene(Eng::Camera, std::list<Eng::Node>);
 
     ~Scene();
@@ -25,10 +26,15 @@ public:
 
 private:
     std::vector<std::shared_ptr<Eng::Node>> nodeList; // Nome coerente con il .cpp
+    void traverseAndAddToRenderList();
+
     static const int MAX_LIGHTS{ 8 }; // OpenGL limit
     char projectionType{ 'P' }; // Inizializzazione predefinita
-    int size{ 0 };
-    int current_lights{ 0 };
+    
+    Eng::Node root;
+
+    int size;
+    int current_lights;
 
     Eng::Camera mainCamera;
     glm::mat4 viewMatrix{ 0.0f };

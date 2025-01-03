@@ -122,22 +122,38 @@ public: //
 
    // Singleton:
    static Base &getInstance();
+   
+   //getter
+   Scene getScene() const;
+
+   //setter
+   void setScene(const Scene);
 
    // Init/free:
    bool init();
    bool free();   
 
+    //Callback functions
+
+   void displayCallback();                 //-> FreeGLUT display callback
+   void reshapeCallback(int width, int height); //-> FreeGLUT reshape callback
+   void keyboardCallback(unsigned char key, int x, int y); //-> FreeGLUT keyboard callback
+   void specialCallback(int key, int x, int y); //-> FreeGLUT special keyboard callback
+   void closeCallback();                   //-> FreeGLUT close callback
 
 ///////////
 private: //
 ///////////	
-
    // Reserved:
    struct Reserved;
    std::unique_ptr<Reserved> reserved;
 
+   Scene renderedScene;
+
    // Const/dest:
    Base();
+
+   void registerCallbacks();
 };
 
 }; // end of namespace Eng::

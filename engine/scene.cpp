@@ -1,24 +1,27 @@
 #include "Scene.h" 
 
-//implement add-> it should insert the world matrix in the node, the sort the list
-//ligth first
 
 //
-Scene::Scene(Eng::Camera camera): mainCamera{ camera }
+ENG_API Eng::Scene::Scene(Eng::Camera camera) : mainCamera{ camera }, size{ 0 }, current_lights{0}
 {
 }
 
-Scene::Scene(Eng::Camera camera, std::list<Eng::Node> nodes)
-    : mainCamera{camera }, nodeList{ std::array(nodes) }, viewMatrix{ 0.0f }
+//
+ENG_API Eng::Scene::Scene(Eng::Camera camera, Eng::Node root) : mainCamera{ camera }, root{root}, size{0}, current_lights{0}
 {
 }
 
-Scene::~Scene(void)
+ENG_API Eng::Scene::Scene(Eng::Camera camera, std::list<Eng::Node> nodes)
+    : mainCamera{camera }, nodeList{ std::array(nodes) }, viewMatrix{ 0.0f }, size{ 0 }, current_lights{ 0 }
+{
+}
+
+ENG_API Eng::Scene::~Scene(void)
 {
     // Distruttore
 }
 
-void Scene::addNode(const std::shared_ptr<Eng::Node>& node, const glm::mat4& finalMatrix)
+ENG_API void Eng::Scene::addNode(const std::shared_ptr<Eng::Node>& node, const glm::mat4& finalMatrix)
 {   
     // Use dynamic_pointer_cast to verify if type light, if it is it need to be at the fron of the list
     auto lightNode = std::dynamic_pointer_cast<Eng::Light>(node);
@@ -35,24 +38,45 @@ void Scene::addNode(const std::shared_ptr<Eng::Node>& node, const glm::mat4& fin
     size++;
 }
 
-void Scene::clearScene()
+ENG_API void Eng::Scene::clearScene()
 {
     nodeList.clear();
 }
 
-void Scene::render()
+ENG_API void Eng::Scene::render()
 {   
+    // Clear Buffers
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
     //   //glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
-     glm::mat4 viewMatrix = mainCamera->getFinalMatrix();
-       for (int i = 0; i < size; ++i) {
-           // Generate modelView matrix
+    glm::mat4 viewMatrix = mainCamera->getFinalMatrix();
+    // Get Projection matrix
+    glm::mat4 projectionMatrix = mainCamera->getProjectionMatrix();
 
-           glm::mat4 modelViewMatrix = viewMatrix * nodeList[i]->get(); // * The world coordinates represent the transformation matrix of the node in world space, including any parent transformations.
+    glMatrixMode(GL_PROJECTION);
+    glLoadMatrixf(glm::value_ptr(projectionMatrix));
+    glMatrixMode(GL_MODELVIEW);
 
-           glMatrixMode(GL_MODELVIEW);
-           glLoadMatrixf(glm::value_ptr(modelViewMatrix));
-           nodeList[i]->render(); //glm::mat4 matrix, void* ptr
-        }
+    for (int i = 0; i < size; ++i) {
+        // Generate modelView matrix
+        auto rendering_node = nodeList[i]->get()
+        glm::mat4 modelViewMatrix = viewMatrix * rendering_node; // * The world coordinates represent the transformation matrix of the node in world space, including any parent transformations.
+
+        addRootChildToRenderList(root);
+
+        glMatrixMode(GL_MODELVIEW);
+        glLoadMatrixf(glm::value_ptr(modelViewMatrix));
+        rendering_node->render(); //glm::mat4 matrix, void* ptr
+    }
+    glutSwapBuffers();
+}
+
+void ENG_API Eng::addRootChildToRenderList(const std::shared_ptr<Eng::Node>& node) {
+    renderList.addNode(node);
+    for (const auto& child : node->getChildren()) {
+        traverseAndAddToRenderList(child);
+    }
+    
 }
 
 

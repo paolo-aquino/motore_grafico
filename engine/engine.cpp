@@ -127,3 +127,70 @@ bool ENG_API Eng::Base::free()
    reserved->initFlag = false;
    return true;
 }
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * F
+ * @return TF
+ */
+void ENG_API Eng::Base::displayCallback()
+{
+    auto& engine = Eng::Base::getInstance();
+
+    renderedScene.render();
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * F
+ * @return TF
+ */
+void ENG_API Eng::Base::reshapeCallback(int width, int height)
+{
+
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * F
+ * @return TF
+ */
+void ENG_API Eng::Base::keyboardCallback(unsigned char key, int x, int y)
+{
+
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * F
+ * @return TF
+ */
+void ENG_API Eng::Base::specialCallback(int key, int x, int y)
+{
+
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * F
+ * @return TF
+ */
+void ENG_API Eng::Base::closeCallback()
+{
+
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Register Callbackfuncitions
+ * @return TF
+ */
+void ENG_API Eng::Base::registerCallbacks()
+{
+    /*
+    glutDisplayFunc(displayCallback);    // Rendering callback
+    glutReshapeFunc(reshapeCallback);    // Window resize callback
+    glutKeyboardFunc(keyboardCallback);  // Standard key press callback
+    glutSpecialFunc(specialCallback);    // Special key press callback
+    glutCloseFunc(closeCallback);        // Window close callback
+    glutIdleFunc([]() {                  // Idle callback for continuous rendering
+        glutPostRedisplay();
+        });
+        */
+}
+
