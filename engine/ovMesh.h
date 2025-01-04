@@ -13,3 +13,4 @@ public:
         LAST                ///< Terminator to indicate the last subtype.
     };
 };
+

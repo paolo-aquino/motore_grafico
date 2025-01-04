@@ -60,3 +60,4 @@ ENG_API float Eng::Shadow::getDeepestPoint()
 	}
 	return deepestPoint;
 }
+

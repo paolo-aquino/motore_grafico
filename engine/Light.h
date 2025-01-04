@@ -9,6 +9,7 @@
 
 #pragma once
 
+
 class ENG_API Light : public Eng::Node
 {
 ///////////

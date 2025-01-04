@@ -26,3 +26,4 @@ private:
     Eng::Material m_material;
     std::vector<std::vector<Eng::Vertex*>> m_vertices;
 };
+

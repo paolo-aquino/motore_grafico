@@ -44,3 +44,4 @@ public:
         O_LAST              ///< Terminator to indicate the last entity type.
     };
 };
+
