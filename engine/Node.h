@@ -1,4 +1,4 @@
-/**
+/** 
  * @file		node.h
  * @brief	This file defines the Node class, which represents a basic building block
  *          in a scene graph. It extends the Object class, allowing it to be part of
@@ -18,6 +18,7 @@ public:  //
 ///////////
 
     Node(std::string);
+    Node() {}
     ~Node();
 
     Node* getParent(void) const;
@@ -30,7 +31,7 @@ public:  //
     bool removeChild(Node*);
     Node* getChildAt(unsigned int) const;
     std::vector<Node*> getChildren(void) const;
-    unsigned int getNumberOfChildren(void) const;
+    int getNumberOfChildren(void) const;
 
     glm::vec3 getWorldPosition(void) const;
     virtual void setWorldPosition(glm::vec3);

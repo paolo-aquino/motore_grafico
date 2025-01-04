@@ -1,4 +1,4 @@
-#include "engine.h"
+#include "engine.h" 
 
 ENG_API Eng::Mesh::Mesh(std::string name, Eng::Material material) : Eng::Node::Node{name},
 	m_material{ material } {}
@@ -18,9 +18,9 @@ ENG_API std::vector<Eng::Vertex*> Eng::Mesh::getVertices(unsigned int lod) const
     return m_vertices.at(lod);
 }
 
-ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* ptr) {
+ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* data) {
 
-    m_material.render(matrix, ptr);
+    m_material.render(matrix, data); //render material, that render texture
     glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
     glFrontFace(GL_CCW);
     glBegin(GL_TRIANGLES);
@@ -35,7 +35,7 @@ ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* ptr) {
     return true;
 }
 
-ENG_API Eng::Material* Eng::Mesh::getMaterial(void) const {
+ENG_API Eng::Material* Eng::Mesh::getMaterial(void) {
     return &m_material;
 }
 

@@ -1,6 +1,6 @@
-#pragma once
+#pragma once 
 
-class ENG_API Material : Eng::Object
+class ENG_API Material : public Eng::Object
 {
 public:
 

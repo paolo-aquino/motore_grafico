@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -47,15 +47,17 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;ENGINE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>FREEGLUT_STATIC;_DEBUG;ENGINE_EXPORTS;_CRT_SECURE_NO_WARNINGS;_WINDOWS;_USRDLL;FREEIMAGE_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>..\dependencies\freeglut\include;%(AdditionalIncludeDirectories);..\dependencies\glm\include;%(AdditionalIncludeDirectories);..\dependencies\freeimage\include;</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\dependencies\glm;..\dependencies\freeimage\include;..\dependencies\freeglut\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>..\dependencies\freeglut\lib\$(Platform)\$(Configuration);..\dependencies\freeimage\lib\$(Platform)\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>FreeImageLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -78,29 +80,38 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="camera.cpp" />
+    <ClCompile Include="directionalLight.cpp" />
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="light.cpp" />
-    <ClCompile Include="lightClass.cpp" />
-    <ClCompile Include="lightTest.cpp" />
     <ClCompile Include="material.cpp" />
-    <ClCompile Include="materialTest.cpp" />
     <ClCompile Include="mesh.cpp" />
-    <ClCompile Include="meshTest.cpp" />
     <ClCompile Include="node.cpp" />
-    <ClCompile Include="nodeTest.cpp" />
     <ClCompile Include="object.cpp" />
+    <ClCompile Include="ovoreader.cpp" />
+    <ClCompile Include="pointLight.cpp" />
+    <ClCompile Include="list.cpp" />
+    <ClCompile Include="shadow.cpp" />
+    <ClCompile Include="spotLight.cpp" />
     <ClCompile Include="texture.cpp" />
-    <ClCompile Include="textureTest.cpp" />
     <ClCompile Include="vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="camera.h" />
+    <ClInclude Include="directionalLight.h" />
     <ClInclude Include="engine.h" />
     <ClInclude Include="light.h" />
     <ClInclude Include="material.h" />
     <ClInclude Include="mesh.h" />
     <ClInclude Include="node.h" />
     <ClInclude Include="object.h" />
+    <ClInclude Include="ovLight.h" />
+    <ClInclude Include="ovMesh.h" />
+    <ClInclude Include="ovObject.h" />
+    <ClInclude Include="ovoreader.h" />
+    <ClInclude Include="pointLight.h" />
+    <ClInclude Include="list.h" />
+    <ClInclude Include="shadow.h" />
+    <ClInclude Include="spotLight.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vertex.h" />
   </ItemGroup>

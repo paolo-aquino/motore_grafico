@@ -1,4 +1,4 @@
-#include "engine.h"
+#include "engine.h" 
 
 ENG_API Eng::Material::Material() : Eng::Object::Object{"default_Material"},
 	m_emission{ glm::vec4{0.0} }, m_ambient{ glm::vec4{0.0} }, m_diffuse{ glm::vec4{0.0} },
@@ -49,10 +49,10 @@ ENG_API void Eng::Material::setTexture(Texture* texture) {
 	m_texture = texture;
 }
 
-ENG_API bool Eng::Material::render(glm::mat4 matrix, void* ptr) {
+ENG_API bool Eng::Material::render(glm::mat4 matrix, void* data) {
 
 	if (m_texture != nullptr)
-		m_texture->render(matrix, ptr);
+		m_texture->render(matrix, data);
 
 	glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, m_shininess);
 	glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(m_ambient));

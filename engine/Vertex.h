@@ -1,4 +1,4 @@
-#pragma once
+#pragma once 
 
 
 class ENG_API Vertex
@@ -25,4 +25,5 @@ private:
 	glm::vec3 m_normal;
 	glm::vec2 m_textureCoordinates;
 };
+
 

@@ -1,4 +1,4 @@
-/**
+/** 
  * @file		Object.h
  * @brief	This file defines the Object class, which serves as the base class for
  *          all entities in the 3D scene
@@ -17,6 +17,7 @@ public:  //
 ///////////
 
 	Object(std::string);
+	Object(){}
 	virtual ~Object() = default;
 
 	/**
@@ -46,7 +47,7 @@ public:  //
 	 * @param data Additional data for rendering (optional).
 	 * @return A boolean indicating the success of the rendering operation.
 	 */
-	virtual bool render(glm::mat4 transform, void* data) = 0;
+	virtual bool render(glm::mat4, void*) = 0;
 
 ///////////
 private: //

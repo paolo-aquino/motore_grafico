@@ -1,4 +1,4 @@
-/**
+/** 
  * @file	    Camera.h
  * @brief	This file defines the Camera class, which is used for managing the camera's 
  *          projection matrix and view transformations in the 3D scene.

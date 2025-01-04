@@ -1,4 +1,4 @@
-#include "engine.h"
+#include "engine.h" 
 
 
 ENG_API Eng::Node::Node(std::string name) : Eng::Object::Object{ name }, m_parent{ nullptr }, m_localMatrix{ glm::mat4{ 1.0f } }, m_scale{ 1.0f } {}
@@ -46,7 +46,7 @@ ENG_API Eng::Node* Eng::Node::getChildAt(unsigned int index) const {
 ENG_API std::vector<Eng::Node*> Eng::Node::getChildren(void) const {
     return m_children;
 }
-ENG_API unsigned int Eng::Node::getNumberOfChildren(void) const {
+ENG_API int Eng::Node::getNumberOfChildren(void) const {
     return m_children.size();
 }
 
@@ -71,6 +71,7 @@ ENG_API glm::mat4 Eng::Node::getFinalMatrix(void) const {
 
     return m_localMatrix;
 }
-ENG_API bool Eng::Node::render(glm::mat4 matrix, void* data) {
+
+ENG_API bool Eng::Node::render(glm::mat4 mat, void* attr) {
     return false;
 }
