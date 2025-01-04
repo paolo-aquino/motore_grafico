@@ -1,19 +1,20 @@
 #include "engine.h"
 
-ENG_API Eng::DirectionalLight::DirectionalLight(const std::string name, const unsigned int lightNumber)
-        : Eng::Light::Light(name, lightNumber),
-          position{ 0.0f, 0.0f, 0.0f, 0.0f}{}
-
-ENG_API Eng::DirectionalLight::DirectionalLight(const std::string name, const unsigned int lightNumber, const float x, const float y, const float z)
-        : Eng::Light::Light(name, lightNumber),
-          direction{ x, y, z, 0.0f}{}
+ENG_API Eng::DirectionalLight::DirectionalLight(const std::string name, const unsigned int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular)
+    : Eng::Light::Light(name, lightNumber, ambient, diffuse, specular) {}
 
 ENG_API Eng::DirectionalLight::~DirectionalLight(){}
 
-ENG_API glm::vec4  Eng::DirectionalLight::getDirection() const{  return glm::vec4(position);}
-ENG_API void  Eng::DirectionalLight::setDirection(float x, float y, float z){direction = glm::vec4{ x, y, z , 0.0f};}
+ENG_API bool Eng::DirectionalLight::render(glm::mat4 matrix, void* ptr) {
+    Light::render(matrix, ptr);
+    return true;
+}
 
+ENG_API void Eng::DirectionalLight::setLocalMatrix(glm::mat4 matrix) {
+    Light::setLocalMatrix(matrix);
+}
 
+/*
 ENG_API void  Eng::DirectionalLight::render()
 {
     glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
@@ -27,3 +28,4 @@ ENG_API void  Eng::DirectionalLight::render()
     glLightf(lightNumber, GL_LINEAR_ATTENUATION, m_linearAttenuation);
     glLightf(lightNumber, GL_QUADRATIC_ATTENUATION, m_quadraticAttenuation);
 }
+*/

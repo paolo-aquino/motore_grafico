@@ -10,19 +10,11 @@
 class ENG_API DirectionalLight : public Eng::Light
 {
 public:
-DirectionalLight();
-DirectionalLight(const float x, const float y, const float z);
+	DirectionalLight(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	~DirectionalLight();
 
-~DirectionalLight();
+	//render
+	bool render(glm::mat4, void*) override;
 
-//getter
-glm::vec4 getDirection() const;
-
-//setter
-void setDirection(float, float, float);
-
-//render
-void render();
-private:
-glm::vec4 direction;
+	void setLocalMatrix(glm::mat4) override;
 };

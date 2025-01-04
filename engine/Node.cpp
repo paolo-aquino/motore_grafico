@@ -46,7 +46,7 @@ ENG_API Eng::Node* Eng::Node::getChildAt(unsigned int index) const {
 ENG_API std::vector<Eng::Node*> Eng::Node::getChildren(void) const {
     return m_children;
 }
-ENG_API unsigned int Eng::Node::getNumberOfChildren(void) const {
+ENG_API int Eng::Node::getNumberOfChildren(void) const {
     return m_children.size();
 }
 
@@ -70,7 +70,4 @@ ENG_API glm::mat4 Eng::Node::getFinalMatrix(void) const {
     }
 
     return m_localMatrix;
-}
-ENG_API bool Eng::Node::render(glm::mat4 matrix, void* data) {
-    return false;
 }

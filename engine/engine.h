@@ -7,6 +7,7 @@
  */
 
 #pragma once
+#pragma warning(disable : 4996)
 
 
  
@@ -24,11 +25,13 @@
     #include <iostream>
     #include <memory> 
     #include <vector>
+    #include <map>
     #include <string>
     #include "glm/glm.hpp"
     #include <glm/gtc/type_ptr.hpp>
     #include <glm/gtc/matrix_transform.hpp>
     #include <glm/gtx/string_cast.hpp>
+    #include <glm/gtc/packing.hpp>
     #include <GL/freeglut.h>
     #include <FreeImage.h>
     #include <fstream>
@@ -61,10 +64,13 @@
       #define ENG_API __declspec(dllimport)
    #endif      
 
+   #define SEPARATOR "\\"
+
    // Get rid of annoying warnings:
    #pragma warning(disable : 4251) 
 #else // Under linux
    #define ENG_API
+   #define SEPARATOR "/"
 #endif
 
 
@@ -79,18 +85,24 @@ namespace Eng {
  // #INCLUDE //
  //////////////   
 
+#include "vertex.h"
+#include "object.h"
+#include "texture.h"
+#include "node.h"
+#include "list.h"
+#include "material.h"
+#include "mesh.h"
 #include "camera.h"
 #include "light.h"
+#include "shadow.h"
 #include "pointLight.h"
 #include "spotLight.h"
 #include "directionalLight.h"
-#include "material.h"
-#include "mesh.h"
-#include "node.h"
-#include "object.h"
-#include "texture.h"
-#include "vertex.h"
-#include "scene.h"
+#include "ovoreader.h"
+#include "ovLight.h"
+#include "ovMesh.h"
+#include "ovObject.h"
+
 
 
 
@@ -123,11 +135,6 @@ public: //
    // Singleton:
    static Base &getInstance();
    
-   //getter
-   Scene getScene() const;
-
-   //setter
-   void setScene(const Scene);
 
    // Init/free:
    bool init();
@@ -148,7 +155,6 @@ private: //
    struct Reserved;
    std::unique_ptr<Reserved> reserved;
 
-   Scene renderedScene;
 
    // Const/dest:
    Base();

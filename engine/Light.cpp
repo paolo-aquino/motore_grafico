@@ -1,13 +1,16 @@
 #include "engine.h" 
 
 ENG_API Eng::Light::Light(const std::string name, const unsigned int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular) 
-	: Eng::Node::Node{ name }, m_lightNumber{ lightNumber }, m_ambient{ ambient }, m_diffuse{ diffuse }, m_specular{ specular },
+    : Eng::Node::Node{ name }, m_lightNumber{ lightNumber }, m_ambient{ ambient }, m_diffuse{ diffuse }, m_specular{ specular },
 	m_position{ 0.0f, 0.0f, 0.0f, 1.0f }, m_constantAttenuation{ 1.0f }, m_linearAttenuation{ 0.0f }, m_quadraticAttenuation{ 0.0f },
-	m_intensity{ 7.0f } {
+	m_intensity{ 7.0f } 
+{
+    //TODO questo da inserire nell'init
 	glEnable(GL_LIGHTING);
 	glEnable(m_lightNumber);
 	glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
 }
+
 ENG_API Eng::Light::~Light(void) {
 	Eng::Light::nextNumber--;
 }
@@ -45,7 +48,6 @@ ENG_API unsigned int Eng::Light::getLightNumber() const {
 ENG_API float Eng::Light::getConstantAttenuation() const { return m_constantAttenuation; }
 ENG_API float Eng::Light::getLinearAttenuation() const { return m_linearAttenuation; }
 ENG_API float Eng::Light::getQuadraticAttenuation() const { return m_quadraticAttenuation; }
-ENG_API float Eng::Light::getIntensity() const { return m_intensity; }
 
 ENG_API void Eng::Light::setConstantAttenuation(float constantAttenuation) { m_constantAttenuation = constantAttenuation; }
 ENG_API void Eng::Light::setLinearAttenuation(float linearAttenuation) { m_linearAttenuation = linearAttenuation; }
@@ -59,4 +61,20 @@ ENG_API void Eng::Light::initLight() {
     glLightfv(m_lightNumber, GL_AMBIENT, glm::value_ptr(m_ambient));
     glLightfv(m_lightNumber, GL_DIFFUSE, glm::value_ptr(m_diffuse * m_intensity));
     glLightfv(m_lightNumber, GL_SPECULAR, glm::value_ptr(m_specular));
+}
+
+ENG_API bool Eng::Light::render(glm::mat4 matrix, void* ptr) {
+    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
+
+    glLightfv(m_lightNumber, GL_AMBIENT, glm::value_ptr(m_ambient));
+    glLightfv(m_lightNumber, GL_DIFFUSE, glm::value_ptr(m_diffuse * m_intensity));
+    glLightfv(m_lightNumber, GL_SPECULAR, glm::value_ptr(m_specular));
+
+    glLightfv(m_lightNumber, GL_CONSTANT_ATTENUATION, &m_constantAttenuation);
+    glLightfv(m_lightNumber, GL_LINEAR_ATTENUATION, &m_linearAttenuation);
+    glLightfv(m_lightNumber, GL_QUADRATIC_ATTENUATION, &m_quadraticAttenuation);
+
+    glLightfv(m_lightNumber, GL_POSITION, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, m_position.w)));
+
+    return true;
 }

@@ -15,7 +15,8 @@ class ENG_API Light : public Eng::Node
 public:  //
 ///////////
 
-	Light(const std::string, const unsigned int);
+	Light(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	Light();
 	~Light(void);
 
 	unsigned int getLightNumber(void) const;
@@ -37,7 +38,7 @@ public:  //
 
 	static unsigned int getNextLightNumber(void);
 
-	virtual bool render() override;
+	virtual bool render(glm::mat4, void*) override;
 
 	virtual void setLocalMatrix(glm::mat4) override;
 

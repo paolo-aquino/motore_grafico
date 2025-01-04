@@ -6,14 +6,15 @@ class ENG_API Mesh : public Eng::Node
 public:
 
     Mesh(std::string, Eng::Material);
+    Mesh() {}
     ~Mesh();
 
     void addVertex(Eng::Vertex*, unsigned int);
     std::vector<Eng::Vertex*> getVertices(unsigned int) const;
 
-    virtual bool render() override;
+    virtual bool render(glm::mat4, void*) override;
 
-    Eng::Material* getMaterial(void) const;
+    Eng::Material* getMaterial(void);
     
     glm::vec4 getColorBasedOnID(unsigned int);
 

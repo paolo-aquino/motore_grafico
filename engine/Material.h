@@ -1,6 +1,6 @@
 #pragma once 
 
-class ENG_API Material : Eng::Object
+class ENG_API Material : public Eng::Object
 {
 public:
 
@@ -26,7 +26,7 @@ public:
 	Eng::Texture* getTexture(void) const;
 	void setTexture(Eng::Texture*);
 
-	virtual bool render() override;
+	virtual bool render(glm::mat4, void*) override;
 
 	static int test();
 

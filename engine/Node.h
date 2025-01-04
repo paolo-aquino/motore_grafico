@@ -18,6 +18,7 @@ public:  //
 ///////////
 
     Node(std::string);
+    Node() {}
     ~Node();
 
     Node* getParent(void) const;
@@ -30,7 +31,7 @@ public:  //
     bool removeChild(Node*);
     Node* getChildAt(unsigned int) const;
     std::vector<Node*> getChildren(void) const;
-    unsigned int getNumberOfChildren(void) const;
+    int getNumberOfChildren(void) const;
 
     glm::vec3 getWorldPosition(void) const;
     virtual void setWorldPosition(glm::vec3);
@@ -39,7 +40,7 @@ public:  //
     void setScale(float);
 
     glm::mat4 getFinalMatrix(void) const;
-    virtual bool render() override;
+    virtual bool render(glm::mat4, void*);
 
     static int test();
 

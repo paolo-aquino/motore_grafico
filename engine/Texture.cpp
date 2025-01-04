@@ -61,7 +61,7 @@ ENG_API void Eng::Texture::setTextureID(std::string filepath) {
     loadTexture(filepath);
 }
 
-ENG_API bool Eng::Texture::render() {
+ENG_API bool Eng::Texture::render(glm::mat4, void*) {
     glBindTexture(GL_TEXTURE_2D, m_textureID);
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);

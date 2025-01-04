@@ -85,8 +85,10 @@
     <ClCompile Include="mesh.cpp" />
     <ClCompile Include="node.cpp" />
     <ClCompile Include="object.cpp" />
+    <ClCompile Include="ovoreader.cpp" />
     <ClCompile Include="pointLight.cpp" />
-    <ClCompile Include="scene.cpp" />
+    <ClCompile Include="list.cpp" />
+    <ClCompile Include="shadow.cpp" />
     <ClCompile Include="spotLight.cpp" />
     <ClCompile Include="texture.cpp" />
     <ClCompile Include="vertex.cpp" />
@@ -100,8 +102,13 @@
     <ClInclude Include="mesh.h" />
     <ClInclude Include="node.h" />
     <ClInclude Include="object.h" />
+    <ClInclude Include="ovLight.h" />
+    <ClInclude Include="ovMesh.h" />
+    <ClInclude Include="ovObject.h" />
+    <ClInclude Include="ovoreader.h" />
     <ClInclude Include="pointLight.h" />
-    <ClInclude Include="scene.h" />
+    <ClInclude Include="list.h" />
+    <ClInclude Include="shadow.h" />
     <ClInclude Include="spotLight.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vertex.h" />

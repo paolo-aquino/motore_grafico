@@ -7,34 +7,16 @@
  */
 
 #pragma once
-class ENG_API SpotLight : public Eng::Light
+class ENG_API SpotLight : public Eng::PointLight
 {
-	///////////
-public:  //
-	///////////
+public:
+    SpotLight(const std::string name, const unsigned int lightNumber, const glm::vec4 ambient,
+        const glm::vec4 diffuse, const glm::vec4 specular, const float cutOff, const glm::vec3 direction);
 
-	SpotLight(const std::string, const unsigned int, const glm::vec4, const glm::vec3, const float cutoff = 0.0f);
-	~SpotLight(void);
+    ~SpotLight() {};
 
-	//getter
-	glm::vec4 getPosition() const;
-	glm::vec3 getDirection() const;
-	float getCutOff() const;
-	//setter
-	void setPosition(float, float, float);
-	void setDirection(float, float, float);
-	void setCutOff(float);
+    bool render(glm::mat4, void*) override;
 
-	//render
-	void render();
-
-	///////////
-private: //
-	///////////
-
-    glm::vec4 position;
-    glm::vec3 direction;
-    float cutoff; //between 0 - 90
-
+private:
+    glm::vec3 m_direction;
 };
-
