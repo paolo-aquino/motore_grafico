@@ -71,3 +71,7 @@ ENG_API glm::mat4 Eng::Node::getFinalMatrix(void) const {
 
     return m_localMatrix;
 }
+
+ENG_API bool Eng::Node::render(glm::mat4 mat, void* attr) {
+    return false;
+}
