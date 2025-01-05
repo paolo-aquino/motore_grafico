@@ -142,12 +142,12 @@ public: //
    bool free();   
 
     //Callback functions
-
    void displayCallback();                 //-> FreeGLUT display callback
    void reshapeCallback(int width, int height); //-> FreeGLUT reshape callback
    void keyboardCallback(unsigned char key, int x, int y); //-> FreeGLUT keyboard callback
    void specialCallback(int key, int x, int y); //-> FreeGLUT special keyboard callback
    void closeCallback();                   //-> FreeGLUT close callback
+   void setActiveCamera(Camera camera);
 
 ///////////
 private: //

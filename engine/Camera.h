@@ -16,9 +16,9 @@ public:  //
 ///////////
 
     Camera(std::string);
-    virtual ~Camera(void);
+    ~Camera(void);
     
-    virtual glm::mat4 getProjectionMatrix(void) const = 0;
+    glm::mat4 getProjectionMatrix(void) const;
     
     glm::mat4 getViewMatrix(void) const;
     glm::mat4 lookAt(const glm::vec3&, const glm::vec3& = glm::vec3{0,1,0}) const;

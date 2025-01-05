@@ -12,6 +12,10 @@
 ENG_API Eng::Camera::Camera(std::string name) : Eng::Node::Node{ name } {}
 ENG_API Eng::Camera::~Camera(void) {}
 
+ENG_API glm::mat4 Eng::Camera::getProjectionMatrix(void) const {
+	return glm::inverse(getLocalMatrix());
+}
+
 ENG_API glm::mat4 Eng::Camera::getViewMatrix(void) const {
 	return glm::inverse(getFinalMatrix());
 }
