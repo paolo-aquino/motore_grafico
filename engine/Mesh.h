@@ -9,12 +9,12 @@ public:
     Mesh() {}
     ~Mesh();
 
-    void addVertex(Eng::Vertex*, unsigned int);
-    std::vector<Eng::Vertex*> getVertices(unsigned int) const;
+    void addVertex(std::shared_ptr<Eng::Vertex>, unsigned int);
+    std::vector<std::shared_ptr<Eng::Vertex>> getVertices(unsigned int) const;
 
     virtual bool render(glm::mat4, void*) override;
 
-    Eng::Material* getMaterial(void);
+    std::shared_ptr<Eng::Material> getMaterial(void);
     
     glm::vec4 getColorBasedOnID(unsigned int);
 
@@ -23,7 +23,7 @@ public:
 private:
 
     unsigned int m_lod;
-    Eng::Material m_material;
-    std::vector<std::vector<Eng::Vertex*>> m_vertices;
+    std::shared_ptr<Eng::Material> m_material;
+    std::vector<std::vector<std::shared_ptr<Eng::Vertex>>> m_vertices;
 };
 

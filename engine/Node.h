@@ -27,10 +27,12 @@ public:  //
     glm::mat4 getLocalMatrix(void) const;
     virtual void setLocalMatrix(glm::mat4);
 
-    bool addChild(Node*);
-    bool removeChild(Node*);
-    Node* getChildAt(unsigned int) const;
-    std::vector<Node*> getChildren(void) const;
+    bool addChild(std::shared_ptr<Eng::Node> child);
+    bool addChild(Eng::Node* childToAdd);
+
+    bool removeChild(std::shared_ptr<Eng::Node>);
+    std::shared_ptr<Eng::Node> getChildAt(unsigned int) const;
+    std::vector<std::shared_ptr<Eng::Node>> getChildren(void) const;
     unsigned int getNumberOfChildren(void) const;
 
     glm::vec3 getWorldPosition(void) const;
@@ -48,8 +50,8 @@ public:  //
 private: //
 ///////////	
     
-    Node *m_parent;
+    Node* m_parent;
     glm::mat4 m_localMatrix;
-    std::vector<Node*> m_children;
+    std::vector<std::shared_ptr<Node>> m_children;
     float m_scale;
 };

@@ -10,11 +10,11 @@ public:
     OvoReader();
     ~OvoReader();
 
-    Eng::Node* readFile(const char* path);
+    std::shared_ptr<Eng::Node> readFile(const char* path);
 
 private:
-    Eng::Node* recursiveLoad(FILE* dat);
+    std::shared_ptr<Eng::Node> recursiveLoad(FILE* dat);
 
-    std::map<std::string, Eng::Material*> m_materials;
-    std::vector<Eng::Vertex*> m_tempVertices;
+    std::map<std::string, std::shared_ptr<Eng::Material>> m_materials;
+    std::vector<std::shared_ptr<Eng::Vertex>> m_tempVertices;
 };

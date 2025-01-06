@@ -10,16 +10,16 @@ class ENG_API Shadow : public Eng::Node {
     //////////
 public: //
 
-    Shadow(Eng::Mesh* mesh);
+    Shadow(std::shared_ptr<Eng::Mesh> mesh);
 
     ~Shadow();
 
 public:
 
-    void addVertex(Eng::Vertex* v);
+    void addVertex(std::shared_ptr<Eng::Vertex> v);
 
 
-    std::vector<Eng::Vertex*> getVertices();
+    std::vector<std::shared_ptr<Eng::Vertex>> getVertices();
 
 
     virtual bool render(glm::mat4 transform, void* data) override;
@@ -29,7 +29,7 @@ private:
 
     float getDeepestPoint();
 
-    Eng::Mesh* meshToShadow;
+    std::shared_ptr<Eng::Mesh> meshToShadow;
 
-    std::vector<Eng::Vertex*> vertices;
+    std::vector<std::shared_ptr<Eng::Vertex>> vertices;
 };

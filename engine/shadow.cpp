@@ -1,26 +1,26 @@
 #include "engine.h"
 
 
-ENG_API Eng::Shadow::Shadow(Mesh* mesh):Node("ShadowOf"+mesh->getName())
+ENG_API Eng::Shadow::Shadow(std::shared_ptr<Eng::Mesh> mesh) : Node("ShadowOf" + mesh->getName()), meshToShadow{ mesh }
 {
-	meshToShadow = mesh;
-	for (Vertex* v : mesh->getVertices(0)) {
+	
+	for (std::shared_ptr<Eng::Vertex> v : mesh->getVertices(0)) {
 		addVertex(v);
 	}
 }
 
 ENG_API Eng::Shadow::~Shadow(){}
 
-void ENG_API Eng::Shadow::addVertex(Vertex* v)
+void ENG_API Eng::Shadow::addVertex(std::shared_ptr<Eng::Vertex> v)
 {
 	float deepestPoint = getDeepestPoint();
 	glm::vec3 position = v->getPosition();
 	position.y = deepestPoint+1.0f;
-	Vertex* projectedVertex = new Vertex(position, v->getNormal());
+	auto projectedVertex = std::make_shared<Eng::Vertex>(position, v->getNormal());
 	vertices.push_back(projectedVertex);
 }
 
-std::vector<Eng::Vertex*> ENG_API Eng::Shadow::getVertices()
+std::vector<std::shared_ptr<Eng::Vertex>> ENG_API Eng::Shadow::getVertices()
 {
 	return vertices;
 }
@@ -39,7 +39,7 @@ bool ENG_API Eng::Shadow::render(glm::mat4, void*)
 
 
 	glBegin(GL_TRIANGLES);
-	for (Vertex* v : vertices) {
+	for (std::shared_ptr<Eng::Vertex> v : vertices) {
 		glNormal3fv(glm::value_ptr(v->getNormal()));
 		glVertex3fv(glm::value_ptr(v->getPosition()));
 	}
@@ -52,9 +52,9 @@ bool ENG_API Eng::Shadow::render(glm::mat4, void*)
 
 float ENG_API Eng::Shadow::getDeepestPoint()
 {
-	std::vector<Vertex*> vertices = meshToShadow->getVertices(0);
+	std::vector<std::shared_ptr<Eng::Vertex>> vertices = meshToShadow->getVertices(0);
 	float deepestPoint = vertices.at(0)->getPosition().y;
-	for (Vertex* v : vertices) {
+	for (std::shared_ptr<Eng::Vertex> v : vertices) {
 		if (v->getPosition().y < deepestPoint)
 			deepestPoint = v->getPosition().y;
 	}

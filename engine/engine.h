@@ -123,53 +123,29 @@ namespace Eng {
         bool free();
 
         void setZBufferUsage(bool useZBuffer);
-
         void setBackgroundColor(float r, float g, float b, float a);
-
         void setWindowResizeHandler(void (*func)(int, int));
-
         bool isRunning();
-
         void clearWindow();
-
         void swapBuffers();
-
         void start();
-
         void reshapeCallback(int width, int height);
-
         void postWindowRedisplay();
-
         void update();
-
         void executeTests();
-
         void refreshAndSwapBuffers();
-
         void setKeyboardCallback(void (*func)(unsigned char, int, int));
-
         void setSpecialCallback(void (*func)(int, int, int));
-
         void removeObjectPickedCallback();
-
-        void setObjectPickedCallback(void (*func)(Node*, bool));
-
+        void setClickedObjectCallback(void (*func)(std::shared_ptr<Node>, bool));
         void loadScene(std::string sceneFile);
-
         void setActiveCamera(Camera camera);
-
-        void addCamera(Camera* camera);
-
+        void addCamera(std::shared_ptr<Camera> camera);
         Node loadNode(std::string nodeFile);
-
-        void addNode(Node node);
-
+        void addNode(std::shared_ptr<Node> node);
         void writeOnScreen(std::string text, glm::vec3 color, glm::vec2 coord, int textType);
-
         void startTimer(void (*func)(int), int duration);
-
         List* getList();
-
         bool clearList();
 
     ///////////
