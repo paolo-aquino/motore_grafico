@@ -10,46 +10,46 @@ ENG_API Eng::Material::Material(const std::string name, glm::vec4 emission, glm:
 
 ENG_API Eng::Material::~Material() {}
 
-ENG_API glm::vec4 Eng::Material::getEmission() const {
+glm::vec4 ENG_API Eng::Material::getEmission() const {
 	return m_emission;
 }
-ENG_API glm::vec4 Eng::Material::getAmbient() const {
+glm::vec4 ENG_API Eng::Material::getAmbient() const {
 	return m_ambient;
 }
-ENG_API glm::vec4 Eng::Material::getDiffuse() const {
+glm::vec4 ENG_API Eng::Material::getDiffuse() const {
 	return m_diffuse;
 }
-ENG_API glm::vec4 Eng::Material::getSpecular() const {
+glm::vec4 ENG_API Eng::Material::getSpecular() const {
 	return m_specular;
 }
-ENG_API float Eng::Material::getShininess() const {
+float ENG_API Eng::Material::getShininess() const {
 	return m_shininess;
 }
-ENG_API Eng::Texture* Eng::Material::getTexture() const {
+Eng::Texture ENG_API* Eng::Material::getTexture() const {
 	return m_texture;
 }
 
 
-ENG_API void Eng::Material::setEmission(glm::vec4 emission) {
+void ENG_API Eng::Material::setEmission(glm::vec4 emission) {
 	m_emission = emission;
 }
-ENG_API void Eng::Material::setAmbient(glm::vec4 ambient) {
+void ENG_API Eng::Material::setAmbient(glm::vec4 ambient) {
 	m_ambient = ambient;
 }
-ENG_API void Eng::Material::setDiffuse(glm::vec4 diffuse) {
+void ENG_API Eng::Material::setDiffuse(glm::vec4 diffuse) {
 	m_diffuse = diffuse;
 }
-ENG_API void Eng::Material::setSpecular(glm::vec4 specular) {
+void ENG_API Eng::Material::setSpecular(glm::vec4 specular) {
 	m_specular = specular;
 }
-ENG_API void Eng::Material::setShininess(float shininess) {
+void ENG_API Eng::Material::setShininess(float shininess) {
 	m_shininess = shininess;
 }
-ENG_API void Eng::Material::setTexture(Texture* texture) {
+void ENG_API Eng::Material::setTexture(Texture* texture) {
 	m_texture = texture;
 }
 
-ENG_API bool Eng::Material::render(glm::mat4 matrix, void* data) {
+bool ENG_API Eng::Material::render(glm::mat4 matrix, void* data) {
 
 	if (m_texture != nullptr)
 		m_texture->render(matrix, data);

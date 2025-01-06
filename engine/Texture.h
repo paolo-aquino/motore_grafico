@@ -6,16 +6,16 @@ class ENG_API Texture : public Eng::Object
 
 public:
 
-	Texture(const std::string&);
+	Texture(const std::string& name);
 	~Texture(void);
 
 	bool loadTexture(const std::string&);
 
-	void setTextureSettings(unsigned int, unsigned int);
+	void setTextureSettings(unsigned int width, unsigned int height);
 
 	void setTextureID(std::string);
 
-	virtual bool render(glm::mat4, void*) override;
+	virtual bool render(glm::mat4 matrix, void* data) override;
 
 	unsigned int getWidth() const;
 	unsigned int getHeight() const;

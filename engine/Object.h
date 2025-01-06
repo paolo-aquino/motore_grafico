@@ -16,7 +16,7 @@ class ENG_API Object
 public:  //
 ///////////
 
-	Object(std::string);
+	Object(std::string name);
 	Object(){}
 	virtual ~Object() = default;
 

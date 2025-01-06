@@ -10,19 +10,19 @@
 
 ENG_API Eng::Object::Object(std::string name) : m_name{ name }, m_id{getNextID()} {}
 
-ENG_API unsigned int Eng::Object::nextID{1};
-ENG_API unsigned int Eng::Object::getNextID() {
+unsigned int ENG_API Eng::Object::nextID{1};
+unsigned int ENG_API Eng::Object::getNextID() {
     return nextID++;
 }
 
 //Getter and Setter
-ENG_API unsigned int Eng::Object::getID(void) const {
+unsigned int ENG_API Eng::Object::getID(void) const {
     return m_id;
 }
 
-ENG_API std::string Eng::Object::getName(void) const {
+std::string ENG_API Eng::Object::getName(void) const {
     return m_name;
 }
-ENG_API void Eng::Object::setName(std::string name) {
+void ENG_API Eng::Object::setName(std::string name) {
     m_name = name;
 }

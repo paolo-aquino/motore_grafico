@@ -4,21 +4,21 @@
 ENG_API Eng::Node::Node(std::string name) : Eng::Object::Object{ name }, m_parent{ nullptr }, m_localMatrix{ glm::mat4{ 1.0f } }, m_scale{ 1.0f } {}
 ENG_API Eng::Node::~Node() {}
 
-ENG_API Eng::Node* Eng::Node::getParent(void) const {
+Eng::Node ENG_API* Eng::Node::getParent(void) const {
     return m_parent;
 }
-ENG_API void Eng::Node::setParent(Eng::Node* parent) {
+void ENG_API Eng::Node::setParent(Eng::Node* parent) {
     m_parent = parent;
 }
 
-ENG_API glm::mat4 Eng::Node::getLocalMatrix(void) const {
+glm::mat4 ENG_API Eng::Node::getLocalMatrix(void) const {
     return m_localMatrix;
 }
-ENG_API void Eng::Node::setLocalMatrix(glm::mat4 localMatrix) {
+void ENG_API Eng::Node::setLocalMatrix(glm::mat4 localMatrix) {
     m_localMatrix = localMatrix;
 }
 
-ENG_API bool Eng::Node::addChild(Eng::Node* child) {
+bool ENG_API Eng::Node::addChild(Eng::Node* child) {
     if (!child)
         return false;
     
@@ -27,7 +27,7 @@ ENG_API bool Eng::Node::addChild(Eng::Node* child) {
     
     return true;
 }
-ENG_API bool Eng::Node::removeChild(Eng::Node* child) {
+bool ENG_API Eng::Node::removeChild(Eng::Node* child) {
     auto found = std::find(m_children.begin(), m_children.end(), child);
 
     if ( found != m_children.end() ) {
@@ -37,34 +37,39 @@ ENG_API bool Eng::Node::removeChild(Eng::Node* child) {
 
     return false;
 }
-ENG_API Eng::Node* Eng::Node::getChildAt(unsigned int index) const {
+Eng::Node ENG_API* Eng::Node::getChildAt(unsigned int index) const {
     if (m_children.empty() || index >= m_children.size())
         return nullptr;
 
     return m_children.at(index);
 }
-ENG_API std::vector<Eng::Node*> Eng::Node::getChildren(void) const {
+std::vector<Eng::Node*> ENG_API Eng::Node::getChildren(void) const {
     return m_children;
 }
-ENG_API int Eng::Node::getNumberOfChildren(void) const {
-    return m_children.size();
+
+unsigned int ENG_API Eng::Node::getNumberOfChildren(void) const {
+    if (m_children.size() > static_cast<size_t>(UINT_MAX)) {
+        throw std::overflow_error("Number of children exceeds unsigned int range");
+    }
+    return static_cast<unsigned int>(m_children.size());
 }
 
-ENG_API glm::vec3 Eng::Node::getWorldPosition(void) const {
+
+glm::vec3 ENG_API Eng::Node::getWorldPosition(void) const {
     return glm::vec3(getFinalMatrix()[3]);
 }
-ENG_API void Eng::Node::setWorldPosition(glm::vec3 position) {
+void ENG_API Eng::Node::setWorldPosition(glm::vec3 position) {
     m_localMatrix[3] = glm::vec4{ position, 1.0f };
 }
 
-ENG_API float Eng::Node::getScale(void) const {
+float ENG_API Eng::Node::getScale(void) const {
     return m_scale;
 }
-ENG_API void Eng::Node::setScale(float scale) {
+void ENG_API Eng::Node::setScale(float scale) {
     m_scale = scale;
 }
 
-ENG_API glm::mat4 Eng::Node::getFinalMatrix(void) const {
+glm::mat4 ENG_API Eng::Node::getFinalMatrix(void) const {
     if (m_parent) {
         return m_parent->getFinalMatrix() * m_localMatrix;
     }
@@ -72,6 +77,6 @@ ENG_API glm::mat4 Eng::Node::getFinalMatrix(void) const {
     return m_localMatrix;
 }
 
-ENG_API bool Eng::Node::render(glm::mat4 mat, void* attr) {
+bool ENG_API Eng::Node::render(glm::mat4 mat, void* attr) {
     return false;
 }

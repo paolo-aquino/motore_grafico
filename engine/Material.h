@@ -5,7 +5,7 @@ class ENG_API Material : public Eng::Object
 public:
 
 	Material();
-	Material(const std::string, glm::vec4, glm::vec4, glm::vec4, glm::vec4, float);
+	Material(const std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shininess);
 	~Material();
 
 	float getShininess(void) const;
@@ -26,7 +26,7 @@ public:
 	Eng::Texture* getTexture(void) const;
 	void setTexture(Eng::Texture*);
 
-	virtual bool render(glm::mat4, void*) override;
+	virtual bool render(glm::mat4 matrix, void* data) override;
 
 	static int test();
 

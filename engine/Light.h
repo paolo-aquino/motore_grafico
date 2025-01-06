@@ -16,7 +16,7 @@ class ENG_API Light : public Eng::Node
 public:  //
 ///////////
 
-	Light(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
+	Light(const std::string name, const unsigned int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular);
 	Light();
 	~Light(void);
 
@@ -39,7 +39,7 @@ public:  //
 
 	static unsigned int getNextLightNumber(void);
 
-	virtual bool render(glm::mat4, void*) override;
+	virtual bool render(glm::mat4 matrix, void* data) override;
 
 	virtual void setLocalMatrix(glm::mat4) override;
 
@@ -61,6 +61,4 @@ private: //
     float m_linearAttenuation;
     float m_quadraticAttenuation;
     float m_intensity;
-
-    void initLight();
 };

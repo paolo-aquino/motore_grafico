@@ -7,17 +7,12 @@
  */
 
 #pragma once
-#pragma warning(disable : 4996)
 
-
-
- 
  //////////////
  // #INCLUDE //
  //////////////
 
    // C/C++:
-   
     #define GLM_ENABLE_EXPERIMENTAL
     #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
     #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
@@ -38,23 +33,17 @@
     #include <fstream>
     #include <sstream>
 
-
-
-    
-
-
-
 /////////////
 // VERSION //
 /////////////
 
    // Generic info:
 #ifdef _DEBUG
-   #define LIB_NAME      "My Graphics Engine v0.1a (debug)"   ///< Library credits
+   #define LIB_NAME      "My Graphics Engine v0.1a (debug)"     ///< Library credits
 #else
-   #define LIB_NAME      "My Graphics Engine v0.1a"   ///< Library credits
+   #define LIB_NAME      "My Graphics Engine v0.1a"             ///< Library credits
 #endif
-   #define LIB_VERSION   10                           ///< Library version (divide by 10)
+   #define LIB_VERSION   10                                     ///< Library version (divide by 10)
 
    // Export API:
 #ifdef _WINDOWS
@@ -75,93 +64,128 @@
 #endif
 
 
-
 ///////////////
 // NAMESPACE //
 ///////////////
 
+
 namespace Eng {
 
- //////////////
- // #INCLUDE //
- //////////////   
+    //////////////
+    // #INCLUDE //
+    //////////////   
 
-#include "vertex.h"
-#include "object.h"
-#include "texture.h"
-#include "node.h"
-#include "list.h"
-#include "material.h"
-#include "mesh.h"
-#include "camera.h"
-#include "light.h"
-#include "shadow.h"
-#include "pointLight.h"
-#include "spotLight.h"
-#include "directionalLight.h"
-#include "ovoreader.h"
-#include "ovLight.h"
-#include "ovMesh.h"
-#include "ovObject.h"
-
-
+    #include "vertex.h"
+    #include "object.h"
+    #include "texture.h"
+    #include "node.h"
+    #include "list.h"
+    #include "material.h"
+    #include "mesh.h"
+    #include "camera.h"
+    #include "light.h"
+    #include "shadow.h"
+    #include "pointLight.h"
+    #include "spotLight.h"
+    #include "directionalLight.h"
+    #include "ovoreader.h"
+    #include "ovLight.h"
+    #include "ovMesh.h"
+    #include "ovObject.h"
 
 
+    ///////////////////////
+    // MAIN ENGINE CLASS //
+    ///////////////////////
 
 
-   // You can subinclude here other headers of your engine...
+    /**
+    * @brief Base engine main class. This class is a singleton.
+    */
+    class ENG_API Base final
+    {
+    //////////
+    public: //
+    //////////	      
 
+        // Const/dest:
+        Base(Base const&) = delete;
+        ~Base();
 
+        // Operators:
+        void operator=(Base const&) = delete;
 
-///////////////////////
-// MAIN ENGINE CLASS //
-///////////////////////
+        // Singleton:
+        static Base& getInstance();
 
-/**
- * @brief Base engine main class. This class is a singleton.
- */
-class ENG_API Base final
-{
-//////////
-public: //
-//////////	      
+        // Init/free:
+        bool init();
+        bool free();
 
-   // Const/dest:
-   Base(Base const &) = delete;
-   ~Base();
+        void setZBufferUsage(bool useZBuffer);
 
-   // Operators:
-   void operator=(Base const &) = delete;
+        void setBackgroundColor(float r, float g, float b, float a);
 
-   // Singleton:
-   static Base &getInstance();
-   
+        void setWindowResizeHandler(void (*func)(int, int));
 
-   // Init/free:
-   bool init();
-   bool free();   
+        bool isRunning();
 
-    //Callback functions
+        void clearWindow();
 
-   void displayCallback();                 //-> FreeGLUT display callback
-   void reshapeCallback(int width, int height); //-> FreeGLUT reshape callback
-   void keyboardCallback(unsigned char key, int x, int y); //-> FreeGLUT keyboard callback
-   void specialCallback(int key, int x, int y); //-> FreeGLUT special keyboard callback
-   void closeCallback();                   //-> FreeGLUT close callback
+        void swapBuffers();
 
-///////////
-private: //
-///////////	
-   // Reserved:
-   struct Reserved;
-   std::unique_ptr<Reserved> reserved;
+        void start();
 
+        void reshapeCallback(int width, int height);
 
-   // Const/dest:
-   Base();
+        void postWindowRedisplay();
 
-   void registerCallbacks();
-};
+        void update();
+
+        void executeTests();
+
+        void refreshAndSwapBuffers();
+
+        void setKeyboardCallback(void (*func)(unsigned char, int, int));
+
+        void setSpecialCallback(void (*func)(int, int, int));
+
+        void removeObjectPickedCallback();
+
+        void setObjectPickedCallback(void (*func)(Node*, bool));
+
+        void loadScene(std::string sceneFile);
+
+        void setActiveCamera(Camera camera);
+
+        void addCamera(Camera* camera);
+
+        Node loadNode(std::string nodeFile);
+
+        void addNode(Node node);
+
+        void writeOnScreen(std::string text, glm::vec3 color, glm::vec2 coord, int textType);
+
+        void startTimer(void (*func)(int), int duration);
+
+        List* getList();
+
+        bool clearList();
+
+    ///////////
+    private: //
+    ///////////	
+
+        // Reserved:
+        struct Reserved;
+        std::unique_ptr<Reserved> reserved;
+
+        // Const/dest:
+        Base();
+
+        static void displayCallback();
+        static void execZBufferSetup();
+    };
+
 
 }; // end of namespace Eng::
-

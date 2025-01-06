@@ -7,14 +7,15 @@
  */
 
 #pragma once
+
 class ENG_API DirectionalLight : public Eng::Light
 {
 public:
-	DirectionalLight(const std::string, const unsigned int, const glm::vec4, const glm::vec4, const glm::vec4);
-	~DirectionalLight();
+	DirectionalLight(const std::string name, const unsigned int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular);
+	~DirectionalLight(void);
 
 	//render
-	bool render(glm::mat4, void*) override;
+	bool render(glm::mat4 matrix, void* data) override;
 
-	void setLocalMatrix(glm::mat4) override;
+	void setLocalMatrix(glm::mat4 matrix) override;
 };

@@ -1,10 +1,10 @@
 #include "engine.h" 
 
 ENG_API Eng::Mesh::Mesh(std::string name, Eng::Material material) : Eng::Node::Node{name},
-	m_material{ material } {}
+m_material{ material }, m_lod{ 0 } {}
 ENG_API Eng::Mesh::~Mesh() {}
 
-ENG_API void Eng::Mesh::addVertex(Eng::Vertex* v, unsigned int lod) {
+void ENG_API Eng::Mesh::addVertex(Eng::Vertex* v, unsigned int lod) {
     if (m_vertices.size() <= lod) {
         std::vector<Vertex*> tempVec;
         tempVec.push_back(v);
@@ -14,11 +14,11 @@ ENG_API void Eng::Mesh::addVertex(Eng::Vertex* v, unsigned int lod) {
         m_vertices.at(lod).push_back(v);
 }
 
-ENG_API std::vector<Eng::Vertex*> Eng::Mesh::getVertices(unsigned int lod) const {
+std::vector<Eng::Vertex*> ENG_API Eng::Mesh::getVertices(unsigned int lod) const {
     return m_vertices.at(lod);
 }
 
-ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* data) {
+bool ENG_API Eng::Mesh::render(glm::mat4 matrix, void* data) {
 
     m_material.render(matrix, data); //render material, that render texture
     glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
@@ -35,11 +35,11 @@ ENG_API bool Eng::Mesh::render(glm::mat4 matrix, void* data) {
     return true;
 }
 
-ENG_API Eng::Material* Eng::Mesh::getMaterial(void) {
+Eng::Material ENG_API* Eng::Mesh::getMaterial(void) {
     return &m_material;
 }
 
-ENG_API glm::vec4 Eng::Mesh::getColorBasedOnID(unsigned int id)
+glm::vec4 ENG_API Eng::Mesh::getColorBasedOnID(unsigned int id)
 {
     float r = (float)((id >> 16) & 0xFF) / 255.0f;
     float g = (float)((id >> 8) & 0xFF) / 255.0f;

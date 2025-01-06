@@ -12,6 +12,7 @@
 
 class ENG_API List : public Eng::Object
 {
+public:
     List(){}
 
     void addEntry(Eng::Node* node);
@@ -29,7 +30,7 @@ class ENG_API List : public Eng::Object
     int size();
 
 private:
-    static const unsigned int MAX_LIGHTS;
+    static const unsigned int MAX_LIGHTS{8};
     
     std::list<Eng::Node*> m_list;
 };

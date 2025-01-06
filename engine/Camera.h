@@ -15,14 +15,10 @@ class ENG_API Camera : public Eng::Node
 public:  //
 ///////////
 
-    Camera(std::string);
-    virtual ~Camera(void);
-    
-    virtual glm::mat4 getProjectionMatrix(void) const = 0;
-    
-    glm::mat4 getViewMatrix(void) const;
-    glm::mat4 lookAt(const glm::vec3&, const glm::vec3& = glm::vec3{0,1,0}) const;
+    Camera(std::string name);
+    Camera(){}
+    ~Camera(void);
 
-    glm::mat4 getInverseMatrix(void) const;
-    void setUserLocalMatrix(float, float, float, float, float, float);
+    glm::mat4 getInverseMatrix(void);
+    void setUserLocalMatrix(float x, float y, float z, float rx, float ry, float rz);
 };

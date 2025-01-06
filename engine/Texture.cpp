@@ -5,7 +5,7 @@ ENG_API Eng::Texture::Texture(const std::string& name) : Eng::Object::Object{nam
     m_bitmap{ new unsigned char[256 * 256 * 3] }{}
 ENG_API Eng::Texture::~Texture() {}
 
-ENG_API bool Eng::Texture::loadTexture(const std::string& filePath) {
+bool ENG_API Eng::Texture::loadTexture(const std::string& filePath) {
 
     std::cout << "Loading texture from file: " << filePath << std::endl;
 
@@ -43,25 +43,25 @@ ENG_API bool Eng::Texture::loadTexture(const std::string& filePath) {
     return true;
 }
 
-ENG_API unsigned int Eng::Texture::getWidth() const {
+unsigned int ENG_API Eng::Texture::getWidth() const {
     return m_width;
 }
 
-ENG_API unsigned int Eng::Texture::getHeight() const {
-    return m_width;
+unsigned int ENG_API Eng::Texture::getHeight() const {
+    return m_height;
 }
 
 // Set texture settings
-ENG_API void Eng::Texture::setTextureSettings(unsigned int width, unsigned int height) {
+void ENG_API Eng::Texture::setTextureSettings(unsigned int width, unsigned int height) {
     m_width = width;
     m_height = height;
 }
 
-ENG_API void Eng::Texture::setTextureID(std::string filepath) {
+void ENG_API Eng::Texture::setTextureID(std::string filepath) {
     loadTexture(filepath);
 }
 
-ENG_API bool Eng::Texture::render(glm::mat4, void*) {
+bool ENG_API Eng::Texture::render(glm::mat4, void*) {
     glBindTexture(GL_TEXTURE_2D, m_textureID);
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);

@@ -11,7 +11,7 @@ ENG_API Eng::Shadow::Shadow(Mesh* mesh):Node("ShadowOf"+mesh->getName())
 
 ENG_API Eng::Shadow::~Shadow(){}
 
-ENG_API void Eng::Shadow::addVertex(Vertex* v)
+void ENG_API Eng::Shadow::addVertex(Vertex* v)
 {
 	float deepestPoint = getDeepestPoint();
 	glm::vec3 position = v->getPosition();
@@ -20,12 +20,12 @@ ENG_API void Eng::Shadow::addVertex(Vertex* v)
 	vertices.push_back(projectedVertex);
 }
 
-ENG_API std::vector<Eng::Vertex*> Eng::Shadow::getVertices()
+std::vector<Eng::Vertex*> ENG_API Eng::Shadow::getVertices()
 {
 	return vertices;
 }
 
-ENG_API bool Eng::Shadow::render(glm::mat4, void*)
+bool ENG_API Eng::Shadow::render(glm::mat4, void*)
 {
 	//create a shadow material
 	glEnable(GL_BLEND);
@@ -50,7 +50,7 @@ ENG_API bool Eng::Shadow::render(glm::mat4, void*)
 	return true;
 }
 
-ENG_API float Eng::Shadow::getDeepestPoint()
+float ENG_API Eng::Shadow::getDeepestPoint()
 {
 	std::vector<Vertex*> vertices = meshToShadow->getVertices(0);
 	float deepestPoint = vertices.at(0)->getPosition().y;
@@ -60,4 +60,3 @@ ENG_API float Eng::Shadow::getDeepestPoint()
 	}
 	return deepestPoint;
 }
-
