@@ -265,11 +265,10 @@ Eng::Node ENG_API Eng::Base::loadNode(std::string pathName)
     return car;
 }
 
-void ENG_API Eng::Base::addNode(Node node)
-{
-    Node* _node = new Node(node);
-    reserved->list.addEntry(_node);
+void ENG_API Eng::Base::addNode(std::shared_ptr<Node> node) {
+    reserved->list.addEntry(node);
 }
+
 
 void ENG_API Eng::Base::writeOnScreen(std::string text, glm::vec3 color, glm::vec2 coord, int textType)
 {
@@ -336,7 +335,7 @@ void ENG_API Eng::Base::removeObjectPickedCallback() {
     glutMouseFunc(NULL);
 }
 
-void ENG_API Eng::Base::setObjectPickedCallback(void (*func)(Node* n, bool mousePressed)) {
+void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(Node* n, bool mousePressed)) {
     static std::function<void(int, int)> lambdaWrapper = [this, func](int x, int y) {
         if (x == -1 && y == -1)
             return func(nullptr, false);

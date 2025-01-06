@@ -1,26 +1,31 @@
 #include "engine.h" 
 
-void ENG_API Eng::List::addEntry(Node* root) {
-    Node* node = root->getChildAt(0);
+void ENG_API Eng::List::addEntry(std::shared_ptr<Node> root) {
+    if (!root) return; // Handle nullptr case
 
+    std::shared_ptr<Node> node = root->getChildAt(0); // Assume getChildAt returns a shared_ptr
     int children = root->getNumberOfChildren();
+
     for (int i = 1; i <= children; i++) {
-        Light* v;
+        std::shared_ptr<Light> lightNode = std::dynamic_pointer_cast<Light>(node);
 
-        if ((v = dynamic_cast<Light*>(node))) {
-            if (v->getLightNumber() <= GL_LIGHT7)
-                m_list.push_front(node);
-        } else {
-            m_list.push_back(node);
+        if (lightNode) {
+            if (lightNode->getLightNumber() <= GL_LIGHT7) {
+                m_list.push_front(node); // Use shared_ptr
+            }
+        }
+        else {
+            m_list.push_back(node); // Use shared_ptr
         }
 
-        if (node != NULL && node->getNumberOfChildren() > 0) {
-            addEntry(node);
+        if (node && node->getNumberOfChildren() > 0) {
+            addEntry(node); // Recursive call with shared_ptr
         }
 
-        node = root->getChildAt(i);
+        node = root->getChildAt(i); // Get next child as shared_ptr
     }
 }
+
 
 void ENG_API Eng::List::popEntry() {
     m_list.pop_back();

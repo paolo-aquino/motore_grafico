@@ -152,7 +152,7 @@ namespace Eng {
 
         void removeObjectPickedCallback();
 
-        void setObjectPickedCallback(void (*func)(Node*, bool));
+        void setClickedObjectCallback(void (*func)(Node*, bool));
 
         void loadScene(std::string sceneFile);
 
@@ -162,7 +162,7 @@ namespace Eng {
 
         Node loadNode(std::string nodeFile);
 
-        void addNode(Node node);
+        void addNode(std::shared_ptr<Node> node);
 
         void writeOnScreen(std::string text, glm::vec3 color, glm::vec2 coord, int textType);
 

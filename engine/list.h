@@ -15,7 +15,7 @@ class ENG_API List : public Eng::Object
 public:
     List(){}
 
-    void addEntry(Eng::Node* node);
+    void addEntry(std::shared_ptr<Eng::Node> root);
 
     void popEntry();
 
@@ -32,5 +32,5 @@ public:
 private:
     static const unsigned int MAX_LIGHTS{8};
     
-    std::list<Eng::Node*> m_list;
+    std::list<std::shared_ptr<Eng::Node>> m_list;
 };

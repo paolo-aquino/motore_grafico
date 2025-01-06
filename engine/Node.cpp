@@ -18,7 +18,7 @@ void ENG_API Eng::Node::setLocalMatrix(glm::mat4 localMatrix) {
     m_localMatrix = localMatrix;
 }
 
-bool ENG_API Eng::Node::addChild(Eng::Node* child) {
+bool ENG_API Eng::Node::addChild(std::shared_ptr<Eng::Node> child) {
     if (!child)
         return false;
     
@@ -27,7 +27,7 @@ bool ENG_API Eng::Node::addChild(Eng::Node* child) {
     
     return true;
 }
-bool ENG_API Eng::Node::removeChild(Eng::Node* child) {
+bool ENG_API Eng::Node::removeChild(std::shared_ptr<Eng::Node> child) {
     auto found = std::find(m_children.begin(), m_children.end(), child);
 
     if ( found != m_children.end() ) {
@@ -37,13 +37,13 @@ bool ENG_API Eng::Node::removeChild(Eng::Node* child) {
 
     return false;
 }
-Eng::Node ENG_API* Eng::Node::getChildAt(unsigned int index) const {
+std::shared_ptr<Eng::Node> ENG_API Eng::Node::getChildAt(unsigned int index) const {
     if (m_children.empty() || index >= m_children.size())
         return nullptr;
 
     return m_children.at(index);
 }
-std::vector<Eng::Node*> ENG_API Eng::Node::getChildren(void) const {
+std::vector<std::shared_ptr<Eng::Node>> ENG_API Eng::Node::getChildren(void) const {
     return m_children;
 }
 
