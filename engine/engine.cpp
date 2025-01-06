@@ -47,7 +47,7 @@ struct Eng::Base::Reserved
 
     // Camera:
     std::shared_ptr<Camera> activeCamera;
-    std::vector<Camera*> cameras;
+    std::vector<std::shared_ptr<Camera>> cameras;
     
     // Colors-alpha:
     float red;
@@ -60,7 +60,7 @@ struct Eng::Base::Reserved
      */
     Reserved() : initFlag{ false }, zBufferFlag{ false }, isMainLoopRunning{ false },
         windowID{ 0 }, reader{ Eng::OvoReader::OvoReader() }, activeCamera{ std::make_shared<Camera>() },
-        cameras{std::vector<Camera*>()}, red{ 0.0f }, green{ 0.0f }, blue{ 0.0f }, alpha{ 1.0f }
+        red{ 0.0f }, green{ 0.0f }, blue{ 0.0f }, alpha{ 1.0f }
     {
     }
 };
@@ -243,13 +243,13 @@ void ENG_API Eng::Base::displayCallback()
     instance.reserved->list.render(instance.reserved->activeCamera->getInverseMatrix(), nullptr);
 }
 
-void ENG_API Eng::Base::addCamera(Camera* camera) {
+void ENG_API Eng::Base::addCamera(std::shared_ptr<Camera> camera) {
     reserved->cameras.push_back(camera);
 }
 
 void ENG_API Eng::Base::loadScene(std::string pathName)
 {
-    Node* root = reserved->reader.readFile(pathName.c_str());
+    std::shared_ptr<Eng::Node> root = reserved->reader.readFile(pathName.c_str());
     reserved->list.addEntry(root);
 }
 
@@ -260,9 +260,8 @@ void ENG_API Eng::Base::setActiveCamera(Camera camera)
 
 Eng::Node ENG_API Eng::Base::loadNode(std::string pathName)
 {
-    Node* _car = reserved->reader.readFile(pathName.c_str());
-    Node car = *_car;
-    return car;
+    std::shared_ptr<Eng::Node> object = reserved->reader.readFile(pathName.c_str());
+    return std::move(*object);
 }
 
 void ENG_API Eng::Base::addNode(std::shared_ptr<Node> node) {
@@ -335,7 +334,7 @@ void ENG_API Eng::Base::removeObjectPickedCallback() {
     glutMouseFunc(NULL);
 }
 
-void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(Node* n, bool mousePressed)) {
+void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(std::shared_ptr<Node> n, bool mousePressed)) {
     static std::function<void(int, int)> lambdaWrapper = [this, func](int x, int y) {
         if (x == -1 && y == -1)
             return func(nullptr, false);
@@ -359,7 +358,7 @@ void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(Node* n, bool mous
         glEnable(GL_TEXTURE_2D);
 
         int id = (pixel[0] << 16) | (pixel[1] << 8) | (pixel[2] << 0);
-        Node* n = reserved->list.getObjectById(id);
+        std::shared_ptr<Node> n = std::shared_ptr<Eng::Node>(reserved->list.getObjectById(id));
         if (n != nullptr) {
             return func(n, true);
         }

@@ -23,9 +23,9 @@ public:
 
     void clear();
 
-    Eng::Node* getObject(int index);
+    std::shared_ptr<Eng::Node> getObject(int index);
 
-    Eng::Node* getObjectById(int id);
+    std::shared_ptr<Eng::Node> getObjectById(int id);
 
     int size();
 

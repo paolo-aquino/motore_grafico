@@ -1,12 +1,12 @@
 #include "engine.h" 
 
 ENG_API Eng::Mesh::Mesh(std::string name, Eng::Material material) : Eng::Node::Node{name},
-m_material{ material }, m_lod{ 0 } {}
+m_material{ std::make_shared<Eng::Material>(material) }, m_lod{ 0 } {}
 ENG_API Eng::Mesh::~Mesh() {}
 
-void ENG_API Eng::Mesh::addVertex(Eng::Vertex* v, unsigned int lod) {
+void ENG_API Eng::Mesh::addVertex(std::shared_ptr<Eng::Vertex> v, unsigned int lod) {
     if (m_vertices.size() <= lod) {
-        std::vector<Vertex*> tempVec;
+        std::vector<std::shared_ptr<Eng::Vertex>> tempVec;
         tempVec.push_back(v);
         m_vertices.push_back(tempVec);
     }
@@ -14,18 +14,18 @@ void ENG_API Eng::Mesh::addVertex(Eng::Vertex* v, unsigned int lod) {
         m_vertices.at(lod).push_back(v);
 }
 
-std::vector<Eng::Vertex*> ENG_API Eng::Mesh::getVertices(unsigned int lod) const {
+std::vector<std::shared_ptr<Eng::Vertex>> ENG_API Eng::Mesh::getVertices(unsigned int lod) const {
     return m_vertices.at(lod);
 }
 
 bool ENG_API Eng::Mesh::render(glm::mat4 matrix, void* data) {
 
-    m_material.render(matrix, data); //render material, that render texture
+    m_material->render(matrix, data); //render material, that render texture
     glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
     glFrontFace(GL_CCW);
     glBegin(GL_TRIANGLES);
 
-    for (Vertex* v : m_vertices.at(m_lod)) {
+    for (std::shared_ptr<Eng::Vertex> v : m_vertices.at(m_lod)) {
         glColor4fv(glm::value_ptr(getColorBasedOnID(getID())));
         glNormal3fv(glm::value_ptr(v->getNormal() * getScale()));
         glTexCoord2fv(glm::value_ptr(v->getTextureCoordinates() * getScale()));
@@ -35,8 +35,8 @@ bool ENG_API Eng::Mesh::render(glm::mat4 matrix, void* data) {
     return true;
 }
 
-Eng::Material ENG_API* Eng::Mesh::getMaterial(void) {
-    return &m_material;
+std::shared_ptr<Eng::Material> ENG_API Eng::Mesh::getMaterial(void) {
+    return m_material;
 }
 
 glm::vec4 ENG_API Eng::Mesh::getColorBasedOnID(unsigned int id)

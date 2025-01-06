@@ -23,8 +23,8 @@ public:
 	glm::vec4 getSpecular(void) const;
 	void setSpecular(glm::vec4);
 
-	Eng::Texture* getTexture(void) const;
-	void setTexture(Eng::Texture*);
+	std::shared_ptr<Eng::Texture> getTexture(void) const;
+	void setTexture(std::shared_ptr<Eng::Texture>);
 
 	virtual bool render(glm::mat4 matrix, void* data) override;
 
@@ -38,5 +38,5 @@ private:
 	glm::vec4 m_specular;
 	float m_shininess;
 
-	Eng::Texture* m_texture;
+	std::shared_ptr<Eng::Texture> m_texture;
 };

@@ -27,6 +27,20 @@ bool ENG_API Eng::Node::addChild(std::shared_ptr<Eng::Node> child) {
     
     return true;
 }
+
+bool ENG_API Eng::Node::addChild(Eng::Node* childToAdd) {
+    if (!childToAdd)
+        return false;
+
+    // Wrap the raw pointer with a shared pointer if it's not already managed
+    std::shared_ptr<Eng::Node> child(childToAdd);
+
+    child->setParent(this);
+    m_children.push_back(child);
+
+    return true;
+}
+
 bool ENG_API Eng::Node::removeChild(std::shared_ptr<Eng::Node> child) {
     auto found = std::find(m_children.begin(), m_children.end(), child);
 

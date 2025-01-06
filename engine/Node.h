@@ -28,6 +28,8 @@ public:  //
     virtual void setLocalMatrix(glm::mat4);
 
     bool addChild(std::shared_ptr<Eng::Node> child);
+    bool addChild(Eng::Node* childToAdd);
+
     bool removeChild(std::shared_ptr<Eng::Node>);
     std::shared_ptr<Eng::Node> getChildAt(unsigned int) const;
     std::vector<std::shared_ptr<Eng::Node>> getChildren(void) const;

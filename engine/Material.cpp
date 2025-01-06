@@ -1,8 +1,8 @@
 #include "engine.h" 
 
 ENG_API Eng::Material::Material() : Eng::Object::Object{"default_Material"},
-	m_emission{ glm::vec4{0.0} }, m_ambient{ glm::vec4{0.0} }, m_diffuse{ glm::vec4{0.0} },
-	m_specular{ glm::vec4{0.0} }, m_shininess{ 0.0 } {}
+	m_emission{ glm::vec4{0.0f} }, m_ambient{ glm::vec4{0.0f} }, m_diffuse{ glm::vec4{0.0f} },
+	m_specular{ glm::vec4{0.0f} }, m_shininess{ 0.0f } {}
 ENG_API Eng::Material::Material(const std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shininess) 
 	: Eng::Object::Object{ name },
 	m_emission{ emission }, m_ambient{ ambient }, m_diffuse{ diffuse },
@@ -25,10 +25,9 @@ glm::vec4 ENG_API Eng::Material::getSpecular() const {
 float ENG_API Eng::Material::getShininess() const {
 	return m_shininess;
 }
-Eng::Texture ENG_API* Eng::Material::getTexture() const {
+std::shared_ptr<Eng::Texture> ENG_API Eng::Material::getTexture() const {
 	return m_texture;
 }
-
 
 void ENG_API Eng::Material::setEmission(glm::vec4 emission) {
 	m_emission = emission;
@@ -45,7 +44,7 @@ void ENG_API Eng::Material::setSpecular(glm::vec4 specular) {
 void ENG_API Eng::Material::setShininess(float shininess) {
 	m_shininess = shininess;
 }
-void ENG_API Eng::Material::setTexture(Texture* texture) {
+void ENG_API Eng::Material::setTexture(std::shared_ptr<Eng::Texture> texture) {
 	m_texture = texture;
 }
 

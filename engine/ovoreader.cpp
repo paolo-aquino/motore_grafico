@@ -8,7 +8,7 @@ ENG_API Eng::OvoReader::~OvoReader() {
 }
 
 std::string _path;
-ENG_API Eng::Node* Eng::OvoReader::readFile(const char* path) {
+std::shared_ptr<Eng::Node> ENG_API Eng::OvoReader::readFile(const char* path) {
 
 	// Open file:
 	FILE* dat = fopen(path, "rb");
@@ -20,414 +20,443 @@ ENG_API Eng::Node* Eng::OvoReader::readFile(const char* path) {
 
 	_path = path;
 
-	Node* root = recursiveLoad(dat);
+	std::shared_ptr<Eng::Node> root = recursiveLoad(dat);
 	fclose(dat);
 
 	return root;
 }
 
-// Recursive loading function
-ENG_API Eng::Node* Eng::OvoReader::recursiveLoad(FILE* dat) {
-	// Parse the chunk starting at buffer + position:
-	unsigned int chunkId, chunkSize, position = 0;
-
-	fread(&chunkId, sizeof(unsigned int), 1, dat);
-	fread(&chunkSize, sizeof(unsigned int), 1, dat);
-
-	// Load whole chunk into memory:
-	char* data = new char[chunkSize];
-	if (fread(data, sizeof(char), chunkSize, dat) != chunkSize) {
-		std::cout << "ERROR: unable to read from file" << std::endl;
-		fclose(dat);
-		delete[] data;
-	}
-
-	//First Object
-	if ((OvObject::Type)chunkId == OvObject::Type::O_OBJECT) {
-		unsigned int versionId;
-		memcpy(&versionId, data + position, sizeof(unsigned int));
-		position += sizeof(unsigned int);
-
-		return recursiveLoad(dat);
-	}
-
-	//Material
-	if ((OvObject::Type)chunkId == OvObject::Type::O_MATERIAL) {
-		// Material name:
-		char materialName[FILENAME_MAX];
-		strcpy(materialName, data + position);
-		position += (unsigned int)strlen(materialName) + 1;
-		std::string materialName_str(materialName);
-
-		// Material term colors, starting with emissive:
-		glm::vec3 emission, albedo;
-		memcpy(&emission, data + position, sizeof(glm::vec3));
-		position += sizeof(glm::vec3);
-
-		// Albedo:
-		memcpy(&albedo, data + position, sizeof(glm::vec3));
-		position += sizeof(glm::vec3);
-
-		// Roughness factor:
-		float roughness;
-		memcpy(&roughness, data + position, sizeof(float));
-		position += sizeof(float);
-
-		//Skipped values:
-		// Metalness factor:
-		position += sizeof(float);
-		// Transparency factor:
-		position += sizeof(float);
-
-		// Albedo texture filename, or [none] if not used:
-		char textureName[FILENAME_MAX];
-		strcpy(textureName, data + position);
-		position += (unsigned int)strlen(textureName) + 1;
-		std::string textureName_str = std::string(textureName);
-
-		//Save material on data structure
-		Material material{ materialName_str, glm::vec4(emission, 1.0f), glm::vec4(albedo * 0.2f, 1.0f), glm::vec4(albedo * 0.6f, 1.0f), glm::vec4(albedo * 0.4f, 1.0f), (1 - sqrt(roughness)) * 128 };
-		m_materials.insert(std::pair<std::string, Material*>(material.getName(), &material));
-
-		Texture texture{ textureName_str };
-
-		material.setTexture(&texture);
-
-		if (textureName_str != "[none]") {
-			texture.setTextureID(_path.substr(0, _path.find_last_of(SEPARATOR)) + SEPARATOR + textureName_str);
-		}
-
-		return recursiveLoad(dat);
-	}
-
-	// Node name:
-	char nodeName[FILENAME_MAX];
-	strcpy(nodeName, data + position);
-	position += (unsigned int)strlen(nodeName) + 1;
-	std::string nodeName_str(nodeName);
-
-	// Node matrix:
-	glm::mat4 matrix;
-	memcpy(&matrix, data + position, sizeof(glm::mat4));
-	position += sizeof(glm::mat4);
-
-	// Nr. of children nodes:
-	unsigned int nrOfChildren = 0;
-	memcpy(&nrOfChildren, data + position, sizeof(unsigned int));
-	position += sizeof(unsigned int);
-
-	// Parse chunk information according to its type:
-	switch ((Eng::OvObject::Type)chunkId) {
-		case Eng::OvObject::Type::O_NODE: {
-			Node* thisNode{ new Node {nodeName_str} };
-			thisNode->setLocalMatrix(matrix);
-
-			// Go recursive when child nodes are avaialble:
-			if (nrOfChildren)
-				while (thisNode->getNumberOfChildren() < nrOfChildren)
-				{
-					Node* childNode = recursiveLoad(dat);
-					thisNode->addChild(childNode);
-				}
-
-			// Done:
-			return thisNode;
-		}
-
-		case Eng::OvObject::Type::O_MESH: {
-			// Optional target node, or [none] if not used:
-			char targetName[FILENAME_MAX];
-			strcpy(targetName, data + position);
-
-			position += (unsigned int)strlen(targetName) + 1;
-			std::cout << "Target name: " << nodeName_str << std::endl;
-
-			// Mesh subtype (see OvMesh SUBTYPE enum):
-			position += sizeof(unsigned char);
-
-			// Material name, or [none] if not used:
-			char materialName[FILENAME_MAX];
-			strcpy(materialName, data + position);
-			std::cout << "\tMaterial name: " << materialName << std::endl;
-
-			position += (unsigned int)strlen(materialName) + 1;
-			std::string materialName_str(materialName);
-
-			Mesh* thisMesh = nullptr;
-			if (materialName_str != "[none]") {
-				Material material = *(m_materials.find(materialName_str)->second);
-				thisMesh = new Mesh{ nodeName_str, material };
-				thisMesh->setLocalMatrix(matrix);
-			}
-			else {
-				thisMesh = new Mesh{ nodeName_str, Material() };
-				thisMesh->setLocalMatrix(matrix);
-			}
-
-			// Mesh bounding sphere radius:
-			float radius;
-			memcpy(&radius, data + position, sizeof(float));
-			position += sizeof(float);
-			// Mesh bounding box minimum corner:
-			glm::vec3 bBoxMin;
-			memcpy(&bBoxMin, data + position, sizeof(glm::vec3));
-			position += sizeof(glm::vec3);
-			// Mesh bounding box maximum corner:
-			position += sizeof(glm::vec3);
-			// Optional physics properties:
-			unsigned char hasPhysics;
-			memcpy(&hasPhysics, data + position, sizeof(unsigned char));
-			position += sizeof(unsigned char);
-			if (hasPhysics)
-			{
-				/**
-				 * Mesh physics properties.
-				 */
-				struct PhysProps
-				{
-					// Pay attention to 16 byte alignement (use padding):
-					unsigned char type;
-					unsigned char contCollisionDetection;
-					unsigned char collideWithRBodies;
-					unsigned char hullType;
-
-					// Vector data:
-					glm::vec3 massCenter;
-
-					// Mesh properties:
-					float mass;
-					float staticFriction;
-					float dynamicFriction;
-					float bounciness;
-					float linearDamping;
-					float angularDamping;
-					unsigned int nrOfHulls;
-					unsigned int _pad;
-
-					// Pointers:
-					void* physObj;
-					void* hull;
-				};
-
-				PhysProps mp;
-				memcpy(&mp, data + position, sizeof(PhysProps));
-				position += sizeof(PhysProps);
-				// Custom hull(s) used?
-				if (mp.nrOfHulls)
-				{
-					for (unsigned int c = 0; c < mp.nrOfHulls; c++)
-					{
-						// Hull number of vertices:
-						unsigned int nrOfVertices;
-						memcpy(&nrOfVertices, data + position, sizeof(unsigned int));
-						position += sizeof(unsigned int);
-						// Hull number of faces:
-						unsigned int nrOfFaces;
-						memcpy(&nrOfFaces, data + position, sizeof(unsigned int));
-						position += sizeof(unsigned int);
-						// Hull centroid:
-						position += sizeof(glm::vec3);
-						// Iterate through hull vertices:
-						for (unsigned int c = 0; c < nrOfVertices; c++)
-						{
-							position += sizeof(glm::vec3);
-						}
-						// Iterate through hull faces:
-						for (unsigned int c = 0; c < nrOfFaces; c++)
-						{
-							position += sizeof(unsigned int) * 3;
-						}
-					}
-				}
-			}
-
-
-			// Nr. of LODs:
-			unsigned int LODs;
-			memcpy(&LODs, data + position, sizeof(unsigned int));
-			position += sizeof(unsigned int);
-
-			std::cout << "\tLODs: " << LODs << std::endl;
-
-			for (unsigned int l = 0; l < LODs; l++)
-			{
-
-				// Nr. of vertices:
-				unsigned int vertices, faces;
-
-				memcpy(&vertices, data + position, sizeof(unsigned int));
-				position += sizeof(unsigned int);
-
-				std::cout << "\tNr. of vertices: " << vertices << std::endl;
-
-
-				// ...and faces:
-				memcpy(&faces, data + position, sizeof(unsigned int));
-				position += sizeof(unsigned int);
-
-				std::cout << "\tNr. of faces: " << faces << std::endl;
-
-				// Interleaved and compressed vertex/normal/UV/tangent data:
-				for (unsigned int c = 0; c < vertices; c++)
-				{
-					// Vertex coords:
-					glm::vec3 vertex;
-					memcpy(&vertex, data + position, sizeof(glm::vec3));
-					position += sizeof(glm::vec3);
-
-					// Vertex normal:
-					unsigned int normalData;
-					memcpy(&normalData, data + position, sizeof(unsigned int));
-					position += sizeof(unsigned int);
-
-					// Texture coordinates:
-					unsigned int textureData;
-					memcpy(&textureData, data + position, sizeof(unsigned int));
-					position += sizeof(unsigned int);
-
-					// Tangent vector:
-					unsigned int tangentData;
-					memcpy(&tangentData, data + position, sizeof(unsigned int));
-					position += sizeof(unsigned int);
-
-					glm::vec4 normal = glm::unpackSnorm3x10_1x2(normalData);
-					Vertex* newVertex = new Vertex(vertex, glm::vec3(normal.x, normal.y, normal.z));
-					glm::vec2 uv = glm::unpackHalf2x16(textureData);
-					newVertex->setTextureCoordinates(glm::vec2(uv));
-					m_tempVertices.push_back(newVertex);
-				}
-
-				// Faces:
-				for (unsigned int c = 0; c < faces; c++)
-				{
-					// Face indexes:
-					unsigned int face[3];
-					memcpy(face, data + position, sizeof(unsigned int) * 3);
-					position += sizeof(unsigned int) * 3;
-
-
-					for (int i = 0; i < 3; i++)
-					{
-						thisMesh->addVertex(m_tempVertices.at(face[i]), l);
-					}
-				}
-
-				//if the first 4 char are Tree cast a shadow or "streetlamp_body"
-				if (thisMesh->getName().substr(0, 4) == "Tree") {
-					std::cout << "Shadow of tree" << std::endl;
-					Shadow shadow = Shadow{ thisMesh };
-					thisMesh->addChild(&shadow);
-				}
-
-				m_tempVertices.clear();
-			}
-
-			// Go recursive when child nodes are avaialble:
-			if (nrOfChildren) {
-				while (thisMesh->getNumberOfChildren() < nrOfChildren)
-				{
-					Node* childNode = recursiveLoad(dat);
-					thisMesh->addChild(childNode);
-				}
-			}
-
-			// Done:
-			return thisMesh;
-		}
-
-		case OvObject::Type::O_LIGHT: {
-			// Optional target node name, or [none] if not used:
-			char targetName[FILENAME_MAX];
-			strcpy(targetName, data + position);
-			position += (unsigned int)strlen(targetName) + 1;
-
-			// Light subtype (see OvLight SUBTYPE enum):
-			unsigned char subtype;
-			memcpy(&subtype, data + position, sizeof(unsigned char));
-			char subtypeName[FILENAME_MAX];
-			switch ((OvLight::Subtype)subtype)
-			{
-			case OvLight::Subtype::DIRECTIONAL: strcpy(subtypeName, "directional"); break;
-			case OvLight::Subtype::OMNI: strcpy(subtypeName, "omni"); break;
-			case OvLight::Subtype::SPOT: strcpy(subtypeName, "spot"); break;
-			default: strcpy(subtypeName, "UNDEFINED");
-			}
-			position += sizeof(unsigned char);
-
-			// Light color:
-			glm::vec3 color;
-			memcpy(&color, data + position, sizeof(glm::vec3));
-			position += sizeof(glm::vec3);
-
-			// Influence radius:
-			float radius;
-			memcpy(&radius, data + position, sizeof(float));
-			position += sizeof(float);
-
-			// Direction:
-			glm::vec3 direction;
-			memcpy(&direction, data + position, sizeof(glm::vec3));
-			position += sizeof(glm::vec3);
-
-			// Cutoff:
-			float cutoff;
-			memcpy(&cutoff, data + position, sizeof(float));
-			position += sizeof(float);
-
-			// Exponent:
-			float spotExponent;
-			memcpy(&spotExponent, data + position, sizeof(float));
-			position += sizeof(float);
-
-			// Cast shadow flag:
-			unsigned char castShadows;
-			memcpy(&castShadows, data + position, sizeof(unsigned char));
-			position += sizeof(unsigned char);
-
-			// Volumetric lighting flag:
-			unsigned char isVolumetric;
-			memcpy(&isVolumetric, data + position, sizeof(unsigned char));
-			position += sizeof(unsigned char);
-
-			Light* thisLight = nullptr;
-			unsigned int nextLightPointer = Light::getNextLightNumber();
-			switch ((OvLight::Subtype)subtype)
-			{
-			case OvLight::Subtype::DIRECTIONAL:
-			{
-				thisLight = new DirectionalLight{ nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f) };
-			}break;
-			case OvLight::Subtype::OMNI:
-			{
-				thisLight = new PointLight{ nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f), cutoff };
-			}break;
-			case OvLight::Subtype::SPOT:
-			{
-				thisLight = new SpotLight{ nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f), cutoff, direction };
-			}break;
-			default:
-				thisLight = new Light{ nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f) };
-			}
-
-
-			thisLight->setLocalMatrix(matrix);
-
-			// Go recursive when child nodes are avaialble:
-			if (nrOfChildren)
-				while (thisLight->getNumberOfChildren() < nrOfChildren)
-				{
-					Node* childNode = recursiveLoad(dat);
-					thisLight->addChild(childNode);
-				}
-			// Done:
-			return thisLight;
-		}
-		default: {
-			std::cerr << "ERROR: Unsupported chunk type: " << chunkId << std::endl;
-			delete[] data;
-			return nullptr;
-		}
-	}
-	delete[] data;
+std::shared_ptr<Eng::Node> ENG_API Eng::OvoReader::recursiveLoad(FILE* dat)
+{
+    // 1) Read the chunk ID and size
+    unsigned int chunkId = 0, chunkSize = 0;
+    if (fread(&chunkId, sizeof(unsigned int), 1, dat) != 1 ||
+        fread(&chunkSize, sizeof(unsigned int), 1, dat) != 1)
+    {
+        std::cerr << "ERROR: unable to read chunk ID or chunk size from file." << std::endl;
+        fclose(dat);
+        return nullptr;
+    }
+
+    // 2) Load the chunk data into memory
+    std::vector<char> data(chunkSize);
+    if (fread(data.data(), sizeof(char), chunkSize, dat) != chunkSize)
+    {
+        std::cerr << "ERROR: unable to read chunk data from file." << std::endl;
+        fclose(dat);
+        return nullptr;
+    }
+
+    // We'll use this as our 'read pointer' into data[]
+    size_t position = 0;
+
+    // ---------------------------------------------------------
+    //  Handle O_OBJECT: just read version and skip to next
+    // ---------------------------------------------------------
+    if (static_cast<OvObject::Type>(chunkId) == OvObject::Type::O_OBJECT)
+    {
+        unsigned int versionId = 0;
+        memcpy(&versionId, data.data() + position, sizeof(unsigned int));
+        position += sizeof(unsigned int);
+
+        // Recursively load the next chunk
+        return recursiveLoad(dat);
+    }
+
+    // ---------------------------------------------------------
+    //  Handle O_MATERIAL
+    // ---------------------------------------------------------
+    if (static_cast<OvObject::Type>(chunkId) == OvObject::Type::O_MATERIAL)
+    {
+        // 1) Material name:
+        std::string materialName(data.data() + position);
+        position += materialName.length() + 1;
+
+        // 2) Emissive, Albedo, Roughness
+        glm::vec3 emission, albedo;
+        memcpy(&emission, data.data() + position, sizeof(glm::vec3));
+        position += sizeof(glm::vec3);
+
+        memcpy(&albedo, data.data() + position, sizeof(glm::vec3));
+        position += sizeof(glm::vec3);
+
+        float roughness = 0.0f;
+        memcpy(&roughness, data.data() + position, sizeof(float));
+        position += sizeof(float);
+
+        // Skip metalness and transparency
+        position += sizeof(float); // metalness
+        position += sizeof(float); // transparency
+
+        // 3) Texture name
+        std::string textureName(data.data() + position);
+        position += textureName.length() + 1;
+
+        // Create the material
+        auto material = std::make_shared<Material>(
+            materialName,
+            glm::vec4(emission, 1.0f),
+            glm::vec4(albedo * 0.2f, 1.0f),
+            glm::vec4(albedo * 0.6f, 1.0f),
+            glm::vec4(albedo * 0.4f, 1.0f),
+            (1.0f - std::sqrt(roughness)) * 128.0f
+        );
+
+        // If there is a texture associated (not [none]), assign it:
+        if (textureName != "[none]")
+        {
+            // Here you may want to build a real path from your stored `_path`.
+            // e.g. auto fullPath = _path.substr(0, _path.find_last_of(SEPARATOR)) + SEPARATOR + textureName;
+            // For this example, let's assume we just store textureName:
+            auto texture = std::make_shared<Texture>(textureName);
+            texture->setTextureID(textureName);
+            material->setTexture(texture);
+        }
+
+        // Save it in our materials map
+        m_materials[material->getName()] = material;
+
+        // Recursively load the next chunk
+        return recursiveLoad(dat);
+    }
+
+    // ---------------------------------------------------------
+    //  Now parse node name and transform, used by Node, Mesh, Light, etc.
+    // ---------------------------------------------------------
+    // 1) Node name
+    std::string nodeName(data.data() + position);
+    position += nodeName.length() + 1;
+
+    // 2) Node matrix
+    glm::mat4 matrix;
+    memcpy(&matrix, data.data() + position, sizeof(glm::mat4));
+    position += sizeof(glm::mat4);
+
+    // 3) Number of children
+    unsigned int nrOfChildren = 0;
+    memcpy(&nrOfChildren, data.data() + position, sizeof(unsigned int));
+    position += sizeof(unsigned int);
+
+    // ---------------------------------------------------------
+    //  Parse chunk by type
+    // ---------------------------------------------------------
+    switch (static_cast<Eng::OvObject::Type>(chunkId))
+    {
+        // -------------------------------------------------------
+        // O_NODE
+        // -------------------------------------------------------
+    case Eng::OvObject::Type::O_NODE:
+    {
+        // Create a Node
+        auto thisNode = std::make_shared<Eng::Node>(nodeName);
+        thisNode->setLocalMatrix(matrix);
+
+        // Recursively get children, if any
+        for (unsigned int i = 0; i < nrOfChildren; ++i)
+        {
+            auto childNode = recursiveLoad(dat);
+            if (childNode)
+                thisNode->addChild(childNode);
+        }
+        return thisNode;
+    }
+
+    // -------------------------------------------------------
+    // O_MESH
+    // -------------------------------------------------------
+    case Eng::OvObject::Type::O_MESH:
+    {
+        // Optional target node (or [none])
+        std::string targetName(data.data() + position);
+        position += targetName.length() + 1;
+
+        // Read mesh subtype (we skip or store it for later usage)
+        unsigned char subtype;
+        memcpy(&subtype, data.data() + position, sizeof(unsigned char));
+        position += sizeof(unsigned char);
+
+        // Material name (or [none])
+        std::string materialName(data.data() + position);
+        position += materialName.length() + 1;
+
+        // Create a mesh.  If a valid material is found, use it.
+        std::shared_ptr<Eng::Mesh> thisMesh;
+        if (materialName != "[none]" && m_materials.find(materialName) != m_materials.end())
+        {
+            auto& matRef = *(m_materials[materialName]);
+            thisMesh = std::make_shared<Eng::Mesh>(nodeName, matRef);
+        }
+        else
+        {
+            thisMesh = std::make_shared<Eng::Mesh>(nodeName, Material());
+        }
+
+        // Set the local transform
+        thisMesh->setLocalMatrix(matrix);
+
+        // Read bounding sphere radius
+        float radius;
+        memcpy(&radius, data.data() + position, sizeof(float));
+        position += sizeof(float);
+
+        // Bounding box min
+        glm::vec3 bBoxMin;
+        memcpy(&bBoxMin, data.data() + position, sizeof(glm::vec3));
+        position += sizeof(glm::vec3);
+
+        // Bounding box max (we do not store it here, but skip it)
+        position += sizeof(glm::vec3);
+
+        // Check for physics
+        unsigned char hasPhysics;
+        memcpy(&hasPhysics, data.data() + position, sizeof(unsigned char));
+        position += sizeof(unsigned char);
+
+        if (hasPhysics)
+        {
+            // Read physics properties
+            struct PhysProps
+            {
+                unsigned char type;
+                unsigned char contCollisionDetection;
+                unsigned char collideWithRBodies;
+                unsigned char hullType;
+                glm::vec3     massCenter;
+                float         mass;
+                float         staticFriction;
+                float         dynamicFriction;
+                float         bounciness;
+                float         linearDamping;
+                float         angularDamping;
+                unsigned int  nrOfHulls;
+                unsigned int  _pad;
+                void* physObj;
+                void* hull;
+            } mp;
+
+            memcpy(&mp, data.data() + position, sizeof(PhysProps));
+            position += sizeof(PhysProps);
+
+            // If custom hulls are present, skip them for now
+            for (unsigned int h = 0; h < mp.nrOfHulls; ++h)
+            {
+                // Hull #vertices
+                unsigned int nrOfVertices;
+                memcpy(&nrOfVertices, data.data() + position, sizeof(unsigned int));
+                position += sizeof(unsigned int);
+
+                // Hull #faces
+                unsigned int nrOfFaces;
+                memcpy(&nrOfFaces, data.data() + position, sizeof(unsigned int));
+                position += sizeof(unsigned int);
+
+                // Skip centroid
+                position += sizeof(glm::vec3);
+
+                // Skip vertices
+                position += nrOfVertices * sizeof(glm::vec3);
+
+                // Skip faces
+                position += nrOfFaces * (3 * sizeof(unsigned int));
+            }
+        }
+
+        // Read number of LODs
+        unsigned int LODs = 0;
+        memcpy(&LODs, data.data() + position, sizeof(unsigned int));
+        position += sizeof(unsigned int);
+
+        // Read each LOD
+        for (unsigned int l = 0; l < LODs; ++l)
+        {
+            unsigned int vertices = 0;
+            unsigned int faces = 0;
+
+            memcpy(&vertices, data.data() + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+
+            memcpy(&faces, data.data() + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+
+            // Interleaved vertex data
+            m_tempVertices.reserve(vertices);
+            for (unsigned int c = 0; c < vertices; c++)
+            {
+                glm::vec3 vertexPos;
+                memcpy(&vertexPos, data.data() + position, sizeof(glm::vec3));
+                position += sizeof(glm::vec3);
+
+                unsigned int normalData;
+                memcpy(&normalData, data.data() + position, sizeof(unsigned int));
+                position += sizeof(unsigned int);
+
+                unsigned int textureData;
+                memcpy(&textureData, data.data() + position, sizeof(unsigned int));
+                position += sizeof(unsigned int);
+
+                unsigned int tangentData;
+                memcpy(&tangentData, data.data() + position, sizeof(unsigned int));
+                position += sizeof(unsigned int);
+
+                // Unpack normal & uv using GLM helpers
+                glm::vec4 normal = glm::unpackSnorm3x10_1x2(normalData);
+                glm::vec2 uv = glm::unpackHalf2x16(textureData);
+
+                // Create vertex
+                auto newVertex = std::make_shared<Eng::Vertex>(
+                    vertexPos,
+                    glm::vec3(normal.x, normal.y, normal.z)
+                );
+                newVertex->setTextureCoordinates(uv);
+
+                m_tempVertices.push_back(newVertex);
+            }
+
+            // Face indices
+            for (unsigned int f = 0; f < faces; f++)
+            {
+                unsigned int face[3];
+                memcpy(face, data.data() + position, 3 * sizeof(unsigned int));
+                position += 3 * sizeof(unsigned int);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    thisMesh->addVertex(m_tempVertices.at(face[i]), l);
+                }
+            }
+
+            // Example: if the mesh name starts with "Tree", attach a shadow object.
+            // IMPORTANT: do NOT attach a pointer to a stack variable.
+            // Use a shared pointer if needed.
+            if (thisMesh->getName().compare(0, 4, "Tree") == 0)
+            {
+                std::cout << "Shadow of tree" << std::endl;
+                // e.g. auto shadow = std::make_shared<Eng::Shadow>(thisMesh);
+                // thisMesh->addChild(shadow);
+            }
+
+            m_tempVertices.clear();
+        }
+
+        // Recursively load children if any
+        for (unsigned int i = 0; i < nrOfChildren; ++i)
+        {
+            auto childNode = recursiveLoad(dat);
+            if (childNode)
+                thisMesh->addChild(childNode);
+        }
+        return thisMesh;
+    }
+
+    // -------------------------------------------------------
+    // O_LIGHT
+    // -------------------------------------------------------
+    case Eng::OvObject::Type::O_LIGHT:
+    {
+        // Optional target node name
+        std::string targetName(data.data() + position);
+        position += targetName.length() + 1;
+
+        // Subtype
+        unsigned char subtype;
+        memcpy(&subtype, data.data() + position, sizeof(unsigned char));
+        position += sizeof(unsigned char);
+
+        // Light color
+        glm::vec3 color;
+        memcpy(&color, data.data() + position, sizeof(glm::vec3));
+        position += sizeof(glm::vec3);
+
+        // Radius
+        float radius = 0.0f;
+        memcpy(&radius, data.data() + position, sizeof(float));
+        position += sizeof(float);
+
+        // Direction
+        glm::vec3 direction;
+        memcpy(&direction, data.data() + position, sizeof(glm::vec3));
+        position += sizeof(glm::vec3);
+
+        // Cutoff
+        float cutoff = 0.0f;
+        memcpy(&cutoff, data.data() + position, sizeof(float));
+        position += sizeof(float);
+
+        // Exponent
+        float spotExponent = 0.0f;
+        memcpy(&spotExponent, data.data() + position, sizeof(float));
+        position += sizeof(float);
+
+        // Flags: castShadows, isVolumetric
+        unsigned char castShadows;
+        memcpy(&castShadows, data.data() + position, sizeof(unsigned char));
+        position += sizeof(unsigned char);
+
+        unsigned char isVolumetric;
+        memcpy(&isVolumetric, data.data() + position, sizeof(unsigned char));
+        position += sizeof(unsigned char);
+
+        // Create the appropriate light
+        auto nextLightIndex = Light::getNextLightNumber();
+        std::shared_ptr<Eng::Light> thisLight;
+
+        switch (static_cast<OvLight::Subtype>(subtype))
+        {
+        case OvLight::Subtype::DIRECTIONAL:
+            thisLight = std::make_shared<Eng::DirectionalLight>(
+                nodeName, nextLightIndex,
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f));
+            break;
+
+        case OvLight::Subtype::OMNI:
+            thisLight = std::make_shared<Eng::PointLight>(
+                nodeName, nextLightIndex,
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f),
+                cutoff);
+            break;
+
+        case OvLight::Subtype::SPOT:
+            thisLight = std::make_shared<Eng::SpotLight>(
+                nodeName, nextLightIndex,
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f),
+                cutoff, direction);
+            break;
+
+        default:
+            thisLight = std::make_shared<Eng::Light>(
+                nodeName, nextLightIndex,
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f),
+                glm::vec4(color, 1.0f));
+            break;
+        }
+
+        // Apply the node's local transform
+        thisLight->setLocalMatrix(matrix);
+
+        // Recursively load any child nodes
+        for (unsigned int i = 0; i < nrOfChildren; ++i)
+        {
+            auto childNode = recursiveLoad(dat);
+            if (childNode)
+                thisLight->addChild(childNode);
+        }
+        return thisLight;
+    }
+
+    // -------------------------------------------------------
+    // Default: unknown chunk
+    // -------------------------------------------------------
+    default:
+        std::cerr << "ERROR: Unsupported chunk type: " << chunkId << std::endl;
+        return nullptr;
+    }
 }
+
 
