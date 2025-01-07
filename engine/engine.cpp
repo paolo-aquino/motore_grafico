@@ -247,10 +247,11 @@ void ENG_API Eng::Base::addCamera(std::shared_ptr<Camera> camera) {
     reserved->cameras.push_back(camera);
 }
 
-void ENG_API Eng::Base::loadScene(std::string pathName)
+std::shared_ptr<Eng::Node> ENG_API Eng::Base::loadScene(std::string pathName)
 {
     std::shared_ptr<Eng::Node> root = reserved->reader.readFile(pathName.c_str());
     reserved->list.addEntry(root);
+    return root;
 }
 
 void ENG_API Eng::Base::setActiveCamera(Camera camera)

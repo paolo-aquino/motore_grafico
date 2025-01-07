@@ -138,7 +138,7 @@ namespace Eng {
         void setSpecialCallback(void (*func)(int, int, int));
         void removeObjectPickedCallback();
         void setClickedObjectCallback(void (*func)(std::shared_ptr<Node>, bool));
-        void loadScene(std::string sceneFile);
+        std::shared_ptr<Eng::Node> loadScene(std::string sceneFile);
         void setActiveCamera(Camera camera);
         void addCamera(std::shared_ptr<Camera> camera);
         Node loadNode(std::string nodeFile);
