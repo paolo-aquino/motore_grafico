@@ -23,6 +23,7 @@ public:  //
 
     Node* getParent(void) const;
     void setParent(Node*);
+    void setParent(std::shared_ptr<Eng::Node>);
 
     glm::mat4 getLocalMatrix(void) const;
     virtual void setLocalMatrix(glm::mat4);

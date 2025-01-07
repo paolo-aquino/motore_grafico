@@ -11,6 +11,10 @@ void ENG_API Eng::Node::setParent(Eng::Node* parent) {
     m_parent = parent;
 }
 
+void ENG_API Eng::Node::setParent(std::shared_ptr<Eng::Node> parent) {
+    m_parent = parent.get();
+}
+
 glm::mat4 ENG_API Eng::Node::getLocalMatrix(void) const {
     return m_localMatrix;
 }
