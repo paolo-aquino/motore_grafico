@@ -37,6 +37,53 @@ using namespace Eng;
 	static std::string scenePath;
 	static std::shared_ptr<Node> sceneNode;
 
+	// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
+	Position parseCellName(const std::string& cellName);
+
+	// Method to determine if a node is on the chessboard based on its ID
+	Position isNodeOnChessboard(int id);
+
+	// Callback for handling keyboard input
+	void keyboardCallback(unsigned char key, int x, int y);
+
+	// Callback for handling special keyboard input
+	void specialCallback(int key, int x, int y);
+
+	// Callback for handling window resize events
+	void handleWindowResize(int w, int h);
+
+	// Method to get the clicked object on the chessboard
+	void getClickedObject(std::shared_ptr<Eng::Node> n, bool mousePressed);
+
+	// Method to traverse the scene graph and add nodes to the node matrix
+	void traverseAndAddToNodeMatrix(std::shared_ptr<Node> node);
+
+	// Methods for moving chess pieces
+	void moveUp();
+	void moveDown();
+	void moveLeft();
+	void moveRight();
+
+	// Method for updating blinking effect
+	void updateBlinking(int value);
+
+	// Helper method to update object emission for blinking
+	void makeObjectBlink(std::shared_ptr<Eng::Node> obj);
+
+	// Method to handle chess piece movement acceptance
+	void acceptMove();
+
+	// Method to cancel chess piece movement
+	void cancel();
+
+	// Timer-based method to handle camera rotation
+	void rotateCamera(int value);
+
+	// Method for light blinking effect
+	void blinkLight(int value);
+
+	// Method to update FPS counter
+	void updateFPS(int value);
 
 
 	// Initial window sizes
@@ -432,16 +479,16 @@ using namespace Eng;
 			return;
 		}
 		
-		static glm::vec4 light_bulbe_emission = light_bulbe->getMaterial()->getEmission();
+		static glm::vec4 light_bulbe_emission = light_bulb->getMaterial()->getEmission();
 
 		if (blink) {
 			light->setIntensity(0.0f);
-			light_bulbe->getMaterial()->setEmission(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+			light_bulb->getMaterial()->setEmission(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
 			blink = false;
 		}
 		else {
 			light->setIntensity(7.0f);
-			light_bulbe->getMaterial()->setEmission(light_bulbe_emission);
+			light_bulb->getMaterial()->setEmission(light_bulbe_emission);
 			blink = true;
 		}
 

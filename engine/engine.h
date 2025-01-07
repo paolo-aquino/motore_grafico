@@ -47,6 +47,7 @@
 
    // Export API:
 #ifdef _WINDOWS
+    #include <Windows.h>
    // Specifies i/o linkage (VC++ spec):
    #ifdef ENGINE_EXPORTS
       #define ENG_API __declspec(dllexport)
