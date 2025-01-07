@@ -69,6 +69,7 @@ using namespace Eng;
 	static Camera camera1("camera1");
 	static Camera camera2("camera2");
 	static Camera camera3("camera3");
+	static Camera camera4("camera4");
 
 	//LIGHTS
 
@@ -144,7 +145,8 @@ using namespace Eng;
 	void loadScene() {
 		// Load the chessboard and its pieces
 		sceneNode = eng.loadNode(scenePath);
-		
+
+
 		// Recursively traverse the scene graph and populate the node matrix
 		traverseAndAddToNodeMatrix(sceneNode);
 
@@ -240,6 +242,9 @@ using namespace Eng;
 			break;
 		case '3':
 			eng.setActiveCamera(camera3);
+			break;
+		case '4':
+			eng.setActiveCamera(camera4);
 			break;
 		case 'w':
 			moveUp();
@@ -359,15 +364,15 @@ using namespace Eng;
 #pragma region Helper Function
 	Position parseCellName(const std::string& cellName) {
 		// Regular expression to match "Cell_[A-Z]_[1-8]"
-		std::regex pattern(R"(Cell_([A-H])_([1-8]))");
+		std::regex pattern(R"(([a-h])([1-8]))");
 		std::smatch match;
 
 		if (std::regex_match(cellName, match, pattern)) {
 			char column = match[1].str()[0]; // Extract the column letter (A-H)
 			int row = std::stoi(match[2].str()); // Extract the row number (1-8)
 
-			// Map column (A-H) to x (0-7)
-			int x = column - 'A';
+			// Map column (a-h) to x (0-7)
+			int x = column - 'a';
 
 			// Map row (1-8) to y (0-7)
 			int y = row - 1;
@@ -460,12 +465,30 @@ using namespace Eng;
 	}
 	#pragma endregion
 
-	
+	#pragma region RotatingCamera
+	void rotateCamera(int value) {
+		static bool rotationSense = false;
+		static float angle = 0.0f;
+		glm::mat4 localMatrix = camera4.getLocalMatrix();
+		float rotation = (rotationSense) ? -0.002f : 0.002f;
+
+		localMatrix = glm::rotate_slow(localMatrix, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
+		camera4.setLocalMatrix(localMatrix);
+
+		if (angle > 1.5)
+			rotationSense = true;
+		else if (angle < 0.0f)
+			rotationSense = false;
+		angle += rotation;
+
+		// Restart timer
+		eng.startTimer(rotateCamera, 10);
+	}
+	#pragma endregion
+
 #pragma endregion
 
 	
-
-
 
 //////////
 // MAIN //
