@@ -33,7 +33,7 @@ using namespace Eng;
 ///////////////
 	
 	static bool EXIT = false;
-	static Base& eng;
+	Base& eng = Eng::Base::getInstance();
 	static std::string scenePath;
 	static std::shared_ptr<Node> sceneNode;
 
@@ -144,7 +144,7 @@ using namespace Eng;
 
 	void loadScene() {
 		// Load the chessboard and its pieces
-		sceneNode = eng.loadNode(scenePath);
+		sceneNode = eng.loadScene(scenePath);
 
 
 		// Recursively traverse the scene graph and populate the node matrix
@@ -387,7 +387,7 @@ using namespace Eng;
 	Position isNodeOnChessboard(int id) {
 		for (int row = 0; row < BOARD_SIZE; row++) {
 			for (int col = 0; col < BOARD_SIZE; col++) {
-				if (nodeMatrix[row][col] != nullptr && nodeMatrix[row][col]->getID() == id) {
+				if (nodeMatrix[row][col] != nullptr && nodeMatrix[row][col][1]->getID() == id) {
 					return Position(row, col);
 				}
 			}
@@ -415,9 +415,23 @@ using namespace Eng;
 	void blinkLight(int value) {
 
 		static bool blink = false;
+
+		// Cast the parent node to Mesh
 		static Mesh* lamp_parent = (Mesh*)(eng.getList()->getObject(1)->getParent());
-		static Light* light = (Light*)(lamp_parent)->getChildren().at(0);
-		static Mesh* light_bulbe = (Mesh*)(lamp_parent)->getChildren().at(1);
+		// Cast the first child to Light
+		std::shared_ptr<Eng::Light> light = std::dynamic_pointer_cast<Eng::Light>(lamp_parent->getChildren().at(0));
+		if (!light) {
+			std::cerr << "Failed to cast child to Eng::Light" << std::endl;
+			return;
+		}
+
+		// Cast the second child to Mesh
+		std::shared_ptr<Eng::Mesh> light_bulb = std::dynamic_pointer_cast<Eng::Mesh>(lamp_parent->getChildren().at(1));
+		if (!light_bulb) {
+			std::cerr << "Failed to cast child to Eng::Mesh" << std::endl;
+			return;
+		}
+		
 		static glm::vec4 light_bulbe_emission = light_bulbe->getMaterial()->getEmission();
 
 		if (blink) {
@@ -436,7 +450,7 @@ using namespace Eng;
 		eng.startTimer(blinkLight, random);
 	}
 
-	void makeObjectBlink(Node* obj) {
+	void makeObjectBlink(std::shared_ptr<Eng::Node> obj) {
 
 		step = 0.01f;
 		if (blink) {
@@ -450,7 +464,15 @@ using namespace Eng;
 				blink = true;
 		}
 
-		((Mesh*)obj)->getMaterial()->setEmission(glm::vec4(blinkStep, blinkStep, blinkStep, 1.0f));
+		// Use dynamic_pointer_cast to ensure obj is of the correct type
+		auto meshObj = std::dynamic_pointer_cast<Mesh>(obj);
+		if (meshObj) {
+			meshObj->getMaterial()->setEmission(glm::vec4(blinkStep, blinkStep, blinkStep, 1.0f));
+		}
+		else {
+			// Handle the error or log a warning
+			std::cerr << "Error: The provided object is not a Mesh." << std::endl;
+		}
 	}
 
 	void updateBlinking(int value) {
@@ -510,7 +532,7 @@ int main(int argc, char *argv[])
    std::cout << std::endl;
 
    // Init engine:
-   eng = Eng::Base::getInstance();
+   
    init(eng); 
 
    while (eng.isRunning()) {
