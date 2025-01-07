@@ -180,6 +180,8 @@ using namespace Eng;
 	void init(Eng::Base& eng) {
 		eng.init();
 
+		loadScene();
+
 		eng.setKeyboardCallback(keyboardCallback);
 		eng.setWindowResizeHandler(handleWindowResize);
 		eng.setSpecialCallback(specialCallback);
