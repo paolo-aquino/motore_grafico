@@ -333,9 +333,9 @@ using namespace Eng;
 			isMoving = false;
 		}
 
-		pastPosition = Position(0, 0);
-		currentPosition = Position(0, 0);
-		nextPosition = Position(0, 0);
+		pastPosition = Position(-1, -1);
+		currentPosition = Position(-1, -1);
+		nextPosition = Position(-1, -1);
 		selectedObject = nullptr;
 		blinking = false;
 	}
