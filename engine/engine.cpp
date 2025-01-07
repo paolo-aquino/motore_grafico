@@ -227,20 +227,33 @@ void ENG_API Eng::Base::displayCallback()
 {
     Eng::Base& instance = Eng::Base::getInstance();
 
-    instance.clearWindow();
+    // Clear the screen and depth buffer
+    instance.clearWindow(); // Ensure this clears color and depth buffers
 
-    // Set perpsective matrix:
+    // Set the perspective projection matrix
     glMatrixMode(GL_PROJECTION);
     glLoadMatrixf(glm::value_ptr(instance.reserved->perspective));
-    glMatrixMode(GL_MODELVIEW);
 
-    // Enable Z buffer if it's required
+    // Switch to model-view matrix
+    glMatrixMode(GL_MODELVIEW);
+    glLoadMatrixf(glm::value_ptr(instance.reserved->activeCamera->getInverseMatrix()));
+
+    // Enable Z-buffer if required
     if (instance.reserved->zBufferFlag)
         Eng::Base::execZBufferSetup();
 
-    //disable texturing
-    glLoadMatrixf(glm::value_ptr(instance.reserved->activeCamera->getInverseMatrix()));
+    // Render the scene
     instance.reserved->list.render(instance.reserved->activeCamera->getInverseMatrix(), nullptr);
+
+    // Optional: Test rendering a simple triangle
+    glBegin(GL_TRIANGLES);
+    glColor3f(1.0f, 0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -5.0f);
+    glColor3f(0.0f, 1.0f, 0.0f); glVertex3f(1.0f, -1.0f, -5.0f);
+    glColor3f(0.0f, 0.0f, 1.0f); glVertex3f(0.0f, 1.0f, -5.0f);
+    glEnd();
+
+    // Swap buffers
+    glutSwapBuffers();
 }
 
 void ENG_API Eng::Base::addCamera(std::shared_ptr<Camera> camera) {
