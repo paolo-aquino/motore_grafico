@@ -15,6 +15,7 @@
 	// C/C++:
 	#include <iostream>
 	#include <fstream>
+	#include <regex>
 
 	// Library header:
 	#include "main.h"
@@ -33,6 +34,10 @@ using namespace Eng;
 	
 	static bool EXIT = false;
 	static Base& eng;
+	static std::string scenePath;
+	static std::shared_ptr<Node> sceneNode;
+
+
 
 	// Initial window sizes
 	static int width = 640;
@@ -66,7 +71,6 @@ using namespace Eng;
 	static Camera camera3("camera3");
 
 	//LIGHTS
-	static PointLight pointLight1("pointLight1"); //const std::string name, const unsigned int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular, const float cutOff = 180.0f
 
 	//BOARD
 	
@@ -83,7 +87,7 @@ using namespace Eng;
 	static const glm::vec3 OFFSET_CHESSBOARD_PICES{ -4.0f, 0.0f, -4.0f };
 	
 	// Matrix for chessboard positions (0 = empty, positive numbers = white, negative numbers = black)
-					//x				//y
+					//x-a,b,c,d,e,f,g,h				//y-1,2,3,4,5,6,7,8
 	static int board[BOARD_SIZE][BOARD_SIZE] = {
 		{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK },
 		{ WHITE_KNIGHT, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KNIGHT },
@@ -95,12 +99,27 @@ using namespace Eng;
 		{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK }
 	};
 
-	// Node matrix for chessboard pieces
-	static std::shared_ptr<Eng::Node> nodeMatrix[BOARD_SIZE][BOARD_SIZE] = { nullptr };
+	//
+
+
+	// Node matrix for chessboard pieces //0 cell 1 pieces
+	static std::shared_ptr<Eng::Node> nodeMatrix[BOARD_SIZE][BOARD_SIZE][2] = {nullptr};
 	
 	// Models for each piece type
-	const std::string PIECE_MODELS[] = {
-		"", "king.ovo", "queen.ovo", "rook.ovo", "bishop.ovo", "knight.ovo", "pawn.ovo"
+	const std::string PIECE_NAME[] = {
+		 "white_king", "white_queen", "white_rook_1","white_rook_2", "white_knight_1", "white_knight_2","white_bishop_1", "white_bishop_2",
+		  "white_pawn_1", "white_pawn_2", "white_pawn_3", "white_pawn_4", "white_pawn_5", "white_pawn_6", "white_pawn_7", "white_pawn_8",
+		 "black_king", "black_queen", "black_rook_1", "black_rook_2", "black_knight_1", "black_knight_2", "black_bishop_1", "black_bishop_2",
+		  "black_pawn_1", "black_pawn_2", "black_pawn_3", "black_pawn_4", "black_pawn_5", "black_pawn_6", "black_pawn_7", "black_pawn_8"
+	};
+	// Models for each piece type
+	const Position PIECE_STARTING_POSITION[] = {
+		Position(3,0), Position(4,0), Position(0,0), Position(7,0), Position(1,0), Position(6,0), Position(2,0), Position(5,0),
+		Position(0,1), Position(1,1), Position(2,1), Position(3,1), Position(4,1), Position(5,1), Position(6,1), Position(7,1),
+
+		Position(3,7), Position(4,7), Position(0,7), Position(7,7), Position(1,7), Position(6,7), Position(2,7), Position(5,7),
+		Position(0,6), Position(1,6), Position(2,6), Position(3,6), Position(4,6), Position(5,6), Position(6,6), Position(7,6)
+		
 	};
 
 
@@ -123,108 +142,46 @@ using namespace Eng;
 
 
 	void loadScene() {
-		// Create the root node
-		auto sceneNode = std::make_shared<Eng::Node>("Root Node");
-
-		sceneNode->addChild(pointLight1);
-
 		// Load the chessboard and its pieces
-		loadChessBoard(sceneNode);
+		sceneNode = eng.loadNode(scenePath);
+		
+		// Recursively traverse the scene graph and populate the node matrix
+		traverseAndAddToNodeMatrix(sceneNode);
 
 		// Add the root node to the engine
 		eng.addNode(sceneNode);
 	}
 
-	void loadChessBoard(std::shared_ptr<Eng::Node>& root) {
-		// Create the chessboard node
-		auto chessboardNode = std::make_shared<Eng::Node>("Chessboard");
+	void traverseAndAddToNodeMatrix(std::shared_ptr<Node> node) {
+		if (!node) return;
 
-		// Load the chessboard model
-		std::string chessboardModelPath = ".." + getSeparator() + "scene" + getSeparator() + "chessboard.ovo";
-		auto chessboardMesh = eng.loadNode(chessboardModelPath);
-		chessboardNode->addChild(chessboardMesh);
-
-		// Position the chessboard
-			// Apply transformation matrix: translation, rotation, scaling
-		glm::mat4 transform = glm::mat4(1.0f);
-		transform = glm::translate(transform, glm::vec3(0.0f, 0.0f, 0.0f)); // Translation
-		transform = glm::rotate(transform, glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f)); // Rotation
-		transform = glm::scale(transform, glm::vec3(1.0f, 1.0f, 1.0f)); // Scaling
-
-		// Set the transformation matrix to the local matrix
-		chessboardNode->setLocalMatrix(transform);
-
-		// Add the chessboard pieces
-		loadChessPieces(chessboardNode);
-
-		// Attach the chessboard to the root node
-		root->addChild(chessboardNode);
-	}
-
-	void loadChessPieces(std::shared_ptr<Eng::Node>& chessboard) {
-		// Helper function to load a single piece
-		auto loadPiece = [&](const std::string& modelName, int row, int col, int pieceType) {
-			// Compute the model path
-			std::string pieceModelPath = ".." + getSeparator() + "scene" + getSeparator() + modelName;
-
-			// Load the piece node
-			auto pieceNode = eng.loadNode(pieceModelPath);
-
-			// Apply transformation matrix: translation, rotation, scaling
-			glm::mat4 transform = glm::mat4(1.0f);
-			transform = glm::translate(transform, OFFSET_CHESSBOARD_PICES + glm::vec3(col * TILE_SIZE, 0.0f, row * TILE_SIZE)); // Translation
-			transform = glm::rotate(transform, glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f)); // Rotation
-			transform = glm::scale(transform, glm::vec3(1.0f, 1.0f, 1.0f)); // Scaling
-
-			// Set the transformation matrix to the local matrix
-			pieceNode->setLocalMatrix(transform);
-
-			// Add the piece as a child of the chessboard
-			chessboard->addChild(pieceNode);
-			};
-
-		// Loop through the board and load each piece
-		for (int row = 0; row < BOARD_SIZE; ++row) {
-			for (int col = 0; col < BOARD_SIZE; ++col) {
-				int pieceType = board[row][col];
-				if (pieceType != EMPTY) {
-					int absPieceType = std::abs(pieceType);
-					std::string modelName = PIECE_MODELS[absPieceType];
-
-					if (!modelName.empty()) {
-						loadPiece(modelName, row, col, pieceType);
-					}
+		// Check if the node is of type Node or Mesh
+		if (std::dynamic_pointer_cast<Eng::Node>(node) && std::dynamic_pointer_cast<Eng::Mesh>(node)) {
+			// Check if the node matches any of the piece names
+			std::string nodeName = node->getName();
+			for (size_t i = 0; i < PIECE_NAME->size() ; ++i) { //sizeof(PIECE_NAME) / sizeof(PIECE_NAME[0])
+				if (nodeName == PIECE_NAME[i]) {
+					// Add the node to the appropriate position in the node matrix
+					nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][1] = node;
+					break;
 				}
 			}
-		}
-	}
-
-	void loadChessPieces() {
-		// Helper function to load a piece
-		auto loadPiece = [](const std::string& modelName, int row, int col, int pieceType) {
-			std::string path = ".." + getSeparator() + "scene" + getSeparator() + modelName;
-			Node piece = eng.loadNode(path);
-
-			// Set the piece's position on the board
-			glm::mat4 transform = glm::mat4(1.0f);
-			transform = glm::translate(transform, OFFSET_CHESSBOARD_PICES + glm::vec3(col, 0.0f, row));
-			piece.getChildAt(0)->setLocalMatrix(transform);
-
-			// Add the piece to the engine
-			eng.addNode(piece);
-			};
-
-		// Loop through the board matrix and load pieces
-		for (int row = 0; row < BOARD_SIZE; row++) {
-			for (int col = 0; col < BOARD_SIZE; col++) {
-				int pieceType = board[row][col];
-				if (pieceType != EMPTY) {
-					int absPieceType = std::abs(pieceType);
-					loadPiece(PIECE_MODELS[absPieceType], row, col, pieceType);
-				}
+			Position t= parseCellName(nodeName);
+			if ((t.x != -1) && (t.y != -1)) {
+				nodeMatrix[t.x][t.y][0] = node;
 			}
 		}
+		
+		// Recursively traverse the children of the node
+		std::vector<std::shared_ptr<Eng::Node>> children = node->getChildren();
+		if (children.size()!=0) {
+			for (auto& child : children) {
+				traverseAndAddToNodeMatrix(child);
+			}
+		}
+		
 	}
+
 #pragma endregion
 
 
@@ -303,7 +260,7 @@ using namespace Eng;
 			EXIT = true;
 			break;
 		case 8: // ASCII code for Backspace
-			undo();
+			cancel();
 			break;
 		case 'n':
 			break;
@@ -314,12 +271,15 @@ using namespace Eng;
 	/////////////////////
 	// MOVEMENT LOGIC //
 	/////////////////////
-	
+#pragma region Movement Logic
 	void moveUp() { //+z world coordinates, +y chessboard coordinate
 		isMoving = true;
 		if (currentPosition.y + 1 < BOARD_SIZE) {
 			currentPosition.y = currentPosition.y + 1;
-			selectedObject->setLocalMatrix( glm::translate(selectedObject->getLocalMatrix(), glm::vec3(0.0f, 0.0f, 1.0f * TILE_SIZE)));
+
+			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
 		}
 	}
 
@@ -327,7 +287,10 @@ using namespace Eng;
 		isMoving = true;
 		if (currentPosition.y - 1 >= 0) {
 			currentPosition.y = currentPosition.y - 1;
-			selectedObject->setLocalMatrix(glm::translate(selectedObject->getLocalMatrix(), glm::vec3(0.0f, 0.0f, -1.0f * TILE_SIZE)));
+
+			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
 		}
 	}
 
@@ -335,18 +298,24 @@ using namespace Eng;
 		isMoving = true;
 		if (currentPosition.x + 1 < BOARD_SIZE) {
 			currentPosition.x = currentPosition.x + 1;
-			selectedObject->setLocalMatrix(glm::translate(selectedObject->getLocalMatrix(), glm::vec3(1.0f * TILE_SIZE, 0.0f, 0.0f)));
+
+			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
 		}
 	}
 
 	void moveRight() { //-x world coordinates, -x chessboard coordinate
 		isMoving = true;
-		if (currentPosition.x - 1 >0) {
+		if (currentPosition.x - 1 > 0) {
 			currentPosition.x = currentPosition.x - 1;
-			selectedObject->setLocalMatrix(glm::translate(selectedObject->getLocalMatrix(), glm::vec3(-1.0f * TILE_SIZE, 0.0f, 0.0f)));
+			
+			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
 		}
 	}
-	
+
 	void acceptMove() {
 		if (isMoving) {
 			nextPosition.x = currentPosition.x; nextPosition.y = currentPosition.y;
@@ -355,10 +324,10 @@ using namespace Eng;
 			board[pastPosition.x][pastPosition.y] = EMPTY;
 			board[nextPosition.x][nextPosition.y] = t_int;
 
-			std::shared_ptr<Eng::Node> objectToRemove = nodeMatrix[nextPosition.x][nextPosition.y];
-			nodeMatrix[pastPosition.x][pastPosition.y] = nullptr;
-			nodeMatrix[nextPosition.x][nextPosition.y] = selectedObject;
-			
+			std::shared_ptr<Eng::Node> objectToRemove = nodeMatrix[nextPosition.x][nextPosition.y][1];
+			nodeMatrix[pastPosition.x][pastPosition.y][1] = nullptr;
+			nodeMatrix[nextPosition.x][nextPosition.y][1] = selectedObject;
+
 			objectToRemove->getParent()->removeChild(objectToRemove);
 
 			isMoving = false;
@@ -371,19 +340,45 @@ using namespace Eng;
 		blinking = false;
 	}
 	void cancel() {
-		selectedObject->setLocalMatrix(pastPositionMatrix);
-		pastPosition = Position(0, 0);
-		currentPosition = Position(0, 0);
-		nextPosition = Position(0, 0);
+
+		selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+		selectedObject->setParent(nodeMatrix[pastPosition.x][pastPosition.y][0]);
+		nodeMatrix[pastPosition.x][pastPosition.y][0]->addChild(selectedObject);
+
+		pastPosition = Position(-1, -1);
+		currentPosition = Position(-1, -1);
+		nextPosition = Position(-1, -1);
 		selectedObject = nullptr;
 		blinking = false;
 	}
-
+#pragma endregion
 
 	/////////////////////
 	// HELPER FUNCTION //
 	/////////////////////
-#pragma region HELPER FUNCTION
+#pragma region Helper Function
+	Position parseCellName(const std::string& cellName) {
+		// Regular expression to match "Cell_[A-Z]_[1-8]"
+		std::regex pattern(R"(Cell_([A-H])_([1-8]))");
+		std::smatch match;
+
+		if (std::regex_match(cellName, match, pattern)) {
+			char column = match[1].str()[0]; // Extract the column letter (A-H)
+			int row = std::stoi(match[2].str()); // Extract the row number (1-8)
+
+			// Map column (A-H) to x (0-7)
+			int x = column - 'A';
+
+			// Map row (1-8) to y (0-7)
+			int y = row - 1;
+
+			return Position(x, y);
+		}
+
+		// If the string doesn't match the pattern, return an empty optional
+		return Position(-1, -1);;
+	}
+
 	Position isNodeOnChessboard(int id) {
 		for (int row = 0; row < BOARD_SIZE; row++) {
 			for (int col = 0; col < BOARD_SIZE; col++) {
