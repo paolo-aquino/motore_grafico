@@ -16,6 +16,7 @@
 	#include <iostream>
 	#include <fstream>
 	#include <regex>
+	#include <filesystem>
 
 	// Library header:
 	#include "main.h"
@@ -28,62 +29,74 @@
 	#define GLM_ENABLE_EXPERIMENTAL
 
 using namespace Eng;
+////////////////////////
+// DECLARING FUNCTION //
+////////////////////////
+#pragma region Declaring Function
+	// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
+Position parseCellName(const std::string& cellName);
+
+// Method to determine if a node is on the chessboard based on its ID
+Position isNodeOnChessboard(int id);
+
+// Callback for handling keyboard input
+void keyboardCallback(unsigned char key, int x, int y);
+
+// Callback for handling special keyboard input
+void specialCallback(int key, int x, int y);
+
+// Callback for handling window resize events
+void handleWindowResize(int w, int h);
+
+// Method to get the clicked object on the chessboard
+void getClickedObject(std::shared_ptr<Eng::Node> n, bool mousePressed);
+
+// Method to traverse the scene graph and add nodes to the node matrix
+void traverseAndAddToNodeMatrix(std::shared_ptr<Node> node);
+
+// Methods for moving chess pieces
+void moveUp();
+void moveDown();
+void moveLeft();
+void moveRight();
+
+// Method for updating blinking effect
+void updateBlinking(int value);
+
+// Helper method to update object emission for blinking
+void makeObjectBlink(std::shared_ptr<Eng::Node> obj);
+
+// Method to handle chess piece movement acceptance
+void acceptMove();
+
+// Method to cancel chess piece movement
+void cancel();
+
+void terminateApp();
+
+// Timer-based method to handle camera rotation
+void rotateCamera(int value);
+
+// Method for light blinking effect
+void blinkLight(int value);
+
+// Method to update FPS counter
+void updateFPS(int value);
+
+std::string  getSeparator();
+
+void loadScene();
+
+#pragma endregion
+
+
 ///////////////
 // VARIABLES //
 ///////////////
-	
 	static bool EXIT = false;
 	Base& eng = Eng::Base::getInstance();
-	static std::string scenePath;
+	static std::string scenePath = ".." + getSeparator() + "demo" + getSeparator() + "windows"+getSeparator() + "chess" + getSeparator() + "scene.ovo";
 	static std::shared_ptr<Node> sceneNode;
-
-	// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
-	Position parseCellName(const std::string& cellName);
-
-	// Method to determine if a node is on the chessboard based on its ID
-	Position isNodeOnChessboard(int id);
-
-	// Callback for handling keyboard input
-	void keyboardCallback(unsigned char key, int x, int y);
-
-	// Callback for handling special keyboard input
-	void specialCallback(int key, int x, int y);
-
-	// Callback for handling window resize events
-	void handleWindowResize(int w, int h);
-
-	// Method to get the clicked object on the chessboard
-	void getClickedObject(std::shared_ptr<Eng::Node> n, bool mousePressed);
-
-	// Method to traverse the scene graph and add nodes to the node matrix
-	void traverseAndAddToNodeMatrix(std::shared_ptr<Node> node);
-
-	// Methods for moving chess pieces
-	void moveUp();
-	void moveDown();
-	void moveLeft();
-	void moveRight();
-
-	// Method for updating blinking effect
-	void updateBlinking(int value);
-
-	// Helper method to update object emission for blinking
-	void makeObjectBlink(std::shared_ptr<Eng::Node> obj);
-
-	// Method to handle chess piece movement acceptance
-	void acceptMove();
-
-	// Method to cancel chess piece movement
-	void cancel();
-
-	// Timer-based method to handle camera rotation
-	void rotateCamera(int value);
-
-	// Method for light blinking effect
-	void blinkLight(int value);
-
-	// Method to update FPS counter
-	void updateFPS(int value);
 
 
 	// Initial window sizes
@@ -118,7 +131,16 @@ using namespace Eng;
 	static Camera camera3("camera3");
 	static Camera camera4("camera4");
 
-	//LIGHTS
+	const float cameraPosition[4][6] = {
+		//float x, float y, float z, float rx, float ry, float rz
+		{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f}
+	};
+
+
+	
 
 	//BOARD
 	
@@ -172,6 +194,7 @@ using namespace Eng;
 
 
 
+	
 ////////////////////
 // INITIALIZATION //
 ////////////////////
@@ -185,14 +208,32 @@ using namespace Eng;
 		eng.setSpecialCallback(specialCallback);
 		eng.setClickedObjectCallback(getClickedObject);
 
+		loadScene();
+		
+
+		camera1.setUserLocalMatrix(	cameraPosition[0][0], cameraPosition[0][1], cameraPosition[0][2], 
+									cameraPosition[0][3], cameraPosition[0][4], cameraPosition[0][5]);	
+
+		camera2.setUserLocalMatrix(	cameraPosition[1][0], cameraPosition[1][1], cameraPosition[1][2], 
+									cameraPosition[1][3], cameraPosition[1][4], cameraPosition[1][5]);	
+
+		camera3.setUserLocalMatrix(	cameraPosition[2][0], cameraPosition[2][1], cameraPosition[2][2], 
+									cameraPosition[2][3], cameraPosition[2][4], cameraPosition[2][5]);	
+
+		camera4.setUserLocalMatrix(	cameraPosition[3][0], cameraPosition[3][1], cameraPosition[3][2], 
+									cameraPosition[3][3], cameraPosition[3][4], cameraPosition[3][5]);	
+		
+		eng.setActiveCamera(camera1);
+		
 		eng.start();
 	}
 
 
 	void loadScene() {
+		std::cout << "File exist: "<< std::filesystem::exists(scenePath) << std::endl;
+
 		// Load the chessboard and its pieces
 		sceneNode = eng.loadScene(scenePath);
-
 
 		// Recursively traverse the scene graph and populate the node matrix
 		traverseAndAddToNodeMatrix(sceneNode);
@@ -232,10 +273,6 @@ using namespace Eng;
 	}
 
 #pragma endregion
-
-
-
-
 
 
 	////////////////////////
@@ -280,6 +317,7 @@ using namespace Eng;
 	}
 
 	void keyboardCallback(unsigned char key, int x, int y) {
+		std::cout << "\n pressed: "<<key << std::endl;
 		switch (key) {
 		case '1':
 			eng.setActiveCamera(camera1);
@@ -292,6 +330,10 @@ using namespace Eng;
 			break;
 		case '4':
 			eng.setActiveCamera(camera4);
+			break;
+		case '0':
+			camera4.setUserLocalMatrix(cameraPosition[3][0], cameraPosition[3][1], cameraPosition[3][2],
+				cameraPosition[3][3], cameraPosition[3][4], cameraPosition[3][5]);
 			break;
 		case 'w':
 			moveUp();
@@ -309,10 +351,34 @@ using namespace Eng;
 			acceptMove();
 			break;
 		case 27: // ESC key ASCII code
-			EXIT = true;
+			terminateApp();
 			break;
 		case 8: // ASCII code for Backspace
 			cancel();
+			break;
+
+		case 'j':  // Left arrow
+
+			// Move left by 1 unit
+			camera4.setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0f, 0.0f, 0.0f)) * camera4.getLocalMatrix()); // Apply transformation
+			break;
+		
+		case 'l':  // Right arrow
+
+			 // Move right by 1 unit
+			camera4.setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(1.0f, 0.0f, 0.0f)) * camera4.getLocalMatrix()); // Apply transformation
+			break;
+		
+		case 'i':  // Up arrow
+		
+			 // Move up by 1 unit
+			camera4.setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f)) * camera4.getLocalMatrix()); // Apply transformation
+			break;
+		
+		case 'k':  // Down arrow
+		
+			 // Move down by 1 unit
+			camera4.setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -1.0f, 0.0f)) * camera4.getLocalMatrix()); // Apply transformation
 			break;
 		case 'n':
 			break;
@@ -325,46 +391,54 @@ using namespace Eng;
 	/////////////////////
 #pragma region Movement Logic
 	void moveUp() { //+z world coordinates, +y chessboard coordinate
-		isMoving = true;
-		if (currentPosition.y + 1 < BOARD_SIZE) {
-			currentPosition.y = currentPosition.y + 1;
+		if ((selectedObject != nullptr)) {
+			isMoving = true;
+			if (currentPosition.y + 1 < BOARD_SIZE) {
+				currentPosition.y = currentPosition.y + 1;
 
-			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
-			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
-			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+				selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+				selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+				nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+			}
 		}
 	}
 
 	void moveDown() { //-z world coordinates, -y chessboard coordinate
-		isMoving = true;
-		if (currentPosition.y - 1 >= 0) {
-			currentPosition.y = currentPosition.y - 1;
+		if ((selectedObject != nullptr)) {
+			isMoving = true;
+			if (currentPosition.y - 1 >= 0) {
+				currentPosition.y = currentPosition.y - 1;
 
-			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
-			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
-			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+				selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+				selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+				nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+			}
 		}
 	}
 
 	void moveLeft() { //+x world coordinates, +x chessboard coordinate
-		isMoving = true;
-		if (currentPosition.x + 1 < BOARD_SIZE) {
-			currentPosition.x = currentPosition.x + 1;
+		if ((selectedObject != nullptr)) {
+			isMoving = true;
+			if (currentPosition.x + 1 < BOARD_SIZE) {
+				currentPosition.x = currentPosition.x + 1;
 
-			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
-			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
-			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+				selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+				selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+				nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+			}
 		}
 	}
 
 	void moveRight() { //-x world coordinates, -x chessboard coordinate
-		isMoving = true;
-		if (currentPosition.x - 1 > 0) {
-			currentPosition.x = currentPosition.x - 1;
-			
-			selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
-			selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
-			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+		if ((selectedObject != nullptr)) {
+			isMoving = true;
+			if (currentPosition.x - 1 > 0) {
+				currentPosition.x = currentPosition.x - 1;
+
+				selectedObject->getParent()->removeChild(selectedObject); //remove moved pieces from the cell
+				selectedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+				nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(selectedObject);
+			}
 		}
 	}
 
@@ -409,6 +483,12 @@ using namespace Eng;
 	// HELPER FUNCTION //
 	/////////////////////
 #pragma region Helper Function
+	void terminateApp() {
+		EXIT = true;
+	}
+
+
+
 	Position parseCellName(const std::string& cellName) {
 		// Regular expression to match "Cell_[A-Z]_[1-8]"
 		std::regex pattern(R"(([a-h])([1-8]))");
@@ -535,7 +615,7 @@ using namespace Eng;
 	#pragma endregion
 
 	#pragma region RotatingCamera
-	void rotateCamera(int value) {
+	/*void rotateCamera() {
 		static bool rotationSense = false;
 		static float angle = 0.0f;
 		glm::mat4 localMatrix = camera4.getLocalMatrix();
@@ -553,6 +633,7 @@ using namespace Eng;
 		// Restart timer
 		eng.startTimer(rotateCamera, 10);
 	}
+	*/
 	#pragma endregion
 
 #pragma endregion
@@ -582,7 +663,7 @@ int main(int argc, char *argv[])
    
    init(eng); 
 
-   while (eng.isRunning()) {
+   while (!EXIT) {
 	   eng.update();
 
 	   eng.writeOnScreen("Commands:", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
@@ -592,7 +673,7 @@ int main(int argc, char *argv[])
 	   eng.writeOnScreen("[WASD]: Move selected piece", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 75.0f), 6);
 
 	   eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 105.0f), 6);
-
+	   
 	   eng.refreshAndSwapBuffers();
 	   fc++;
    }
