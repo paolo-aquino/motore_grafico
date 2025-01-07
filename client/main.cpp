@@ -32,9 +32,13 @@ using namespace Eng;
 // VARIABLES //
 ///////////////
 	
+std::string getSeparator();
+void loadScene();
+
 	static bool EXIT = false;
 	Base& eng = Eng::Base::getInstance();
-	static std::string scenePath;
+	static std::string scenePath = ".." + getSeparator() + "demo" + getSeparator() + "windows" + getSeparator() + "chess" + getSeparator() + "scene.ovo";
+
 	static std::shared_ptr<Node> sceneNode;
 
 	// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
@@ -180,12 +184,16 @@ using namespace Eng;
 	void init(Eng::Base& eng) {
 		eng.init();
 
+		loadScene();
+
 		eng.setKeyboardCallback(keyboardCallback);
 		eng.setWindowResizeHandler(handleWindowResize);
 		eng.setSpecialCallback(specialCallback);
 		eng.setClickedObjectCallback(getClickedObject);
+		eng.setBackgroundColor(0.01f, 0.01f, 0.3f, 1.0f);
 
 		eng.start();
+
 	}
 
 
@@ -444,7 +452,7 @@ using namespace Eng;
 	void handleWindowResize(int w, int h) {
 		width = w;
 		height = h;
-		//::reshapeCallback(w, h);
+		eng.reshapeCallback(w, h);
 	}
 	std::string getSeparator() {
 		#ifdef _WIN32
