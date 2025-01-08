@@ -114,77 +114,39 @@ Eng::Base ENG_API& Eng::Base::getInstance()
  */
 bool ENG_API Eng::Base::init()
 {
-    // Already initialized?
-    if (reserved->initFlag)
-    {
-        std::cout << "ERROR: engine already initialized" << std::endl;
+    int argc = 1;
+    char* argv[] = { (char*)"engine" };
+
+    //Glut init
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH);
+    reserved->windowID = glutCreateWindow("Graphics Engine");
+
+    if (!glutGetWindow()) {
+        std::cerr << "ERROR: Failed to create OpenGL context" << std::endl;
         return false;
     }
 
-    int argc = 1;
-    char* argv[] = { (char*)"engine" };
-    int width = 640;
-    int height = 480;
-
-    FreeImage_Initialise();
-
-    // Init context:
-    if (reserved->zBufferFlag) {
-        glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE | GLUT_DEPTH);
-    }
-    else {
-        glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE);
-    }
-
-    glutInitWindowPosition(100, 100);
-    glutInitWindowSize(width, height);
-
-    // FreeGLUT can parse command-line params, in case:
-    glutInit(&argc, argv);
-
-    // Set some optional flags:
-    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
-
-    // Enable Z buffer if it's required
-    if (reserved->zBufferFlag)
-        Eng::Base::execZBufferSetup();
-
-    // Create window
-    reserved->windowID = glutCreateWindow("Graphics Engine");
-
-    // Set callback functions
-    glutDisplayFunc(Eng::Base::displayCallback);
-
     glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
-
-    //Enable Z-Buffer
-    glEnable(GL_DEPTH_TEST);
-    //Enable face culling
-    glEnable(GL_CULL_FACE);
-    //Enable smooth shading
-    glShadeModel(GL_SMOOTH);
-    //enable texture
-    glEnable(GL_TEXTURE_2D);
+    glEnable(GL_DEPTH_TEST); // Enable depth testing
+    glEnable(GL_LIGHTING); // Enable lighting
+    // Enable normal normalization
     glEnable(GL_NORMALIZE);
 
-    // GL Light enable
-    glEnable(GL_LIGHTING);
-    glEnable(GL_LIGHT0);
-    glClearColor(reserved->red, reserved->green, reserved->blue, reserved->alpha);
-
+    // Set the background color for the rendering context
+    glClearColor(.0f, .0f, 0.f, 1.0f); // Dark background
+glutDisplayFunc(Eng::Base::displayCallback);
     std::cout << "OpenGL context initialized successfully" << std::endl;
 
+    // Check OpenGL version:
     std::cout << "OpenGL context" << std::endl;
-    std::cout << "  version   . . . : " << glGetString(GL_VERSION) << std::endl;
-    std::cout << "  vendor    . . . : " << glGetString(GL_VENDOR) << std::endl;
-    std::cout << "  renderer  . . . : " << glGetString(GL_RENDERER) << std::endl;
-
-    // Done:
-    std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
-    reserved->initFlag = true;
+    std::cout << "   version  . . : " << glGetString(GL_VERSION) << std::endl;
+    std::cout << "   vendor . . . : " << glGetString(GL_VENDOR) << std::endl;
+    std::cout << "   renderer . . : " << glGetString(GL_RENDERER) << std::endl;
     return true;
 }
-
+    // Set callback functions
+    
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
@@ -229,18 +191,37 @@ void ENG_API Eng::Base::displayCallback()
 
     instance.clearWindow();
 
-    // Set perpsective matrix:
+    glm::mat4x4 customMatrix = glm::mat4x4(
+        glm::vec4(1.589005f, 0.0f, 0.0f, 0.0f),  // First column
+        glm::vec4(0.0f, 1.191754f, 0.0f, 0.0f),  // Second column
+        glm::vec4(0.0f, 0.0f, -1.020202f, -1.0f), // Third column
+        glm::vec4(0.0f, 0.0f, -2.020202f, 0.0f)   // Fourth column
+    );
+
+    // Continue with normal rendering
     glMatrixMode(GL_PROJECTION);
-    glLoadMatrixf(glm::value_ptr(instance.reserved->perspective));
+    glLoadMatrixf(glm::value_ptr(customMatrix));
     glMatrixMode(GL_MODELVIEW);
 
-    // Enable Z buffer if it's required
-    if (instance.reserved->zBufferFlag)
-        Eng::Base::execZBufferSetup();
+    glEnable(GL_DEPTH_TEST);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    //disable texturing
-    glLoadMatrixf(glm::value_ptr(instance.reserved->activeCamera->getInverseMatrix()));
-    instance.reserved->list.render(instance.reserved->activeCamera->getInverseMatrix(), nullptr);
+
+    // Clear the screen:         
+    glClearColor(instance.reserved->red, instance.reserved->green, instance.reserved->blue, 1.0f); // RGBA components
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Set a matrix to move our triangle: 
+    glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -40.0f));
+    glm::mat4 rotationZ = glm::rotate(glm::mat4(1.0f), glm::radians(20.0f), glm::vec3(0.0f, 0.0f, 1.0f));
+
+
+    // Compute model matrix:
+    glm::mat4 f = translation * rotationZ;
+    // Set model matrix as current OpenGL matrix:
+    glLoadMatrixf(glm::value_ptr(f));
+
+
 }
 
 void ENG_API Eng::Base::addCamera(std::shared_ptr<Camera> camera) {

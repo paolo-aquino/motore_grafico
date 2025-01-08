@@ -202,17 +202,16 @@ void loadScene();
 
 	void init(Eng::Base& eng) {
 		eng.init();
-
+		loadScene();
 		eng.setKeyboardCallback(keyboardCallback);
 		eng.setWindowResizeHandler(handleWindowResize);
 		eng.setSpecialCallback(specialCallback);
 		eng.setClickedObjectCallback(getClickedObject);
 
-		loadScene();
+		
 		
 
-		camera1.setUserLocalMatrix(	cameraPosition[0][0], cameraPosition[0][1], cameraPosition[0][2], 
-									cameraPosition[0][3], cameraPosition[0][4], cameraPosition[0][5]);	
+		camera1.setUserLocalMatrix(80, 15.0f, 0, -90.0f, 0, -90.0f);
 
 		camera2.setUserLocalMatrix(	cameraPosition[1][0], cameraPosition[1][1], cameraPosition[1][2], 
 									cameraPosition[1][3], cameraPosition[1][4], cameraPosition[1][5]);	
@@ -524,7 +523,7 @@ void loadScene();
 	void handleWindowResize(int w, int h) {
 		width = w;
 		height = h;
-		//::reshapeCallback(w, h);
+		eng.reshapeCallback(w, h);
 	}
 	std::string getSeparator() {
 		#ifdef _WIN32
@@ -663,7 +662,7 @@ int main(int argc, char *argv[])
    
    init(eng); 
 
-   while (!EXIT) {
+   while (eng.isRunning()) {
 	   eng.update();
 
 	   eng.writeOnScreen("Commands:", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
