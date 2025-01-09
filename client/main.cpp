@@ -328,7 +328,7 @@ void cancel() {
 
 void togglePieces(Node* n) {
 	if (toggledPiece != nullptr) {
-		eng.getList()->addNode(toggledPiece);
+		eng.addNode(toggledPiece);
 		toggledPiece = nullptr;
 	}
 	if (n != nullptr) {

@@ -266,7 +266,13 @@ namespace Eng {
          * @brief Add a Node to the graphical engine.
          * @param node The Node to add.
          */
-        void addNode(Node node);
+        void addEntry(Node node);
+
+        /**
+        * @brief Add child of a Node to the graphical engine.
+        * @param node pointer of The Node to add, not itsel.
+        */
+        void addNode(Node* node);
 
         // Write on screen
         /**
