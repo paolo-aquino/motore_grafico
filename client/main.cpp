@@ -78,9 +78,6 @@ void cancel();
 //
 void togglePieces(Node* n=nullptr);
 
-void terminateApp();
-
-
 // Method to update FPS counter
 void updateFPS(int value);
 
@@ -305,7 +302,7 @@ void acceptMove() {
 				isMoving = false;
 			}
 		}
-		togglePieces();
+		toggledPiece = nullptr;
 		pastPosition.x = currentPosition.x; pastPosition.y = currentPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
 		blinking = false;
@@ -317,9 +314,14 @@ void cancel() {
 	if (pickedObject != nullptr && isMoving) {
 		pickedObject->getParent()->removeChild(pickedObject); //remove moved pieces from the cell
 		pickedObject->setParent(nodeMatrix[pastPosition.x][pastPosition.y][0]);
+
 		nodeMatrix[pastPosition.x][pastPosition.y][0]->addChild(pickedObject);
+
+
 		togglePieces();
-		pastPosition.x = currentPosition.x; pastPosition.y = currentPosition.y;
+
+		currentPosition.x= pastPosition.x;
+		currentPosition.y= pastPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
 		blinking = false;
 		isMoving = false;
