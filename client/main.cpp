@@ -80,8 +80,6 @@ void togglePieces(Node* n);
 
 void terminateApp();
 
-// Timer-based method to handle camera rotation
-void rotateCamera(int value);
 
 // Method to update FPS counter
 void updateFPS(int value);
@@ -423,11 +421,11 @@ void updateFPS(int value) {
 void rotateCamera(int value) {
 	static bool rotationSense = false;
 	static float angle = 0.0f;
-	glm::mat4 currentTransform = c3.getTransform();
+	glm::mat4 currentTransform = c4.getTransform();
 	float rotation = (rotationSense) ? -0.002f : 0.002f;
 
 	currentTransform = glm::rotate_slow(currentTransform, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
-	c3.setTransform(currentTransform);
+	c4.setTransform(currentTransform);
 
 	if (angle > 1)
 		rotationSense = true;
@@ -587,9 +585,6 @@ void traverseAndAddToNodeMatrix(List* list) {
 
 //CAMERA
 void loadCameras() {
-
-
-
 	c1.setUserTransform(0.024, 1.21f, 0, -90.0f, 0, -90.0f);
 	//c1->setUserTransform(-1.5, 0.5, 0, 0, -90.0f, 0);
 	c2.setUserTransform(0.024, 1.2f, 0.235, -70, 0.0f, 0);
@@ -598,11 +593,11 @@ void loadCameras() {
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
 
-	eng.setActiveCamera(0);
+	eng.setActiveCamera(&c1);
 }
 
 
-void init(int argc, char* argv[]) {
+void init() {
 	eng.setZBufferUsage(true);
 	eng.init();
 
@@ -621,11 +616,12 @@ void init(int argc, char* argv[]) {
 		std::cout << std::endl;
 	}
 
+	
 	eng.setKeyboardCallback(keyboardCallback);
 	eng.setWindowResizeHandler(handleWindowResize);
 	eng.setSpecialCallback(specialCallback);
 	eng.setObjectPickedCallback(getPickedObject);
-
+	
 	eng.setBackgroundColor(0.01f, 0.01f, 0.3f, 1.0f);
 	eng.start();
 	eng.startTimer(updateFPS, 1000);
@@ -650,9 +646,10 @@ int main(int argc, char* argv[])
 	// Credits:
 	std::cout << "Client application Chess: Paolo Aquino, Alex Petralli (C) SUPSI" << std::endl;
 	std::cout << std::endl;
-	eng.init();
+	init();
 
 	eng.startTimer(rotateCamera, 10);
+	
 	while (!EXIT) {
 		eng.update();
 

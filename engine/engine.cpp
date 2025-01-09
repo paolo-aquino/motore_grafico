@@ -181,7 +181,7 @@ void ENG_API Eng::Base::reshapeCallback(int width, int height)
     glViewport(0, 0, width, height);
     glMatrixMode(GL_PROJECTION);
     //create a perspective matrix with a 45 degree field of view and a near and far plane
-    reserved->perspective = glm::perspective(glm::radians(80.0f), (float)width / (float)height, 1.0f, 1000.0f);
+    reserved->perspective = glm::perspective(glm::radians(80.0f), (float)width / (float)height, 0.001f, 100.0f);
     reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, 1.0f, -1.0f);
     glLoadMatrixf(glm::value_ptr(reserved->perspective));
     glMatrixMode(GL_MODELVIEW);
