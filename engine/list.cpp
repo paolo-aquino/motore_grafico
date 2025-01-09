@@ -80,6 +80,18 @@ int ENG_API Eng::List::size() {
     return m_objectsList.size();
 }
 
+Eng::Node ENG_API* Eng::List::removeNodeByID(int ID)
+{
+    std::list<Node*>::iterator it;
+    int i = 0;
+    for (it = m_objectsList.begin(); it != m_objectsList.end(); it++)
+    {   
+        i++;
+        if ((*it)->getId() == ID)
+            return (*it);
+    }
+}
+
 Eng::Node ENG_API* Eng::List::getObjectById(int id) {
 	std::list<Node*>::iterator it;
     for (it = m_objectsList.begin(); it != m_objectsList.end(); it++)

@@ -269,6 +269,12 @@ namespace Eng {
         List* getList();
 
         /**
+        * @brief Remove from the rendering list the node with the given id.
+        * @return return the removed Node*.
+        */
+        Node* removeNodeByID(int ID);
+
+        /**
          * @brief Clear the List associated with the graphical engine.
          * @return A boolean indicating the success of clearing the List.
          */

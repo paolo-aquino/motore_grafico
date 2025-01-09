@@ -13,6 +13,12 @@ public:
     Eng::Node* getObjectById(int id);
     int size();
 
+    /**
+    * @brief Remove from the rendering list the node with the given id.
+    * @return return the removed Node*.
+    */
+    Eng::Node* removeNodeByID(int ID);
+
 private:
     std::list<Eng::Node*> m_objectsList;
 };

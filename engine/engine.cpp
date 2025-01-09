@@ -183,6 +183,8 @@ void ENG_API Eng::Base::reshapeCallback(int width, int height)
     //create a perspective matrix with a 45 degree field of view and a near and far plane
     reserved->perspective = glm::perspective(glm::radians(80.0f), (float)width / (float)height, 0.001f, 100.0f);
     reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, 1.0f, -1.0f);
+    //
+
     glLoadMatrixf(glm::value_ptr(reserved->perspective));
     glMatrixMode(GL_MODELVIEW);
 }
@@ -281,6 +283,12 @@ void ENG_API Eng::Base::startTimer(void(*func)(int), int time)
 Eng::List ENG_API* Eng::Base::getList()
 {
     return &reserved->list;
+}
+
+Eng::Node ENG_API* Eng::Base::removeNodeByID(int ID)
+{   
+    Eng::Node* n = reserved->list.removeNodeByID(ID);
+    return n;
 }
 
 bool ENG_API Eng::Base::clearList() {
