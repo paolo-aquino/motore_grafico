@@ -77,7 +77,7 @@ void acceptMove();
 // Method to cancel chess piece movement
 void cancel();
 //
-void togglePieces(Node* n);
+void togglePieces(Node* n=nullptr);
 
 void togglePointLight();
 void toggleSpotLight();
@@ -105,7 +105,8 @@ void loadCameras();
 bool EXIT = false;
 
 
-// Initial window sizes
+// Initial window 
+std::string title = "Chess";
 int width = 640;
 int height = 480;
 
@@ -143,7 +144,6 @@ Position nextPosition;
 bool isMoving = false;
 bool toggled = false;
 Node* toggledPiece = nullptr;
-glm::vec4 toggledPiecesMat;
 
 
 
@@ -216,8 +216,12 @@ void moveUp() { //+y chessboard coordinate
 			pickedObject->getParent()->removeChild(pickedObject); //remove moved pieces from the cell
 			pickedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
 
-			togglePieces(nodeMatrix[currentPosition.x][currentPosition.y][1]);
-
+			if (currentPosition != pastPosition) {
+				togglePieces(nodeMatrix[currentPosition.x][currentPosition.y][1]);
+			}
+			else {
+				togglePieces();
+			}
 			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(pickedObject);
 
 
@@ -236,6 +240,13 @@ void moveDown() { //-z world coordinates, -y chessboard coordinate
 
 			pickedObject->getParent()->removeChild(pickedObject); //remove moved pieces from the cell
 			pickedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+
+			if (currentPosition != pastPosition) {
+				togglePieces(nodeMatrix[currentPosition.x][currentPosition.y][1]);
+			}
+			else {
+				togglePieces();
+			}
 			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(pickedObject);
 		}
 	}
@@ -252,6 +263,13 @@ void moveLeft() { //+x world coordinates, +x chessboard coordinate
 
 			pickedObject->getParent()->removeChild(pickedObject); //remove moved pieces from the cell
 			pickedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+
+			if (currentPosition != pastPosition) {
+				togglePieces(nodeMatrix[currentPosition.x][currentPosition.y][1]);
+			}
+			else {
+				togglePieces();
+			}
 			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(pickedObject);
 		}
 	}
@@ -268,6 +286,12 @@ void moveRight() { //-x world coordinates, -x chessboard coordinate
 
 			pickedObject->getParent()->removeChild(pickedObject); //remove moved pieces from the cell
 			pickedObject->setParent(nodeMatrix[currentPosition.x][currentPosition.y][0]);
+			if (currentPosition != pastPosition) {
+				togglePieces(nodeMatrix[currentPosition.x][currentPosition.y][1]);
+			}
+			else {
+				togglePieces();
+			}
 			nodeMatrix[currentPosition.x][currentPosition.y][0]->addChild(pickedObject);
 		}
 	}
@@ -297,9 +321,8 @@ void acceptMove() {
 				isMoving = false;
 			}
 		}
-
-		pastPosition.x = -1; pastPosition.y = -1;
-		currentPosition.x = -1; currentPosition.y = -1;
+		togglePieces();
+		pastPosition.x = currentPosition.x; pastPosition.y = currentPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
 		blinking = false;
 	}
@@ -311,9 +334,8 @@ void cancel() {
 		pickedObject->getParent()->removeChild(pickedObject); //remove moved pieces from the cell
 		pickedObject->setParent(nodeMatrix[pastPosition.x][pastPosition.y][0]);
 		nodeMatrix[pastPosition.x][pastPosition.y][0]->addChild(pickedObject);
-
-		pastPosition.x = -1; pastPosition.y = -1;
-		currentPosition.x = -1; currentPosition.y = -1;
+		togglePieces();
+		pastPosition.x = currentPosition.x; pastPosition.y = currentPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
 		blinking = false;
 		isMoving = false;
@@ -321,25 +343,13 @@ void cancel() {
 }
 
 void togglePieces(Node* n) {
+	if (toggledPiece != nullptr) {
+		eng.getList()->addNode(toggledPiece);
+		toggledPiece = nullptr;
+	}
 	if (n != nullptr) {
-		n->getParent()->removeChild(n);
-		n->getParent()->removeChild(n);
-
-	}
-	if (toggled) {
-		if (toggledPiece != nullptr) {
-			toggledPiece->getParent()->addChild(toggledPiece);
-			n->getParent()->removeChild(n);
-			toggledPiece = n;
-			toggled = false;
-		}
-	}
-	else {
-		if (n != nullptr) {
-			n->getParent()->removeChild(n);
-			toggledPiece = n;
-			toggled = true;
-		}
+		eng.removeNodeByID(n->getId());
+		toggledPiece = n;
 	}
 }
 #pragma endregion
@@ -674,7 +684,7 @@ T* findLight(Eng::List* node, std::string name) {
 
 void init() {
 	eng.setZBufferUsage(true);
-	eng.init();
+	eng.init("Chess", width, height);
 
 	loadCameras();
 	loadScene(".." + getSeparator() + "scene" + getSeparator() + "scene.ovo");

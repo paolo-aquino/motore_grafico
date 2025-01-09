@@ -119,8 +119,8 @@ namespace Eng {
         // Singleton:
         static Base& getInstance();
 
-        // Init/free:
-        bool init();
+        // Init/free: 
+        bool init(const char* title = "Window", int width = 640, int height = 480, int argc = 1, char** argv = nullptr);
         bool free();
 
         // Other functions
@@ -129,6 +129,30 @@ namespace Eng {
          * @param useZBuffer A boolean indicating whether to use Z-buffer.
          */
         void setZBufferUsage(bool useZBuffer);
+
+        /**
+         * @brief Set whether to prespective projection or ortho.
+         * @param isPerspective A boolean.
+         */
+        void isPerspective(bool isPerspective);
+
+        /**
+        * @brief Set near plane.
+        * @param value int of near plane.
+        */
+        void setZNear(int value);
+
+        /**
+        * @brief Set far plane.
+        * @param value int of far plane.
+        */
+        void setZFar(int value);
+
+        /**
+        * @brief Set feald of view in degree.
+        * @param value int of view in degree.
+        */
+        void setFovy(int value);
 
         /**
          * @brief Set the background color of the graphical window.
@@ -267,6 +291,12 @@ namespace Eng {
          * @return A pointer to the List.
          */
         List* getList();
+
+        /**
+        * @brief Remove from the rendering list the node with the given id.
+        * @return return the removed Node*.
+        */
+        Node* removeNodeByID(int ID);
 
         /**
          * @brief Clear the List associated with the graphical engine.
