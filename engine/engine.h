@@ -131,6 +131,30 @@ namespace Eng {
         void setZBufferUsage(bool useZBuffer);
 
         /**
+         * @brief Set whether to prespective projection or ortho.
+         * @param isPerspective A boolean.
+         */
+        void isPerspective(bool isPerspective);
+
+        /**
+        * @brief Set near plane.
+        * @param value int of near plane.
+        */
+        void setZNear(int value);
+
+        /**
+        * @brief Set far plane.
+        * @param value int of far plane.
+        */
+        void setZFar(int value);
+
+        /**
+        * @brief Set feald of view in degree.
+        * @param value int of view in degree.
+        */
+        void setFovy(int value);
+
+        /**
          * @brief Set the background color of the graphical window.
          * @param r Red component of the background color.
          * @param g Green component of the background color.

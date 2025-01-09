@@ -33,11 +33,19 @@ struct Eng::Base::Reserved
     bool initFlag;
     bool zBufferFlag;
     bool isMainLoopRunning;
+    bool isPerspective;
 
     // Window:
     int windowID;
+
+    float zNear;
+    float zFar;
+
     glm::mat4 perspective;
+    float fovy;
+
     glm::mat4 ortho;
+    
 
     // OvoReader:
     OvoReader reader;
@@ -54,11 +62,16 @@ struct Eng::Base::Reserved
     float blue;
     float alpha;
 
+   // reserved->perspective = glm::perspective(glm::radians(80.0f), (float)width / (float)height, 0.001f, 100.0f);
+    //reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, 1.0f, -1.0f);
+
     /**
      * Constructor.
      */
-    Reserved() : initFlag{ false }, zBufferFlag{ false }, isMainLoopRunning{ false },
-        windowID{ 0 }, reader{ Eng::OvoReader::OvoReader() }, activeCamera{ nullptr },
+    Reserved() : initFlag{ false }, zBufferFlag{ false }, isMainLoopRunning{ false }, isPerspective{true},
+        windowID{ 0 }, zNear{ 0.001f }, zFar{ 100.0f }, fovy{80.0f}, reader {
+        Eng::OvoReader::OvoReader()
+    }, activeCamera{ nullptr },
         red{ 0.0f }, green{ 0.0f }, blue{ 0.0f }, alpha{ 1.0f }
     {
     }
@@ -184,11 +197,18 @@ void ENG_API Eng::Base::reshapeCallback(int width, int height)
     glViewport(0, 0, width, height);
     glMatrixMode(GL_PROJECTION);
     //create a perspective matrix with a 45 degree field of view and a near and far plane
-    reserved->perspective = glm::perspective(glm::radians(80.0f), (float)width / (float)height, 0.001f, 100.0f);
+    reserved->perspective = glm::perspective(glm::radians(reserved->fovy), (float)width / (float)height, reserved->zNear, reserved->zFar);
     reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, 1.0f, -1.0f);
     //
 
+    if (reserved->isPerspective) {
+        glLoadMatrixf(glm::value_ptr(reserved->perspective));
+    }
+    else {
+        glLoadMatrixf(glm::value_ptr(reserved->ortho));
+    }
     glLoadMatrixf(glm::value_ptr(reserved->perspective));
+    
     glMatrixMode(GL_MODELVIEW);
 }
 
@@ -432,6 +452,42 @@ void ENG_API Eng::Base::swapBuffers() {
  */
 void ENG_API Eng::Base::setZBufferUsage(bool status) {
     reserved->zBufferFlag = status;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+* @brief Set whether to prespective projection or ortho.
+* @param isPerspective A boolean.
+*/
+void ENG_API Eng::Base::isPerspective(bool status) {
+    reserved->isPerspective = status;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+* @brief Set near plane.
+* @param value int of near plane.
+*/
+void ENG_API Eng::Base::setZNear(int value) {
+    reserved->zNear = value;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+* @brief Set far plane.
+* @param value int of far plane.
+*/
+void ENG_API Eng::Base::setZFar(int value) {
+    reserved->zFar = value;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+* @brief Set far plane.
+* @param value int of far plane.
+*/
+void ENG_API Eng::Base::setFovy(int value) {
+    reserved->fovy = value;
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
