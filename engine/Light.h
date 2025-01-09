@@ -22,6 +22,8 @@ public:
     virtual bool render(glm::mat4 transform, void* data) override;
     virtual void setTransform(glm::mat4 transform) override;
 
+    void setColor(glm::vec3 color);
+
     static int getNextLightNumber();
     static int test();
 

@@ -321,12 +321,13 @@ Eng::Node ENG_API* Eng::OvoReader::recursiveLoad(FILE* dat)
 				}
 			}
 
+			
 			//if the first 4 char are Tree cast a shadow or "streetlamp_body"
-			if (thisMesh->getName().substr(0, 4) == "Tree") {
-				std::cout << "Shadow of tree" << std::endl;
+			if (thisMesh->getName() == "white_pawn_3") {
 				Shadow* shadow = new Shadow(thisMesh);
 				thisMesh->addChild(shadow);
 			}
+			
 
 			m_tempVertices.clear();
 		}
@@ -413,7 +414,7 @@ Eng::Node ENG_API* Eng::OvoReader::recursiveLoad(FILE* dat)
 		}break;
 		case OvLight::Subtype::SPOT:
 		{
-			thisLight = new SpotLight(nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f), cutoff, direction);
+			thisLight = new SpotLight(nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f), 0.0f, direction);
 		}break;
 		default:
 			thisLight = new Light(nodeName_str, nextLightPointer, glm::vec4(glm::vec3(color.x), 1.0f), glm::vec4(glm::vec3(color.y), 1.0f), glm::vec4(glm::vec3(color.z), 1.0f));

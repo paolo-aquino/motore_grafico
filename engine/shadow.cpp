@@ -27,27 +27,32 @@ std::vector<Eng::Vertex*> ENG_API Eng::Shadow::getVertices()
 
 bool ENG_API Eng::Shadow::render(glm::mat4, void*)
 {
-	//create a shadow material
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	glDisable(GL_DEPTH_TEST);
-	glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, 0.1f)));
-	glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, 0.1f)));
-	glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, 0.1f)));
-	glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, 0.1f)));
-	glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 0.0f);
+    // Enable blending for semi-transparency
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
+    // Enable depth testing to respect scene depth
+    glEnable(GL_DEPTH_TEST);
 
-	glBegin(GL_TRIANGLES);
-	for (Eng::Vertex* v : m_vertices) {
-		glNormal3fv(glm::value_ptr(v->getNormal()));
-		glVertex3fv(glm::value_ptr(v->getPosition()));
-	}
-	glEnd();
+    // Define a very dark shadow material
+    glm::vec4 darkShadowColor(0.0f, 0.0f, 0.0f, 0.8f); // 80% opacity
 
-	glEnable(GL_DEPTH_TEST);
-	glDisable(GL_BLEND);
-	return true;
+    glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(darkShadowColor));
+    glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, glm::value_ptr(darkShadowColor));
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 0.0f); // No shininess
+
+    // Render shadow geometry
+    glBegin(GL_TRIANGLES);
+    for (Eng::Vertex* v : m_vertices) {
+        glNormal3fv(glm::value_ptr(v->getNormal()));
+        glVertex3fv(glm::value_ptr(v->getPosition()));
+    }
+    glEnd();
+
+    // Cleanup: Disable blending
+    glDisable(GL_BLEND);
+
+    return true;
 }
 
 float ENG_API Eng::Shadow::getDeepestPoint()

@@ -21,6 +21,7 @@
 #include <list.h>
 #include "position.h"
 #include <regex>
+#include <random>
 
 // C/C++:
 #include <iostream>
@@ -78,7 +79,15 @@ void cancel();
 //
 void togglePieces(Node* n);
 
+void togglePointLight();
+void toggleSpotLight();
+
+void setLightColor(const glm::vec3& color);
+
 void terminateApp();
+
+template <typename T>
+T* findLight(Eng::List* node, std::string name);
 
 
 // Method to update FPS counter
@@ -120,6 +129,13 @@ Camera c1{ "camera1" };
 Camera c2{ "camera2" };
 Camera c3{ "camera3" };
 Camera c4{ "camera4" };
+
+bool isPointOn = true;
+bool isSpotOn = false;
+PointLight* point = nullptr;
+SpotLight* spot1 = nullptr;
+SpotLight* spot2 = nullptr;
+SpotLight* spot3 = nullptr;
 
 Position pastPosition;
 Position currentPosition;
@@ -482,6 +498,21 @@ void keyboardCallback(unsigned char key, int x, int y) {
 	case 'd':
 		moveRight();
 		break;
+	case 'o':
+		togglePointLight();
+		break;
+	case 'f':
+		toggleSpotLight();
+		break;
+	case 'r':
+		setLightColor(glm::vec3(1.0f, 0.0f, 0.0f));
+		break;
+	case 'g':
+		setLightColor(glm::vec3(0.0f, 1.0f, 0.0f));
+		break;
+	case 'b':
+		setLightColor(glm::vec3(0.0f, 0.0f, 1.0f));
+		break;
 	case ' ': // Spacebar key
 		acceptMove();
 		break;
@@ -495,6 +526,38 @@ void keyboardCallback(unsigned char key, int x, int y) {
 		break;
 	}
 	eng.postWindowRedisplay();
+}
+
+void togglePointLight() {
+	if (isPointOn) {
+		point->setCutoff(0.0f);
+		isPointOn = false;
+		return;
+	}
+
+	point->setCutoff(180.0f);
+	isPointOn = true;
+}
+
+void toggleSpotLight() {
+	if (isSpotOn) {
+		spot1->setCutoff(0.0f);
+		spot2->setCutoff(0.0f);
+		spot3->setCutoff(0.0f);
+		isSpotOn = false;
+		return;
+	}
+
+	spot1->setCutoff(30.0f);
+	spot2->setCutoff(30.0f);
+	spot3->setCutoff(30.0f);
+	isSpotOn = true;
+}
+
+void setLightColor(const glm::vec3& color) {
+	spot1->setColor(color);
+	spot2->setColor(color);
+	spot3->setColor(color);
 }
 
 void getPickedObject(Node* n, bool mousePressed) {
@@ -596,6 +659,18 @@ void loadCameras() {
 	eng.setActiveCamera(&c1);
 }
 
+template <typename T>
+T* findLight(Eng::List* node, std::string name) {
+	if (!node) return nullptr;
+
+	// Retrieve the object by name
+	Eng::Node* object = node->getObjectByName(name);
+	if (!object) return nullptr;
+
+	// Attempt to cast the object to the desired type
+	return dynamic_cast<T*>(object);
+}
+
 
 void init() {
 	eng.setZBufferUsage(true);
@@ -605,6 +680,11 @@ void init() {
 	loadScene(".." + getSeparator() + "scene" + getSeparator() + "scene.ovo");
 
 	List* list = eng.getList();
+
+	point = findLight<PointLight>(list, std::string("Point"));
+	spot1 = findLight<SpotLight>(list, std::string("Spot"));;
+	spot2 = findLight<SpotLight>(list, std::string("Spot.001"));;
+	spot3 = findLight<SpotLight>(list, std::string("Spot.002"));;
 
 	traverseAndAddToNodeMatrix(list);
 

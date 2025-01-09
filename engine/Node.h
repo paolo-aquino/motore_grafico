@@ -9,7 +9,7 @@ public: //
 
 	Node(std::string name);
 
-	~Node();
+	virtual ~Node();
 
 	glm::mat4 getTransform() const;
 

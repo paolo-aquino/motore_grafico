@@ -11,6 +11,7 @@ public:
     void clear();
     Eng::Node* getObject(int index);
     Eng::Node* getObjectById(int id);
+    Eng::Node* getObjectByName(std::string name);
     int size();
 
 private:

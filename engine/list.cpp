@@ -89,3 +89,13 @@ Eng::Node ENG_API* Eng::List::getObjectById(int id) {
 	}
 	return NULL;
 }
+
+Eng::Node ENG_API* Eng::List::getObjectByName(std::string name) {
+    std::list<Eng::Node*>::iterator it;
+    for (it = m_objectsList.begin(); it != m_objectsList.end(); it++)
+    {
+        if ((*it)->getName() == name)
+            return (*it);
+    }
+    return NULL;
+}

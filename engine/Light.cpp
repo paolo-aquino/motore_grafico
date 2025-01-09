@@ -67,11 +67,17 @@ void ENG_API Eng::Light::setIntensity(float i)
 	m_intensity = i;
 }
 
+void ENG_API Eng::Light::setColor(glm::vec3 color) {
+	m_ambient = glm::vec4(color, 1.0f);
+	m_diffuse = glm::vec4(color, 1.0f);
+	m_specular = glm::vec4(color, 1.0f);
+}
+
 bool ENG_API Eng::Light::render(glm::mat4 matrix, void* ptr) {
 	glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
 
 	glLightfv(m_lightNumber, GL_AMBIENT, glm::value_ptr(m_ambient));
-	glLightfv(m_lightNumber, GL_DIFFUSE, glm::value_ptr(m_diffuse* m_intensity));
+	glLightfv(m_lightNumber, GL_DIFFUSE, glm::value_ptr(m_diffuse * m_intensity));
 	glLightfv(m_lightNumber, GL_SPECULAR, glm::value_ptr(m_specular ));
 
 	glLightfv(m_lightNumber, GL_CONSTANT_ATTENUATION, &m_constantAttenuation);

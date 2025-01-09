@@ -11,3 +11,7 @@ bool ENG_API Eng::PointLight::render(glm::mat4 matrix, void* ptr) {
 
 	return true;
 }
+
+void ENG_API Eng::PointLight::PointLight::setCutoff(float cutoff) {
+	m_cutOff = cutoff;
+}
