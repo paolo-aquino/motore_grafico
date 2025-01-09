@@ -111,7 +111,7 @@ Eng::Base ENG_API& Eng::Base::getInstance()
  * Init internal components.
  * @return TF
  */
-bool ENG_API Eng::Base::init()
+bool ENG_API Eng::Base::init(const char* title, int width, int height, int argc, char** argv)
 {
     if (!reserved->initFlag) {
         FreeImage_Initialise();
@@ -124,10 +124,13 @@ bool ENG_API Eng::Base::init()
             glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE);
         }
 
-        int argc = 1;
-        char* argv[] = { (char*)"engine" };
-        int width = 640;
-        int height = 480;
+        if (argv == nullptr) {
+            static char* defaultArg[] = { (char*)"engine" };
+            argv = defaultArg;
+        }
+
+        //char* argv[] = { (char*)"engine" };
+       
 
         glutInitWindowPosition(100, 100);
         glutInitWindowSize(width, height);
@@ -142,7 +145,7 @@ bool ENG_API Eng::Base::init()
         if (reserved->zBufferFlag) execZBufferSetup();
 
         // Create window
-        reserved->windowID = glutCreateWindow("Chess");
+        reserved->windowID = glutCreateWindow(title);
 
         // Set callback functions
         glutDisplayFunc(displayCallback);

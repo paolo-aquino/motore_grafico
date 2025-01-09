@@ -96,7 +96,8 @@ void loadCameras();
 bool EXIT = false;
 
 
-// Initial window sizes
+// Initial window 
+std::string title = "Chess";
 int width = 640;
 int height = 480;
 
@@ -608,7 +609,7 @@ void loadCameras() {
 
 void init() {
 	eng.setZBufferUsage(true);
-	eng.init();
+	eng.init("Chess", width, height);
 
 	loadCameras();
 	loadScene(".." + getSeparator() + "scene" + getSeparator() + "scene.ovo");

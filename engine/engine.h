@@ -119,8 +119,8 @@ namespace Eng {
         // Singleton:
         static Base& getInstance();
 
-        // Init/free:
-        bool init();
+        // Init/free: 
+        bool init(const char* title = "Window", int width = 640, int height = 480, int argc = 1, char** argv = nullptr);
         bool free();
 
         // Other functions
