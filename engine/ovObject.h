@@ -2,10 +2,13 @@
 
 #pragma once
 
+
 class ENG_API OvObject
 {
 public:
-
+    /**
+     * @brief Enumeration representing the type of entities.
+     */
     enum class Type : int
     {
         O_OBJECT = 0,       ///< Generic object type.
@@ -44,4 +47,3 @@ public:
         O_LAST              ///< Terminator to indicate the last entity type.
     };
 };
-

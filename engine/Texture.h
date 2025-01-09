@@ -1,33 +1,43 @@
-#pragma once 
 
 
-class ENG_API Texture : public Eng::Object
-{
+#pragma once
 
-public:
 
-	Texture(const std::string& name);
-	~Texture(void);
+class ENG_API Texture : public Eng::Object {
+    //////////
+public: //
+    //////////
 
-	bool loadTexture(const std::string&);
+    Texture(const std::string& name);
 
-	void setTextureSettings(unsigned int width, unsigned int height);
+    ~Texture();
 
-	void setTextureID(std::string);
+    bool loadFromFile(const std::string& filePath);
 
-	virtual bool render(glm::mat4 matrix, void* data) override;
+    void setTextureSettings(int width, int height);
 
-	unsigned int getWidth() const;
-	unsigned int getHeight() const;
+    void setTextureId(std::string textureId);
 
-	static int test();
+    virtual bool render(glm::mat4 transform, void* data) override;
 
-private:
+    int getWidth();
 
-	std::string m_filePath;
-	unsigned int m_width;
-	unsigned int m_height;
-	unsigned int m_textureID;
-	unsigned char* m_bitmap;
-	
+    int getHeight();
+
+    static int test();
+
+    ///////////
+private: //
+    ///////////
+
+    std::string m_filePath;
+
+    int m_width;
+
+    int m_height;
+
+    unsigned int m_texId;
+
+    unsigned char* m_bitmap;
+
 };

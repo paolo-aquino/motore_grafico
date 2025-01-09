@@ -85,27 +85,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="camera.cpp" />
-    <ClCompile Include="directionalLight.cpp" />
-    <ClCompile Include="engine.cpp" />
-    <ClCompile Include="light.cpp" />
-    <ClCompile Include="material.cpp" />
-    <ClCompile Include="mesh.cpp" />
-    <ClCompile Include="node.cpp" />
-    <ClCompile Include="object.cpp" />
-    <ClCompile Include="ovoreader.cpp" />
-    <ClCompile Include="pointLight.cpp" />
-    <ClCompile Include="list.cpp" />
-    <ClCompile Include="shadow.cpp" />
-    <ClCompile Include="spotLight.cpp" />
-    <ClCompile Include="texture.cpp" />
-    <ClCompile Include="vertex.cpp" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="camera.h" />
     <ClInclude Include="directionalLight.h" />
     <ClInclude Include="engine.h" />
     <ClInclude Include="light.h" />
+    <ClInclude Include="list.h" />
     <ClInclude Include="material.h" />
     <ClInclude Include="mesh.h" />
     <ClInclude Include="node.h" />
@@ -113,13 +97,29 @@
     <ClInclude Include="ovLight.h" />
     <ClInclude Include="ovMesh.h" />
     <ClInclude Include="ovObject.h" />
-    <ClInclude Include="ovoreader.h" />
+    <ClInclude Include="ovoReader.h" />
     <ClInclude Include="pointLight.h" />
-    <ClInclude Include="list.h" />
     <ClInclude Include="shadow.h" />
     <ClInclude Include="spotLight.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vertex.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="camera.cpp" />
+    <ClCompile Include="directionalLight.cpp" />
+    <ClCompile Include="engine.cpp" />
+    <ClCompile Include="light.cpp" />
+    <ClCompile Include="list.cpp" />
+    <ClCompile Include="material.cpp" />
+    <ClCompile Include="mesh.cpp" />
+    <ClCompile Include="node.cpp" />
+    <ClCompile Include="object.cpp" />
+    <ClCompile Include="ovoReader.cpp" />
+    <ClCompile Include="pointLight.cpp" />
+    <ClCompile Include="shadow.cpp" />
+    <ClCompile Include="spotLight.cpp" />
+    <ClCompile Include="texture.cpp" />
+    <ClCompile Include="vertex.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

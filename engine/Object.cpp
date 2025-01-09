@@ -1,28 +1,30 @@
-/** 
- * @file        Object.cpp
- * @brief       Implementation of the Object class methods.
- *
- * @author      Paolo Aquino
- * @author      Alex Petralli
- */
-
 #include "engine.h"
 
-ENG_API Eng::Object::Object(std::string name) : m_name{ name }, m_id{getNextID()} {}
+ENG_API Eng::Object::Object(std::string name) : m_name{ name }, m_id{ getNextId() } {}
+ENG_API Eng::Object::Object() : m_name{ "Default Name" }, m_id{getNextId()} {}
 
-unsigned int ENG_API Eng::Object::nextID{1};
-unsigned int ENG_API Eng::Object::getNextID() {
-    return nextID++;
+
+unsigned int ENG_API Eng::Object::idCounter{ 1 };
+
+unsigned int ENG_API Eng::Object::getId() {
+	return m_id;
 }
 
-//Getter and Setter
-unsigned int ENG_API Eng::Object::getID(void) const {
-    return m_id;
+
+void ENG_API Eng::Object::setId(unsigned int newId) {
+	m_id = newId;
 }
 
-std::string ENG_API Eng::Object::getName(void) const {
-    return m_name;
+
+std::string ENG_API Eng::Object::getName(){
+	return m_name;
 }
-void ENG_API Eng::Object::setName(std::string name) {
-    m_name = name;
+
+
+void ENG_API Eng::Object::setName(std::string newName) {
+	m_name = newName;
+}
+
+unsigned int ENG_API Eng::Object::getNextId() {
+	return ++idCounter;
 }

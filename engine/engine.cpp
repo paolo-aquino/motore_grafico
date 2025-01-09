@@ -46,8 +46,7 @@ struct Eng::Base::Reserved
     List list;
 
     // Camera:
-    std::shared_ptr<Camera> activeCamera;
-    std::vector<std::shared_ptr<Camera>> cameras;
+    Camera* activeCamera;
     
     // Colors-alpha:
     float red;
@@ -59,7 +58,7 @@ struct Eng::Base::Reserved
      * Constructor.
      */
     Reserved() : initFlag{ false }, zBufferFlag{ false }, isMainLoopRunning{ false },
-        windowID{ 0 }, reader{ Eng::OvoReader::OvoReader() }, activeCamera{ std::make_shared<Camera>() },
+        windowID{ 0 }, reader{ Eng::OvoReader::OvoReader() }, activeCamera{ nullptr },
         red{ 0.0f }, green{ 0.0f }, blue{ 0.0f }, alpha{ 1.0f }
     {
     }
@@ -114,75 +113,50 @@ Eng::Base ENG_API& Eng::Base::getInstance()
  */
 bool ENG_API Eng::Base::init()
 {
-    // Already initialized?
-    if (reserved->initFlag)
-    {
-        std::cout << "ERROR: engine already initialized" << std::endl;
-        return false;
+    if (!reserved->initFlag) {
+        FreeImage_Initialise();
+
+        // Init context:
+        if (reserved->zBufferFlag) {
+            glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE | GLUT_DEPTH);
+        }
+        else {
+            glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE);
+        }
+
+        int argc = 1;
+        char* argv[] = { (char*)"engine" };
+        int width = 640;
+        int height = 480;
+
+        glutInitWindowPosition(100, 100);
+        glutInitWindowSize(width, height);
+
+        // FreeGLUT can parse command-line params, in case:
+        glutInit(&argc, argv);
+
+        // Set some optional flags:
+        glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+
+        // Enable Z buffer if it's required
+        if (reserved->zBufferFlag) execZBufferSetup();
+
+        // Create window
+        reserved->windowID = glutCreateWindow("Chess");
+
+        // Set callback functions
+        glutDisplayFunc(displayCallback);
+        //Enable Z-Buffer
+        glEnable(GL_DEPTH_TEST);
+        //Enable face culling
+        glEnable(GL_CULL_FACE);
+        //Enable smooth shading
+        glShadeModel(GL_SMOOTH);
+        //enable texture
+        glEnable(GL_TEXTURE_2D);
+        glEnable(GL_NORMALIZE);
     }
-
-    int argc = 1;
-    char* argv[] = { (char*)"engine" };
-    int width = 640;
-    int height = 480;
-
-    FreeImage_Initialise();
-
-    // Init context:
-    if (reserved->zBufferFlag) {
-        glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE | GLUT_DEPTH);
-    }
-    else {
-        glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE);
-    }
-
-    glutInitWindowPosition(100, 100);
-    glutInitWindowSize(width, height);
-
-    // FreeGLUT can parse command-line params, in case:
-    glutInit(&argc, argv);
-
-    // Set some optional flags:
-    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
-
-    // Enable Z buffer if it's required
-    if (reserved->zBufferFlag)
-        Eng::Base::execZBufferSetup();
-
-    // Create window
-    reserved->windowID = glutCreateWindow("Graphics Engine");
-
-    // Set callback functions
-    glutDisplayFunc(Eng::Base::displayCallback);
-
-    glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
-
-    //Enable Z-Buffer
-    glEnable(GL_DEPTH_TEST);
-    //Enable face culling
-    glEnable(GL_CULL_FACE);
-    //Enable smooth shading
-    glShadeModel(GL_SMOOTH);
-    //enable texture
-    glEnable(GL_TEXTURE_2D);
-    glEnable(GL_NORMALIZE);
-
-    // GL Light enable
-    glEnable(GL_LIGHTING);
-    glEnable(GL_LIGHT0);
-    glClearColor(reserved->red, reserved->green, reserved->blue, reserved->alpha);
-
-    std::cout << "OpenGL context initialized successfully" << std::endl;
-
-    std::cout << "OpenGL context" << std::endl;
-    std::cout << "  version   . . . : " << glGetString(GL_VERSION) << std::endl;
-    std::cout << "  vendor    . . . : " << glGetString(GL_VENDOR) << std::endl;
-    std::cout << "  renderer  . . . : " << glGetString(GL_RENDERER) << std::endl;
-
-    // Done:
-    std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
-    reserved->initFlag = true;
-    return true;
+    return reserved->initFlag;
 }
 
 
@@ -193,22 +167,12 @@ bool ENG_API Eng::Base::init()
  */
 bool ENG_API Eng::Base::free()
 {
-    // Not initialized?
-    if (!reserved->initFlag)
-    {
-        std::cout << "ERROR: engine not initialized" << std::endl;
-        return false;
-    }
-
+    // Close open connections or free allocated memory
     reserved->isMainLoopRunning = false;
+
+    // Release bitmap and FreeImage:
     FreeImage_DeInitialise();
-    glutDestroyWindow(glutGetWindow());
 
-    std::cout << "OpenGL context destroyed" << std::endl;
-
-    // Done:
-    std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
-    reserved->initFlag = false;
     return true;
 }
 
@@ -239,41 +203,38 @@ void ENG_API Eng::Base::displayCallback()
         Eng::Base::execZBufferSetup();
 
     //disable texturing
-    glLoadMatrixf(glm::value_ptr(instance.reserved->activeCamera->getInverseMatrix()));
-    instance.reserved->list.render(instance.reserved->activeCamera->getInverseMatrix(), nullptr);
+    glLoadMatrixf(glm::value_ptr(instance.reserved->activeCamera->getInverseCameraMat()));
+    instance.reserved->list.render(instance.reserved->activeCamera->getInverseCameraMat(), nullptr);
 }
 
-void ENG_API Eng::Base::addCamera(std::shared_ptr<Camera> camera) {
-    reserved->cameras.push_back(camera);
-}
-
-std::shared_ptr<Eng::Node> ENG_API Eng::Base::loadScene(std::string pathName)
+void ENG_API Eng::Base::loadScene(std::string pathName)
 {
-    std::shared_ptr<Eng::Node> root = reserved->reader.readFile(pathName.c_str());
+    Node* root = reserved->reader.readFile(pathName.c_str());
     reserved->list.addEntry(root);
-    return root;
 }
 
-void ENG_API Eng::Base::setActiveCamera(Camera camera)
+void ENG_API Eng::Base::setActiveCamera(Camera* camera)
 {
-    reserved->activeCamera = std::make_shared<Camera>(camera);
+    reserved->activeCamera = camera;
 }
 
 Eng::Node ENG_API Eng::Base::loadNode(std::string pathName)
 {
-    std::shared_ptr<Eng::Node> object = reserved->reader.readFile(pathName.c_str());
-    return std::move(*object);
+    Node* _car = reserved->reader.readFile(pathName.c_str());
+    Node car = *_car;
+    return car;
 }
 
-void ENG_API Eng::Base::addNode(std::shared_ptr<Node> node) {
-    reserved->list.addEntry(node);
+void ENG_API Eng::Base::addNode(Node node)
+{
+    Node* _node = new Node(node);
+    reserved->list.addEntry(_node);
 }
-
 
 void ENG_API Eng::Base::writeOnScreen(std::string text, glm::vec3 color, glm::vec2 coord, int textType)
 {
     // 2D
-// Set orthographic projection:
+    // Set orthographic projection:
     glMatrixMode(GL_PROJECTION);
     glLoadMatrixf(glm::value_ptr(reserved->ortho));
     glMatrixMode(GL_MODELVIEW);
@@ -327,15 +288,25 @@ bool ENG_API Eng::Base::clearList() {
     return true;
 }
 
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This callback connects the given function handler with the glutKeyboardFunc function.
+ * @param func function handler
+ * @param key pressed key character
+ * @param x mouse x position relative to the window when the key gets pressed
+ * @param y mouse y position relative to the window when the key gets pressed
+ */
 void ENG_API Eng::Base::setKeyboardCallback(void (*func)(unsigned char key, int x, int y)) {
     glutKeyboardFunc(func);
 }
 
 void ENG_API Eng::Base::removeObjectPickedCallback() {
+    // Disables the generation of mouse callbacks
     glutMouseFunc(NULL);
 }
 
-void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(std::shared_ptr<Node> n, bool mousePressed)) {
+void ENG_API Eng::Base::setObjectPickedCallback(void (*func)(Node* n, bool mousePressed)) {
     static std::function<void(int, int)> lambdaWrapper = [this, func](int x, int y) {
         if (x == -1 && y == -1)
             return func(nullptr, false);
@@ -347,9 +318,9 @@ void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(std::shared_ptr<No
         glMatrixMode(GL_PROJECTION);
         glLoadMatrixf(glm::value_ptr(reserved->perspective));
         glMatrixMode(GL_MODELVIEW);
-        glLoadMatrixf(glm::value_ptr(reserved->activeCamera->getInverseMatrix()));
+        glLoadMatrixf(glm::value_ptr(reserved->activeCamera->getInverseCameraMat()));
 
-        reserved->list.render(reserved->activeCamera->getInverseMatrix(), (void*)true);
+        reserved->list.render(reserved->activeCamera->getInverseCameraMat(), (void*)true);
 
 
         unsigned char pixel[4];
@@ -359,7 +330,7 @@ void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(std::shared_ptr<No
         glEnable(GL_TEXTURE_2D);
 
         int id = (pixel[0] << 16) | (pixel[1] << 8) | (pixel[2] << 0);
-        std::shared_ptr<Node> n = std::shared_ptr<Eng::Node>(reserved->list.getObjectById(id));
+        Node* n = reserved->list.getObjectById(id);
         if (n != nullptr) {
             return func(n, true);
         }
@@ -378,8 +349,32 @@ void ENG_API Eng::Base::setClickedObjectCallback(void (*func)(std::shared_ptr<No
         });
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This callback connects the given function handler with the glutSpecialFunc function.
+ * @param func function handler
+ * @param key pressed key integer
+ * @param x mouse x position relative to the window when the key gets pressed
+ * @param y mouse y position relative to the window when the key gets pressed
+ */
 void ENG_API Eng::Base::setSpecialCallback(void (*func)(int key, int x, int y)) {
     glutSpecialFunc(func);
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function sets the frames background color.
+ * @param r red rgba color component
+ * @param g green rgba color component
+ * @param b blue rgba color component
+ * @param a alpha rgba color component
+ */
+void ENG_API Eng::Base::setBackgroundColor(float r, float g, float b, float a) {
+    reserved->red = r;
+    reserved->green = g;
+    reserved->blue = b;
+    reserved->alpha = a;
 }
 
 void ENG_API Eng::Base::setWindowResizeHandler(void(*func)(int, int))
@@ -387,13 +382,22 @@ void ENG_API Eng::Base::setWindowResizeHandler(void(*func)(int, int))
     glutReshapeFunc(func);
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function defines if the engine is still running.
+ * @return true on running status, false on stop status
+ */
 bool ENG_API Eng::Base::isRunning() {
     return reserved->isMainLoopRunning;
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function clears the contents off the frame leaving the background color.
+ */
 void ENG_API Eng::Base::clearWindow() {
+    // RGBA components
     glClearColor(reserved->red, reserved->green, reserved->blue, reserved->alpha);
-
     if (reserved->zBufferFlag) {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     }
@@ -402,42 +406,61 @@ void ENG_API Eng::Base::clearWindow() {
     }
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function swaps the buffers to display.
+ */
 void ENG_API Eng::Base::swapBuffers() {
     glutSwapBuffers();
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function defines if the Z-buffer will be used.
+ * @param status boolean that defines useZBuffer's value
+ */
 void ENG_API Eng::Base::setZBufferUsage(bool status) {
     reserved->zBufferFlag = status;
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function starts the engine activating the glutMainLoop.
+ */
 void ENG_API Eng::Base::start() {
     reserved->isMainLoopRunning = true;
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function forces a rendering refresh.
+ */
 void ENG_API Eng::Base::postWindowRedisplay() {
+    // Force rendering refresh
     glutPostWindowRedisplay(reserved->windowID);
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function sets up the z-buffer.
+ */
 void ENG_API Eng::Base::execZBufferSetup() {
     glEnable(GL_DEPTH_TEST);
     glClearDepth(1.0f);
     glDepthFunc(GL_LESS);
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * This function calls the glutMainLoopEvent (instead of using glutMainLoop that blocks the whole program).
+ */
 void ENG_API Eng::Base::update() {
     glutMainLoopEvent();
 }
+
 
 void ENG_API Eng::Base::refreshAndSwapBuffers()
 {
     glutPostWindowRedisplay(reserved->windowID);
     glutSwapBuffers();
-}
-
-void ENG_API Eng::Base::setBackgroundColor(float r, float g, float b, float a)
-{
-    reserved->red = r;
-    reserved->green = g;
-    reserved->blue = b;
-    reserved->alpha = a;
 }

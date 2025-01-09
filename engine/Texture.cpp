@@ -1,19 +1,23 @@
-#include "engine.h" 
+#include "engine.h"
 
-ENG_API Eng::Texture::Texture(const std::string& name) : Eng::Object::Object{name}, 
-    m_width{ 0 }, m_height{ 0 }, m_textureID{ 0 }, 
-    m_bitmap{ new unsigned char[256 * 256 * 3] }{}
+
+ENG_API Eng::Texture::Texture(const std::string& name) : Eng::Object::Object{ name },
+m_width{ 0 }, m_height{ 0 }, m_texId{ 0 },
+m_bitmap{ new unsigned char[256 * 256 * 3] }{}
 ENG_API Eng::Texture::~Texture() {}
 
-bool ENG_API Eng::Texture::loadTexture(const std::string& filePath) {
+
+
+// Load texture from a file
+bool ENG_API Eng::Texture::loadFromFile(const std::string& filePath) {
 
     std::cout << "Loading texture from file: " << filePath << std::endl;
 
-    if (m_textureID)
-        glDeleteTextures(1, &m_textureID);
+    if (m_texId)
+        glDeleteTextures(1, &m_texId);
 
-    glGenTextures(1, &m_textureID);
-    glBindTexture(GL_TEXTURE_2D, m_textureID);
+    glGenTextures(1, &m_texId);
+    glBindTexture(GL_TEXTURE_2D, m_texId);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
     FIBITMAP* bitmap = FreeImage_Load(FreeImage_GetFileType(filePath.c_str(), 0), filePath.c_str());
@@ -23,7 +27,7 @@ bool ENG_API Eng::Texture::loadTexture(const std::string& filePath) {
     // Flip texture
     FreeImage_FlipVertical(bitmap);
 
-    if (FreeImage_GetBPP(bitmap) == 32) {
+    if (FreeImage_GetBPP(bitmap) == 32) {   
         // 32 bits -> RGBA colors
         gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGBA,
             FreeImage_GetWidth(bitmap), FreeImage_GetHeight(bitmap),
@@ -43,27 +47,30 @@ bool ENG_API Eng::Texture::loadTexture(const std::string& filePath) {
     return true;
 }
 
-unsigned int ENG_API Eng::Texture::getWidth() const {
+int ENG_API Eng::Texture::getWidth() {
     return m_width;
 }
 
-unsigned int ENG_API Eng::Texture::getHeight() const {
-    return m_height;
+int ENG_API Eng::Texture::getHeight(){
+    return m_width;
 }
 
 // Set texture settings
-void ENG_API Eng::Texture::setTextureSettings(unsigned int width, unsigned int height) {
+void ENG_API Eng::Texture::setTextureSettings(int width, int height) {
     m_width = width;
     m_height = height;
+    // Add any other texture settings as needed
 }
 
-void ENG_API Eng::Texture::setTextureID(std::string filepath) {
-    loadTexture(filepath);
+void ENG_API Eng::Texture::setTextureId(std::string filepath) {
+    loadFromFile(filepath);
 }
 
-bool ENG_API Eng::Texture::render(glm::mat4, void*) {
-    glBindTexture(GL_TEXTURE_2D, m_textureID);
+bool ENG_API Eng::Texture::render(glm::mat4 matrix, void* ptr) {
 
+
+    glBindTexture(GL_TEXTURE_2D, m_texId);
+    
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
@@ -71,6 +78,6 @@ bool ENG_API Eng::Texture::render(glm::mat4, void*) {
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-
+    
     return true;
 }

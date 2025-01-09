@@ -1,42 +1,55 @@
-#pragma once 
 
-class ENG_API Material : public Eng::Object
-{
-public:
 
-	Material();
-	Material(const std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shininess);
-	~Material();
+#pragma once
 
-	float getShininess(void) const;
-	void setShininess(float);
-	
-	glm::vec4 getEmission(void) const;
-	void setEmission(glm::vec4);
 
-	glm::vec4 getAmbient(void) const;
-	void setAmbient(glm::vec4);
+class ENG_API Material : public Eng::Object {
+    //////////
+public: //
+    //////////
 
-	glm::vec4 getDiffuse(void) const;
-	void setDiffuse(glm::vec4);
 
-	glm::vec4 getSpecular(void) const;
-	void setSpecular(glm::vec4);
+    Material();
+    Material(const std::string name, glm::vec4 _emission, glm::vec4 _ambient, glm::vec4 _diffuse, glm::vec4 _specular, float _shininess);
+    ~Material();
 
-	std::shared_ptr<Eng::Texture> getTexture(void) const;
-	void setTexture(std::shared_ptr<Eng::Texture>);
 
-	virtual bool render(glm::mat4 matrix, void* data) override;
+    void setShininess(float shininess);
 
-	static int test();
+    void setEmission(glm::vec4 emission);
 
-private:
+    void setAmbient(glm::vec4 ambient);
 
-	glm::vec4 m_emission;
-	glm::vec4 m_ambient;
-	glm::vec4 m_diffuse;
-	glm::vec4 m_specular;
-	float m_shininess;
+    void setDiffuse(glm::vec4 diffuse);
 
-	std::shared_ptr<Eng::Texture> m_texture;
+    void setSpecular(glm::vec4 specular);
+
+    void setTexture(Eng::Texture* texture);
+
+    glm::vec4 getEmission();
+
+    glm::vec4 getAmbient();
+
+    glm::vec4 getDiffuse();
+
+    glm::vec4 getSpecular();
+
+    float getShininess();
+
+    Eng::Texture* getTexture();
+
+    virtual bool render(glm::mat4 transform, void* data) override;
+
+    static int test();
+
+    ///////////
+private: //
+    ///////////
+
+    glm::vec4 m_emission;     
+    glm::vec4 m_ambient;     
+    glm::vec4 m_diffuse;   
+    glm::vec4 m_specular;  
+    float m_shininess;       
+    Eng::Texture* m_texture;      
 };

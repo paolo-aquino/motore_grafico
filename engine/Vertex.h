@@ -1,29 +1,31 @@
-#pragma once 
+
+#pragma once
 
 
-class ENG_API Vertex
-{
+class ENG_API Vertex {
 
-public:  
+public:
 
-	Vertex(const glm::vec3 position = glm::vec3{ 0.0f }, const glm::vec3 normal = glm::vec3{ 0.0f },
-		const glm::vec2 textureCoordinates = glm::vec2{ 0.0f });
-	~Vertex(void);
+    Vertex(const glm::vec3 position = glm::vec3{ 0.0f }, const glm::vec3 normal = glm::vec3{ 0.0f },
+        const glm::vec2 textureCoordinates = glm::vec2{ 0.0f });
 
-	const glm::vec3& getPosition(void) const;
-	void setPosition(const glm::vec3&);
+    ~Vertex();
 
-	const glm::vec3& getNormal(void) const;
-	void setNormal(const glm::vec3&);
+    glm::vec3 getPosition();
 
-	const glm::vec2& getTextureCoordinates(void) const;
-	void setTextureCoordinates(const glm::vec2&);
+
+    glm::vec3 getNormal();
+
+
+    glm::vec2 getTextureCoordinates();
+
+    void setTextureCoordinates(glm::vec2 textCoord);
 
 private:
 
-	glm::vec3 m_position;
-	glm::vec3 m_normal;
-	glm::vec2 m_textureCoordinates;
+    glm::vec3 m_position;
+
+    glm::vec3 m_normal;
+
+    glm::vec2 m_textureCoordinates;
 };
-
-

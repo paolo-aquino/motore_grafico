@@ -1,10 +1,13 @@
 
 #pragma once
 
+
 class ENG_API OvMesh
 {
 public:
-
+    /**
+     * @brief Enumeration representing the kind of mesh.
+     */
     enum class Subtype : int
     {
         DEFAULT = 0,        ///< Default mesh type.
@@ -13,4 +16,3 @@ public:
         LAST                ///< Terminator to indicate the last subtype.
     };
 };
-

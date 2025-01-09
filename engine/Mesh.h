@@ -1,29 +1,32 @@
-#pragma once 
 
 
-class ENG_API Mesh : public Eng::Node
-{
-public:
+#pragma once
 
-    Mesh(std::string, Eng::Material);
-    Mesh() {}
+
+class ENG_API Mesh : public Eng::Node {
+    //////////
+public: //
+
+    Mesh(std::string name, Eng::Material material);
     ~Mesh();
 
-    void addVertex(std::shared_ptr<Eng::Vertex>, unsigned int);
-    std::vector<std::shared_ptr<Eng::Vertex>> getVertices(unsigned int) const;
+    void addVertex(Eng::Vertex* v, int lod);
 
-    virtual bool render(glm::mat4, void*) override;
+    std::vector<Eng::Vertex*> getVertices(int lod);
 
-    std::shared_ptr<Eng::Material> getMaterial(void);
-    
-    glm::vec4 getColorBasedOnID(unsigned int);
+    virtual bool render(glm::mat4 transform, void* data) override;
 
-    static int test(void);
+    Eng::Material* getMaterial();
 
-private:
+    glm::vec4 getColorBasedOnId(int id);
 
-    unsigned int m_lod;
-    std::shared_ptr<Eng::Material> m_material;
-    std::vector<std::vector<std::shared_ptr<Eng::Vertex>>> m_vertices;
+    static int test();
+    ///////////
+private: //
+    ///////////
+
+    int m_lod;
+    Eng::Material m_material;
+
+    std::vector<std::vector<Eng::Vertex*>> m_vertices;
 };
-
