@@ -83,12 +83,37 @@ int ENG_API Eng::List::size() {
 Eng::Node ENG_API* Eng::List::removeNodeByID(int ID)
 {
     std::list<Node*>::iterator it;
-    int i = 0;
-    for (it = m_objectsList.begin(); it != m_objectsList.end(); it++)
-    {   
-        i++;
-        if ((*it)->getId() == ID)
-            return (*it);
+    for (it = m_objectsList.begin(); it != m_objectsList.end(); ++it) {
+        if ((*it)->getId() == ID) {
+            Node* foundNode = *it;
+            m_objectsList.erase(it);  // Remove the node from the list
+            return foundNode;         // Return the found node
+        }
+    }
+    return nullptr; // Return nullptr if no node with the given ID is found
+
+}
+
+void ENG_API Eng::List::addNode(Node* node) {
+    m_objectsList.push_back(node);
+
+    int children = node->getNumberOfChildren();
+    //insert nodes to list
+    for (int i = 1; i <= children; i++) {
+        //Add node
+        Light* v;
+        if ((v = dynamic_cast<Light*>(node))) {
+            if (v->getLightNumber() <= GL_LIGHT7)
+                m_objectsList.push_front(node);
+        }
+        else {
+            m_objectsList.push_back(node);
+        }
+        //Add children of children
+        if (node != NULL && node->getNumberOfChildren() > 0) {
+            addEntry(node);
+        }
+        node = node->getChildAt(i);
     }
 }
 

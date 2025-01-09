@@ -19,6 +19,8 @@ public:
     */
     Eng::Node* removeNodeByID(int ID);
 
+    void addNode(Eng::Node* node);
+
 private:
     std::list<Eng::Node*> m_objectsList;
 };
