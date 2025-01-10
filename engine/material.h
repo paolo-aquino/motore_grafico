@@ -38,6 +38,8 @@ public: ///
 
     Eng::Texture* getTexture();
 
+    void setColor(glm::vec3 color);
+
     virtual bool render(glm::mat4 transform, void* data) override;
 
     static void test();

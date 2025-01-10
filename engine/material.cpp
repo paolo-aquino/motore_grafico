@@ -30,6 +30,11 @@ Eng::Texture ENG_API* Eng::Material::getTexture() {
 	return m_texture;
 }
 
+void ENG_API Eng::Material::setColor(glm::vec3 color) {
+    m_ambient = glm::vec4(color, 1.0f);
+    m_diffuse = glm::vec4(color, 1.0f);
+    m_specular = glm::vec4(color, 1.0f);
+}
 
 void ENG_API Eng::Material::setEmission(glm::vec4 emission) {
 	m_emission = emission;
@@ -55,6 +60,8 @@ bool ENG_API Eng::Material::render(glm::mat4 matrix, void* ptr) {
 
 	if (m_texture != nullptr)
 		m_texture->render(matrix, ptr);
+    
+    glEnable(GL_BLEND);
 
 	glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, m_shininess);
 	glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(m_ambient));
