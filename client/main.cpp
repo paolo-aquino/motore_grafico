@@ -41,7 +41,7 @@ Base& eng = Base::getInstance();
 Position parseCellName(const std::string& cellName);
 
 // Method to determine if a node is on the chessboard based on its ID
-Position isNodeOnChessboard(int id);
+Position isNodeOnChessboard(int id, int n=1);
 
 // Callback for handling keyboard input
 void keyboardCallback(unsigned char key, int x, int y);
@@ -380,10 +380,10 @@ Position parseCellName(const std::string& cellName) {
 	return Position(-1, -1);;
 }
 
-Position isNodeOnChessboard(int id) {
+Position isNodeOnChessboard(int id, int n=1) {
 	for (int row = 0; row < BOARD_SIZE; row++) {
 		for (int col = 0; col < BOARD_SIZE; col++) {
-			if (nodeMatrix[row][col][1] != nullptr && nodeMatrix[row][col][1]->getId() == id) {
+			if (nodeMatrix[row][col][n] != nullptr && nodeMatrix[row][col][1]->getId() == id) {
 				return Position(row, col);
 			}
 		}
@@ -442,7 +442,7 @@ void rotateCamera(int value) {
 
 	if (angle > 1)
 		rotationSense = true;
-	else if (angle < 0.5f)
+	else if (angle < 0)
 		rotationSense = false;
 	angle += rotation;
 
