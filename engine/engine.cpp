@@ -250,10 +250,15 @@ Eng::Node ENG_API Eng::Base::loadNode(std::string pathName)
     return car;
 }
 
-void ENG_API Eng::Base::addNode(Node node)
+void ENG_API Eng::Base::addEntry(Node node)
 {
     Node* _node = new Node(node);
     reserved->list.addEntry(_node);
+}
+
+void ENG_API Eng::Base::addNode(Node* node)
+{
+    reserved->list.addNode(node);
 }
 
 void ENG_API Eng::Base::writeOnScreen(std::string text, glm::vec3 color, glm::vec2 coord, int textType)
