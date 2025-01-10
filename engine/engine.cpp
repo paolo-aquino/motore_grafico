@@ -67,9 +67,7 @@ struct Eng::Base::Reserved
      * Constructor.
      */
     Reserved() : initFlag{ false }, zBufferFlag{ false }, isMainLoopRunning{ false }, isPerspective{true},
-        windowID{ 0 }, zNear{ 0.001f }, zFar{ 100.0f }, fovy{80.0f}, reader {
-        Eng::OvoReader::OvoReader()
-    }, activeCamera{ nullptr },
+        windowID{ 0 }, zNear{ 0.001f }, zFar{ 100.0f }, fovy{80.0f}, reader {}, activeCamera{ nullptr },
         red{ 0.0f }, green{ 0.0f }, blue{ 0.0f }, alpha{ 1.0f }
     {
     }
