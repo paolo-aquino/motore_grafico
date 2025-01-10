@@ -135,7 +135,7 @@ Camera c4{ "camera4" };
 
 bool isPointOn = true;
 bool isSpotOn = false;
-PointLight* point = nullptr;
+DirectionalLight* point = nullptr;
 SpotLight* spot1 = nullptr;
 SpotLight* spot2 = nullptr;
 SpotLight* spot3 = nullptr;
@@ -399,7 +399,7 @@ Position parseCellName(const std::string& cellName) {
 	return Position(-1, -1);;
 }
 
-Position isNodeOnChessboard(int id, int n=1) {
+Position isNodeOnChessboard(int id, int n) {
 	for (int row = 0; row < BOARD_SIZE; row++) {
 		for (int col = 0; col < BOARD_SIZE; col++) {
 			if (nodeMatrix[row][col][n] != nullptr && nodeMatrix[row][col][1]->getId() == id) {
@@ -547,12 +547,14 @@ void keyboardCallback(unsigned char key, int x, int y) {
 
 void togglePointLight() {
 	if (isPointOn) {
-		point->setCutoff(0.0f);
+		//point->setCutoff(0.0f);
+		point->setIntensity(0.0f);
 		isPointOn = false;
 		return;
 	}
 
-	point->setCutoff(180.0f);
+	//point->setCutoff(180.0f);
+	point->setIntensity(2.0f);
 	isPointOn = true;
 }
 
@@ -748,8 +750,8 @@ void init() {
 
 	List* list = eng.getList();
 
-	point = findLight<PointLight>(list, std::string("Point"));
-	point->setIntensity(.0f);
+	point = findLight<DirectionalLight>(list, std::string("Point"));
+	point->setIntensity(2.0f);
 	spot1 = findLight<SpotLight>(list, std::string("Spot"));;
 	spot2 = findLight<SpotLight>(list, std::string("Spot.001"));;
 	spot3 = findLight<SpotLight>(list, std::string("Spot.002"));;

@@ -2,9 +2,12 @@
 
 ENG_API Eng::Light::Light(const std::string name, const int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular)
 	: Eng::Node::Node{ name }, m_lightNumber{ lightNumber }, m_ambient{ ambient }, m_diffuse{ diffuse }, m_specular{ specular },
-	m_position{ 0.0f, 0.0f, 0.0f, 1.0f }, m_constantAttenuation{ 1.0f }, m_linearAttenuation{ 0.0f }, m_quadraticAttenuation{ 0.0f },
+	m_constantAttenuation{ 1.0f }, m_linearAttenuation{ 0.0f }, m_quadraticAttenuation{ 0.0f },
 	m_intensity{ 0.0f }
 {
+	glm::mat4 finalMatrix{ getFinalMatrix() };
+	glm::vec3 finalPosition{ finalMatrix[3] };
+	m_position = finalPosition;
 	glEnable(GL_LIGHTING);
 	glEnable(lightNumber);
 	glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
@@ -16,15 +19,15 @@ ENG_API Eng::Light::~Light(void) {
 
 void ENG_API Eng::Light::setPosition() {
 	glm::mat4 finalMatrix{ getFinalMatrix() };
-	glm::vec4 finalPosition{ finalMatrix[3] };
+	glm::vec3 finalPosition{ finalMatrix[3] };
 	m_position = finalPosition;
 }
 
-void ENG_API Eng::Light::setPosition(glm::vec4 position) {
+void ENG_API Eng::Light::setPosition(glm::vec3 position) {
 	m_position = position;
 }
 
-glm::vec4 ENG_API Eng::Light::getPosition() {
+glm::vec3 ENG_API Eng::Light::getPosition() {
 	return m_position;
 }
 
@@ -84,7 +87,7 @@ bool ENG_API Eng::Light::render(glm::mat4 matrix, void* ptr) {
 	glLightfv(m_lightNumber, GL_LINEAR_ATTENUATION, &m_linearAttenuation);
 	glLightfv(m_lightNumber, GL_QUADRATIC_ATTENUATION, &m_quadraticAttenuation);
 
-	glLightfv(m_lightNumber, GL_POSITION, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, m_position.w)));
+	glLightfv(m_lightNumber, GL_POSITION, glm::value_ptr(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f)));
 
 	return true;
 }

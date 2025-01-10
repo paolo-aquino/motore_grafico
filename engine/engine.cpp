@@ -62,9 +62,6 @@ struct Eng::Base::Reserved
     float blue;
     float alpha;
 
-   // reserved->perspective = glm::perspective(glm::radians(80.0f), (float)width / (float)height, 0.001f, 100.0f);
-    //reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, 1.0f, -1.0f);
-
     /**
      * Constructor.
      */
@@ -172,6 +169,11 @@ bool ENG_API Eng::Base::init(const char* title, int width, int height, int argc,
         glEnable(GL_TEXTURE_2D);
         glEnable(GL_NORMALIZE);
     }
+
+    std::cout << "OpenGL context" << std::endl;
+    std::cout << "   version  . . : " << glGetString(GL_VERSION) << std::endl;
+    std::cout << "   vendor . . . : " << glGetString(GL_VENDOR) << std::endl;
+    std::cout << "   renderer . . : " << glGetString(GL_RENDERER) << std::endl;
     return reserved->initFlag;
 }
 

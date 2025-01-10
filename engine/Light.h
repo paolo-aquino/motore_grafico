@@ -10,8 +10,8 @@ public:
 
     int getLightNumber();
     void setPosition();
-    void setPosition(glm::vec4 pos);
-    glm::vec4 getPosition();
+    void setPosition(glm::vec3 pos);
+    glm::vec3 getPosition();
     float getConstantAttenuation();
     float getLinearAttenuation();
     float getQuadraticAttenuation();
@@ -34,7 +34,7 @@ private:
     glm::vec4 m_ambient;      
     glm::vec4 m_diffuse;      
     glm::vec4 m_specular;    
-    glm::vec4 m_position;  
+    glm::vec3 m_position;  
 
     float m_constantAttenuation;
     float m_linearAttenuation;
