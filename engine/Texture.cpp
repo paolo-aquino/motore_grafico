@@ -81,3 +81,31 @@ bool ENG_API Eng::Texture::render(glm::mat4 matrix, void* ptr) {
     
     return true;
 }
+
+void ENG_API Eng::Texture::test() {
+    // Test texture creation
+    Eng::Texture texture("TestTexture");
+    assert(texture.getName() == "TestTexture");
+
+    // Test initial settings
+    assert(texture.getWidth() == 0);
+    assert(texture.getHeight() == 0);
+
+    // Test setting texture settings
+    texture.setTextureSettings(256, 256);
+    assert(texture.getWidth() == 256);
+    assert(texture.getHeight() == 256);
+
+    // Mock file loading
+    std::string mockFilePath = "mock_texture.png";
+    bool loadSuccess = texture.loadFromFile(mockFilePath);
+    assert(loadSuccess); // Assumes loadFromFile works correctly in the OpenGL environment
+
+    // Test render
+    glm::mat4 mockMatrix = glm::mat4(1.0f);
+    void* mockData = nullptr;
+    bool renderSuccess = texture.render(mockMatrix, mockData);
+    assert(renderSuccess);
+
+    std::cout << "Texture class tests passed!" << std::endl;
+}

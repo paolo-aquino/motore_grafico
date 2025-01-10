@@ -136,3 +136,51 @@ Eng::Node ENG_API* Eng::List::getObjectByName(std::string name) {
     }
     return NULL;
 }
+
+void ENG_API Eng::List::test() {
+    // Create a List instance
+    Eng::List list;
+
+    // Create mock Node objects (dynamically allocated)
+    Eng::Node* node1 = new Eng::Node("Node1");
+    Eng::Node* node2 = new Eng::Node("Node2");
+    Eng::Node* node3 = new Eng::Node("Node3");
+
+    // Add nodes to the list
+    std::cout << "Adding nodes to the list..." << std::endl;
+    list.addNode(node1);
+    list.addNode(node2);
+    list.addNode(node3);
+
+    // Verify the size of the list
+    std::cout << "Verifying the size of the list: Expected 3, Actual " << list.size() << std::endl;
+    assert(list.size() == 3);
+
+    // Verify the added nodes are accessible
+    std::cout << "Verifying the nodes are accessible by ID..." << std::endl;
+    assert(list.getObjectById(node1->getId()) == node1);
+    assert(list.getObjectById(node2->getId()) == node2);
+    assert(list.getObjectById(node3->getId()) == node3);
+
+    // Test removal by ID
+    std::cout << "Removing Node2 by ID and verifying..." << std::endl;
+    Eng::Node* removedNode = list.removeNodeByID(node2->getId());
+    assert(removedNode == node2);
+    assert(list.size() == 2);
+
+    // Test accessing nodes by name
+    std::cout << "Verifying node access by name..." << std::endl;
+    assert(list.getObjectByName("Node1") == node1);
+    assert(list.getObjectByName("Node2") == nullptr); // Node2 was removed
+    assert(list.getObjectByName("Node3") == node3);
+
+    // Clear the list and verify
+    std::cout << "Clearing the list and verifying size..." << std::endl;
+    list.clear();
+    assert(list.size() == 0);
+
+    // Cleanup dynamically allocated nodes (if not deleted by list)
+    delete node2; // Already removed from the list, so manually delete it
+
+    std::cout << "List class tests passed!" << std::endl;
+}

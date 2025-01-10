@@ -15,10 +15,6 @@
 // Library headers:
 #include "main.h"
 #include "engine.h"
-#include "node.h"
-#include <mesh.h>
-#include <light.h>
-#include <list.h>
 #include "position.h"
 #include <regex>
 #include <random>
@@ -107,6 +103,8 @@ void loadScene();
 void loadCameras();
 
 void resetGame();
+
+void runTests();
 
 #pragma endregion
 
@@ -793,7 +791,31 @@ void init() {
 }
 #pragma endregion
 
+void runTests() {
+	std::cout << "Running all tests..." << std::endl;
+	Object::test();
+	std::cout << "Object tests passed!" << std::endl;
 
+	Node::test();
+	std::cout << "Node tests passed!" << std::endl;
+
+	List::test();
+	std::cout << "List tests passed!" << std::endl;
+
+	Mesh::test();
+	std::cout << "Mesh tests passed!" << std::endl;
+
+	Camera::test();
+	std::cout << "Camera tests passed!" << std::endl;
+
+	Material::test();
+	std::cout << "Material tests passed!" << std::endl;
+
+	Texture::test();
+	std::cout << "Texture tests passed!" << std::endl;
+
+	std::cout << "All tests completed successfully!" << std::endl;
+}
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////
@@ -808,6 +830,8 @@ void init() {
  */
 int main(int argc, char* argv[])
 {
+	//runTests();
+
 	// Credits:
 	std::cout << "Client application Chess: Paolo Aquino, Alex Petralli (C) SUPSI" << std::endl;
 	std::cout << std::endl;

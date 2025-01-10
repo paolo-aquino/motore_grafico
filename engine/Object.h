@@ -15,6 +15,7 @@ public: //
 	void setName(std::string name);
 	virtual bool render(glm::mat4 transform, void* data) = 0;
 	
+	void static test();
 
 	///////////
 private: //

@@ -19,6 +19,7 @@
 #include <source_location>
 #include <functional>
 #include <stdio.h>
+#include <cassert>
 
 /////////////////////////
 // RESERVED STRUCTURES //

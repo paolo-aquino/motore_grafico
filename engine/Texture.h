@@ -24,7 +24,7 @@ public: //
 
     int getHeight();
 
-    static int test();
+    static void test();
 
     ///////////
 private: //

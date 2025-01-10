@@ -43,7 +43,7 @@ public: //
 
 	float getScale() const;
 
-	static int test();
+	static void test();
 
 	///////////
 private: //

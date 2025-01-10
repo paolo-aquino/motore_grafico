@@ -40,7 +40,7 @@ public: //
 
     virtual bool render(glm::mat4 transform, void* data) override;
 
-    static int test();
+    static void test();
 
     ///////////
 private: //

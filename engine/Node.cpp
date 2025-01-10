@@ -113,3 +113,49 @@ Eng::Node ENG_API* Eng::Node::getChildAt(int index) {
 
 	return m_children.at(index);
 }
+
+
+
+void ENG_API Eng::Node::test() {
+	// Create nodes for testing
+	Eng::Node parentNode("Parent");
+	Eng::Node childNode1("Child1");
+	Eng::Node childNode2("Child2");
+
+	// Test adding children
+	assert(parentNode.addChild(&childNode1));
+	assert(parentNode.addChild(&childNode2));
+	assert(parentNode.getNumberOfChildren() == 2);
+	assert(parentNode.getChildAt(0) == &childNode1);
+	assert(parentNode.getChildAt(1) == &childNode2);
+
+	// Test parent-child relationship
+	assert(childNode1.getParent() == &parentNode);
+	assert(childNode2.getParent() == &parentNode);
+
+	// Test removing a child
+	assert(parentNode.removeChild(&childNode1));
+	assert(parentNode.getNumberOfChildren() == 1);
+	assert(parentNode.getChildAt(0) == &childNode2);
+
+	// Test transformations
+	glm::mat4 newTransform = glm::translate(glm::mat4(1.0f), glm::vec3(1.0f, 2.0f, 3.0f));
+	parentNode.setTransform(newTransform);
+	assert(parentNode.getTransform() == newTransform);
+
+	// Test scale
+	parentNode.setScale(2.0f);
+	assert(parentNode.getScale() == 2.0f);
+
+	// Test final matrix computation
+	glm::mat4 childTransform = glm::scale(glm::mat4(1.0f), glm::vec3(0.5f));
+	childNode2.setTransform(childTransform);
+	glm::mat4 expectedFinalMatrix = newTransform * childTransform;
+	assert(childNode2.getFinalMatrix() == expectedFinalMatrix);
+
+	// Test world position
+	glm::vec3 worldPosition = glm::vec3(10.0f, 5.0f, -3.0f);
+	childNode2.setWorldPosition(worldPosition);
+
+	std::cout << "Node class tests passed!" << std::endl;
+}
