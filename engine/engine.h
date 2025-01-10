@@ -1,4 +1,4 @@
-/** 
+/**
  * @file		engine.h
  * @brief	Graphics engine main include file
  *
@@ -16,10 +16,10 @@
     #define GLM_ENABLE_EXPERIMENTAL
     #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
     #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
-    
+
     #include <list>
     #include <iostream>
-    #include <memory> 
+    #include <memory>
     #include <vector>
     #include <map>
     #include <string>
@@ -32,6 +32,7 @@
     #include <FreeImage.h>
     #include <fstream>
     #include <sstream>
+    #include <algorithm>
 
 
 /////////////
@@ -54,12 +55,12 @@
       #define ENG_API __declspec(dllexport)
    #else
       #define ENG_API __declspec(dllimport)
-   #endif      
+   #endif
 
    #define SEPARATOR "\\"
 
    // Get rid of annoying warnings:
-   #pragma warning(disable : 4251) 
+   #pragma warning(disable : 4251)
 #else // Under linux
    #define ENG_API
    #define SEPARATOR "/"
@@ -75,7 +76,7 @@ namespace Eng {
 
     //////////////
     // #INCLUDE //
-    //////////////   
+    //////////////
 
     #include "vertex.h"
     #include "object.h"
@@ -108,7 +109,7 @@ namespace Eng {
     {
     //////////
     public: //
-    //////////	      
+    //////////
 
         // Const/dest:
         Base(Base const&) = delete;
@@ -120,7 +121,7 @@ namespace Eng {
         // Singleton:
         static Base& getInstance();
 
-        // Init/free: 
+        // Init/free:
         bool init(const char* title = "Window", int width = 640, int height = 480, int argc = 1, char** argv = nullptr);
         bool free();
 
@@ -313,7 +314,7 @@ namespace Eng {
 
     ///////////
     private: //
-    ///////////	
+    ///////////
 
         // Reserved:
         struct Reserved;
