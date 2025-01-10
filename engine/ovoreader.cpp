@@ -322,13 +322,15 @@ Eng::Node ENG_API* Eng::OvoReader::recursiveLoad(FILE* dat)
 			}
 
 			
-			//if the first 4 char are Tree cast a shadow or "streetlamp_body"
-			if (thisMesh->getName() == "white_pawn_3") {
+			std::string meshName{thisMesh->getName().substr(0, 5)};
+			
+			/*
+			if ( meshName == "black" || meshName == "white") {
 				Shadow* shadow = new Shadow(thisMesh);
 				thisMesh->addChild(shadow);
 			}
+			*/
 			
-
 			m_tempVertices.clear();
 		}
 

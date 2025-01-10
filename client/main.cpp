@@ -558,9 +558,9 @@ void toggleSpotLight() {
 		return;
 	}
 
-	spot1->setCutoff(30.0f);
-	spot2->setCutoff(30.0f);
-	spot3->setCutoff(30.0f);
+	spot1->setCutoff(40.0f);
+	spot2->setCutoff(40.0f);
+	spot3->setCutoff(40.0f);
 	isSpotOn = true;
 }
 
@@ -658,8 +658,8 @@ void traverseAndAddToNodeMatrix(List* list) {
 
 //CAMERA
 void loadCameras() {
-	c1.setUserTransform(0.024, 1.21f, 0, -90.0f, 0, -90.0f);
-	//c1->setUserTransform(-1.5, 0.5, 0, 0, -90.0f, 0);
+	c1.setUserTransform(0.0f, 0.0f, -1.0f, -90.0f, 0, -90.0f);
+	//c1.setUserTransform(-1.5, 0.5, 0, 0, -90.0f, 0);
 	c2.setUserTransform(0.024, 1.2f, 0.235, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -0.2, 70, 180.0f, 0);
 	c4.setUserTransform(-1.5, 2, 0, 0, -90.0f, 0);
@@ -692,6 +692,7 @@ void init() {
 	List* list = eng.getList();
 
 	point = findLight<PointLight>(list, std::string("Point"));
+	point->setIntensity(.0f);
 	spot1 = findLight<SpotLight>(list, std::string("Spot"));;
 	spot2 = findLight<SpotLight>(list, std::string("Spot.001"));;
 	spot3 = findLight<SpotLight>(list, std::string("Spot.002"));;
