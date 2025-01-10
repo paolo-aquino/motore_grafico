@@ -189,8 +189,8 @@ int board[BOARD_SIZE][BOARD_SIZE];
 //
 
 
-// Node matrix for chessboard pieces //0 cell 1 pieces 2 base setup
-static Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE][3] = { nullptr };
+// Node matrix for chessboard pieces //0 cell 1 pieces 2 reflection 3 base setup
+static Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE][4] = { nullptr };
 
 // Models for each piece type
 const std::string PIECE_NAME[] = {
@@ -717,11 +717,14 @@ void traverseAndAddToNodeMatrix(List* list) {
 			if (nodeName == PIECE_NAME[i]) {
 				// Add the node to the appropriate position in the node matrix
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][1] = node;
-				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][2] = node;
+				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][3] = node;
 				std::cout << PIECE_NAME[i] << std::endl;
 				
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
 				if (mesh) {
+					Mesh* reflection = new Mesh("ReflectionOf" + mesh->getName(), *(mesh->getMaterial()));
+
+
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 					if (material) {
 
