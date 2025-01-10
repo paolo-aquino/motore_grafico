@@ -12,6 +12,7 @@ public:
     Eng::Node* getObject(int index);
     Eng::Node* getObjectById(int id);
     Eng::Node* getObjectByName(std::string name);
+
     int size();
 
     /**
@@ -22,6 +23,7 @@ public:
 
     void addNode(Eng::Node* node);
 
+    void static test();
 private:
     std::list<Eng::Node*> m_objectsList;
 };

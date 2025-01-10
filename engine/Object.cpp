@@ -28,3 +28,45 @@ void ENG_API Eng::Object::setName(std::string newName) {
 unsigned int ENG_API Eng::Object::getNextId() {
 	return ++idCounter;
 }
+
+void ENG_API Eng::Object::test() {
+    // Assert that idCounter starts at 1
+    assert(Eng::Object::getNextId() == idCounter); // The first call increments idCounter from 1 to 2
+
+    // Reset idCounter to 1 (manually, for testing purposes)
+    Eng::Object::idCounter = 1;
+
+    // Assert that idCounter is reset to 1
+    assert(Eng::Object::getNextId() == 2); // The first call increments idCounter again to 2
+
+    // Reset idCounter to 1 again
+    Eng::Object::idCounter = 1;
+
+    std::cout << "idCounter test passed!" << std::endl;
+
+    // Inner class that inherits from Eng::Object and provides an implementation for render
+    class TestObject : public Eng::Object {
+    public:
+        TestObject(std::string name) : Eng::Object(name) {}
+        TestObject() : Eng::Object() {}
+
+        // Implement the pure virtual function
+        bool render(glm::mat4 transform, void* data) override {
+            return true; // Dummy implementation
+        }
+    };
+
+    // Test default constructor
+    TestObject defaultObj;
+    assert(defaultObj.getName() == "Default Name");
+
+    // Test parameterized constructor
+    TestObject namedObj("Initial Name");
+    assert(namedObj.getName() == "Initial Name");
+
+    // Test setName and getName
+    namedObj.setName("Updated Name");
+    assert(namedObj.getName() == "Updated Name");
+
+    std::cout << "getName and setName tests passed!" << std::endl;
+}

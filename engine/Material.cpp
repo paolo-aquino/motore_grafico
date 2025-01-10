@@ -63,3 +63,57 @@ bool ENG_API Eng::Material::render(glm::mat4 matrix, void* ptr) {
 	glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, glm::value_ptr(m_specular));
     return true;
 }
+
+void ENG_API Eng::Material::test() {
+    // Create material using parameterized constructor
+    glm::vec4 emission(1.0f, 0.5f, 0.2f, 1.0f);
+    glm::vec4 ambient(0.1f, 0.2f, 0.3f, 1.0f);
+    glm::vec4 diffuse(0.4f, 0.5f, 0.6f, 1.0f);
+    glm::vec4 specular(0.7f, 0.8f, 0.9f, 1.0f);
+    float shininess = 50.0f;
+
+    Eng::Material material("TestMaterial", emission, ambient, diffuse, specular, shininess);
+
+    // Verify initial properties
+    assert(material.getName() == "TestMaterial");
+    assert(material.getEmission() == emission);
+    assert(material.getAmbient() == ambient);
+    assert(material.getDiffuse() == diffuse);
+    assert(material.getSpecular() == specular);
+    assert(material.getShininess() == shininess);
+    assert(material.getTexture() == nullptr);
+
+    // Test setters and getters
+    glm::vec4 newEmission(0.2f, 0.3f, 0.4f, 1.0f);
+    glm::vec4 newAmbient(0.3f, 0.4f, 0.5f, 1.0f);
+    glm::vec4 newDiffuse(0.5f, 0.6f, 0.7f, 1.0f);
+    glm::vec4 newSpecular(0.6f, 0.7f, 0.8f, 1.0f);
+    float newShininess = 25.0f;
+
+    material.setEmission(newEmission);
+    material.setAmbient(newAmbient);
+    material.setDiffuse(newDiffuse);
+    material.setSpecular(newSpecular);
+    material.setShininess(newShininess);
+
+    assert(material.getEmission() == newEmission);
+    assert(material.getAmbient() == newAmbient);
+    assert(material.getDiffuse() == newDiffuse);
+    assert(material.getSpecular() == newSpecular);
+    assert(material.getShininess() == newShininess);
+
+    // Test texture assignment
+    Eng::Texture mockTexture("MockTexture");
+    material.setTexture(&mockTexture);
+    assert(material.getTexture() == &mockTexture);
+
+    // Test render
+    glm::mat4 mockMatrix = glm::mat4(1.0f);
+    void* mockData = nullptr;
+
+    // Call render (assumes OpenGL context is set up)
+    bool renderSuccess = material.render(mockMatrix, mockData);
+    assert(renderSuccess);
+
+    std::cout << "Material class tests passed!" << std::endl;
+}
