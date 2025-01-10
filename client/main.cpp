@@ -44,6 +44,9 @@ Position parseCellName(const std::string& cellName);
 // Method to determine if a node is on the chessboard based on its ID
 Position isNodeOnChessboard(int id, int n=1);
 
+// set the board to starting state
+void setBoard();
+
 // Callback for handling keyboard input
 void keyboardCallback(unsigned char key, int x, int y);
 
@@ -70,6 +73,9 @@ void updateBlinking(int value);
 
 // Helper method to update object emission for blinking
 void makeObjectBlink(Node* obj);
+
+// Reset emmision if there is a selected pieces
+void resetEmission();
 
 // Method to handle chess piece movement acceptance
 void acceptMove();
@@ -105,6 +111,8 @@ void resetGame();
 #pragma endregion
 
 bool EXIT = false;
+bool hideHUD = false;
+
 
 std::string pathName = ".." + getSeparator() + "scene" + getSeparator() + "scene.ovo";
 
@@ -165,7 +173,7 @@ const glm::vec3 OFFSET_CHESSBOARD_PICES{ -4.0f, 0.0f, -4.0f };
 
 // Matrix for chessboard positions (0 = empty, positive numbers = white, negative numbers = black)
 				//x-a,b,c,d,e,f,g,h				//y-1,2,3,4,5,6,7,8
-int board[BOARD_SIZE][BOARD_SIZE] = {
+const int base_board[BOARD_SIZE][BOARD_SIZE] = {
 	{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK },
 	{ WHITE_KNIGHT, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KNIGHT },
 	{ WHITE_BISHOP, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_BISHOP },
@@ -176,11 +184,13 @@ int board[BOARD_SIZE][BOARD_SIZE] = {
 	{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK }
 };
 
+int board[BOARD_SIZE][BOARD_SIZE];
+
 //
 
 
-// Node matrix for chessboard pieces //0 cell 1 pieces
-static Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE][2] = { nullptr };
+// Node matrix for chessboard pieces //0 cell 1 pieces 2 base setup
+static Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE][3] = { nullptr };
 
 // Models for each piece type
 const std::string PIECE_NAME[] = {
@@ -322,6 +332,8 @@ void acceptMove() {
 				isMoving = false;
 			}
 		}
+		resetEmission();
+		pickedObject = nullptr;
 		toggledPiece = nullptr;
 		pastPosition.x = currentPosition.x; pastPosition.y = currentPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
@@ -399,7 +411,7 @@ Position parseCellName(const std::string& cellName) {
 	return Position(-1, -1);;
 }
 
-Position isNodeOnChessboard(int id, int n=1) {
+Position isNodeOnChessboard(int id, int n) {
 	for (int row = 0; row < BOARD_SIZE; row++) {
 		for (int col = 0; col < BOARD_SIZE; col++) {
 			if (nodeMatrix[row][col][n] != nullptr && nodeMatrix[row][col][1]->getId() == id) {
@@ -410,7 +422,13 @@ Position isNodeOnChessboard(int id, int n=1) {
 	return Position(-1, -1); // Return invalid position if not found
 }
 
-
+void setBoard() {
+	for (int i = 0; i < BOARD_SIZE; i++) {
+		for (int j = 0; j < BOARD_SIZE; j++) {
+			board[i][j] = base_board[i][j];
+		}
+	}
+}
 
 void makeObjectBlink(Node* obj) {
 	try {
@@ -426,11 +444,19 @@ void makeObjectBlink(Node* obj) {
 			if (blinkStep < 0.0f)
 				blink = true;
 		}
-
-		((Mesh*)obj)->getMaterial()->setEmission(glm::vec4(blinkStep, blinkStep, blinkStep, 1.0f));
+		if(obj !=nullptr) ((Mesh*)obj)->getMaterial()->setEmission(glm::vec4(blinkStep, blinkStep, blinkStep, 1.0f));
 	}
 	catch (...) {
 		std::cout << "makeObjectBlink" << std::endl;
+	}
+}
+
+void resetEmission() {
+	if (pickedObject != nullptr) {
+		Mesh* mesh = dynamic_cast<Mesh*>(pickedObject);
+		if (mesh != nullptr) {
+			mesh->getMaterial()->setEmission(lastObjectEmission);
+		}
 	}
 }
 
@@ -488,59 +514,61 @@ void specialCallback(int key, int x, int y) {
 }
 
 void keyboardCallback(unsigned char key, int x, int y) {
-	std::cout << "\n pressed: " << key << std::endl;
 	switch (key) {
-	case '1':
-		eng.setActiveCamera(&c1);
-		break;
-	case '2':
-		eng.setActiveCamera(&c2);
-		break;
-	case '3':
-		eng.setActiveCamera(&c3);
-		break;
-	case '4':
-		eng.setActiveCamera(&c4);
-		break;
-	case 'w':
-		moveUp();
-		break;
-	case 's':
-		moveDown();
-		break;
-	case 'a':
-		moveLeft();
-		break;
-	case 'd':
-		moveRight();
-		break;
-	case 'o':
-		togglePointLight();
-		break;
-	case 'f':
-		toggleSpotLight();
-		break;
-	case 'r':
-		setLightColor(glm::vec3(1.0f, 0.0f, 0.0f));
-		break;
-	case 'g':
-		setLightColor(glm::vec3(0.0f, 1.0f, 0.0f));
-		break;
-	case 'b':
-		setLightColor(glm::vec3(0.0f, 0.0f, 1.0f));
-		break;
-	case ' ': // Spacebar key
-		acceptMove();
-		break;
-	case 27: // ESC key ASCII code
-		EXIT = true;
-		break;
-	case 8: // ASCII code for Backspace
-		cancel();
-		break;
-	case 'n':
-		//resetGame();
-		break;
+		case '1':
+			eng.setActiveCamera(&c1);
+			break;
+		case '2':
+			eng.setActiveCamera(&c2);
+			break;
+		case '3':
+			eng.setActiveCamera(&c3);
+			break;
+		case '4':
+			eng.setActiveCamera(&c4);
+			break;
+		case 'w':
+			moveUp();
+			break;
+		case 's':
+			moveDown();
+			break;
+		case 'a':
+			moveLeft();
+			break;
+		case 'd':
+			moveRight();
+			break;
+		case 'o':
+			togglePointLight();
+			break;
+		case 'f':
+			toggleSpotLight();//togglePointLight
+			break;
+		case 'r':
+			setLightColor(glm::vec3(1.0f, 0.0f, 0.0f));
+			break;
+		case 'g':
+			setLightColor(glm::vec3(0.0f, 1.0f, 0.0f));
+			break;
+		case 'b':
+			setLightColor(glm::vec3(0.0f, 0.0f, 1.0f));
+			break;
+		case ' ': // Spacebar key
+			acceptMove();
+			break;
+		case 27: // ESC key ASCII code
+			EXIT = true;
+			break;
+		case 8: // ASCII code for Backspace
+			cancel();
+			break;
+		case 'h':
+			hideHUD=!hideHUD;
+			break;
+		case 'n':
+			resetGame();
+			break;
 	}
 	eng.postWindowRedisplay();
 }
@@ -582,7 +610,7 @@ void getPickedObject(Node* n, bool mousePressed) {
 	try {
 		if (n != nullptr && mousePressed) {
 			Position p = isNodeOnChessboard(n->getId());
-
+			std::cout<< n->getName() <<std::endl;
 			if ((p.x != -1) && (p.y != -1)) {
 
 				if (isMoving) {
@@ -648,6 +676,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 			if (nodeName == PIECE_NAME[i]) {
 				// Add the node to the appropriate position in the node matrix
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][1] = node;
+				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][2] = node;
 				std::cout << PIECE_NAME[i] << std::endl;
 				break;
 			}
@@ -690,58 +719,46 @@ T* findLight(Eng::List* node, std::string name) {
 
 void resetGame()
 {
+	resetEmission();
 
-	// Fps calculation
-	int fc;
-	int fps;
 	pickedObject = nullptr;
-	lastObjectEmission= glm::vec4(0);
-	range = .5f;
-	step = .01f;
-	blinkStep = 0.0f;
-	bool blink = false;
-	blinkerTimerStarted = false;
-
 	blinking = false;
 
 	
 	pastPosition.x = -1; pastPosition.y = -1;
 	currentPosition.x = -1; currentPosition.y = -1;
 	nextPosition.x = -1; nextPosition.y = -1;
-	bool isMoving = false;
-	Node* toggledPiece = nullptr;
+	isMoving = false;
+	toggledPiece = nullptr;
 
-
-	int base_board[BOARD_SIZE][BOARD_SIZE] = {
-		{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK },
-		{ WHITE_KNIGHT, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KNIGHT },
-		{ WHITE_BISHOP, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_BISHOP },
-		{ WHITE_QUEEN, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_QUEEN },
-		{ WHITE_KING, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KING },
-		{ WHITE_BISHOP, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_BISHOP },
-		{ WHITE_KNIGHT, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KNIGHT },
-		{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK }
-	};
+	setBoard();
+	
 	for (int i = 0; i < BOARD_SIZE; i++) {
 		for (int j = 0; j < BOARD_SIZE; j++) {
-			board[i][j] = base_board[i][j];
+			//reset cell
+			if (nodeMatrix[i][j][1] != nullptr) {
+				nodeMatrix[i][j][0]->removeChild(nodeMatrix[i][j][1]);
+			}
+			
+			if (nodeMatrix[i][j][2] != nullptr) {
+				nodeMatrix[i][j][0]->addChild(nodeMatrix[i][j][2]);
+			}
+			
+			if (nodeMatrix[i][j][2] != nullptr) {
+				nodeMatrix[i][j][2]->setParent(nodeMatrix[i][j][0]);
+			}
+			nodeMatrix[i][j][1] = nodeMatrix[i][j][2];
 		}
 	}
-
-	for (int i = 0; i < BOARD_SIZE; i++) {
-		for (int j = 0; j < BOARD_SIZE; j++) {
-			nodeMatrix[i][j][0] = nullptr;
-			nodeMatrix[i][j][1] = nullptr;
-		}
-	}
-	eng.clearList();
-	//loadScene();
+	
 }
 
 
 void init() {
 	eng.setZBufferUsage(true);
 	eng.init("Chess", width, height);
+
+	setBoard();
 
 	loadCameras();
 	loadScene();
@@ -800,14 +817,30 @@ int main(int argc, char* argv[])
 	
 	while (!EXIT) {
 		eng.update();
+		if (hideHUD) {
+			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
+			eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
+			eng.writeOnScreen("[2]: White view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 45.0f), 6);
+			eng.writeOnScreen("[3]: Black view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 60.0f), 6);
+			eng.writeOnScreen("[4]: Moving camera", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 75.0f), 6);
+			eng.writeOnScreen("[SPACE]: Confirm move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 90.0f), 6);
+			eng.writeOnScreen("[BACKSPACE]: Cancle move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 105.0f), 6);
+			eng.writeOnScreen("[WASD]: Move selected piece", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 120.0f), 6);
+			eng.writeOnScreen("[O]: toggle point ligth", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 135.0f), 6);
+			eng.writeOnScreen("[F]: toggle spot ligth", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 150.0f), 6);
+			eng.writeOnScreen("[R]: set ligth color red", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 165.0f), 6);
+			eng.writeOnScreen("[G]: set ligth color gree", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 180.0f), 6);
+			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 195.0f), 6);
+			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 210.0f), 6);
+		}
+		else {
+			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
+			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
+		}
+		
 
-		eng.writeOnScreen("Commands:", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
-		eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
-		eng.writeOnScreen("[2]: White view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 45.0f), 6);
-		eng.writeOnScreen("[3]: Black view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 60.0f), 6);
-		eng.writeOnScreen("[WASD]: Move selected piece", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 75.0f), 6);
 
-		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 105.0f), 6);
+		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(width-80.0f, height - 15.0f), 6);
 
 		eng.refreshAndSwapBuffers();
 		fc++;
