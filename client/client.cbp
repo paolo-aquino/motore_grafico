@@ -6,43 +6,65 @@
 		<Option pch_mode="2" />
 		<Option compiler="gcc" />
 		<Build>
-			<Target title="Debug">
-				<Option output="bin/Debug/client" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Debug/" />
-				<Option type="1" />
+			<Target title="Debug x64">
+				<Option output="../Debug/client" prefix_auto="1" extension_auto="1" />
+				<Option object_output="Debug/" />
+				<Option deps_output="../Debug/" />
+				<Option external_deps="../Debug/liblibengine.a;" />
+				<Option type="0" />
 				<Option compiler="gcc" />
 				<Compiler>
+					<Add option="-Wall" />
 					<Add option="-g" />
+					<Add option="-DFREEGLUT_STATIC" />
+					<Add option="-DENGINE_EXPORTS" />
+					<Add option="-D_CRT_SECURE_NO_WARNINGS" />
+					<Add option="-D_USRDLL" />
+					<Add option="-DFREEIMAGE_LIB" />
 					<Add option="-D_DEBUG" />
+					<Add option="-D_CONSOLE" />
+					<Add directory="../engine/" />
+					<Add directory="../dependencies/glm/" />
+					<Add directory="../dependencies/freeimage/include/" />
+					<Add directory="../dependencies/freeglut/include/" />
 				</Compiler>
 				<Linker>
-					<Add directory="../engine/bin/Debug" />
+					<Add library="../Debug/libengine.so" />
+					<Add directory="../dependencies/freeglut/lib/x64/Debug/" />
+					<Add directory="../dependencies/freeimage/lib/x64/Debug/" />
 				</Linker>
 			</Target>
-			<Target title="Release">
-				<Option output="bin/Release/client" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Release/" />
-				<Option type="1" />
+			<Target title="Release x64">
+				<Option output="../Release/client" prefix_auto="1" extension_auto="1" />
+				<Option object_output="Release/" />
+				<Option deps_output="../Release/" />
+				<Option external_deps="../Release/liblibengine.a;" />
+				<Option type="0" />
 				<Option compiler="gcc" />
 				<Compiler>
-					<Add option="-O2" />
+					<Add option="-Wall" />
+					<Add option="-DNDEBUG" />
+					<Add option="-D_CONSOLE" />
+					<Add directory="../engine/" />
 				</Compiler>
 				<Linker>
-					<Add option="-s" />
-					<Add directory="../engine/bin/Release" />
+					<Add library="../Debug/libengine.so" />
+					<Add directory="../x64/Release/" />
 				</Linker>
 			</Target>
 		</Build>
-		<Compiler>
-			<Add option="-Wall" />
-			<Add option="-std=c++20" />
-			<Add option="-fexceptions" />
-			<Add directory="../engine" />
-		</Compiler>
-		<Linker>
-			<Add library="engine" />
-		</Linker>
 		<Unit filename="main.cpp" />
+		<Unit filename="main.h">
+			<Option target="Debug x64" />
+		</Unit>
+		<Unit filename="move.cpp" />
+		<Unit filename="move.h">
+			<Option target="Debug x64" />
+		</Unit>
+		<Unit filename="position.cpp" />
+		<Unit filename="position.h">
+			<Option target="Debug x64" />
+		</Unit>
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>
