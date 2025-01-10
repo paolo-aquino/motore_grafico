@@ -15,7 +15,7 @@ void ENG_API Eng::Shadow::addVertex(Eng::Vertex* v)
 {
 	float deepestPoint = getDeepestPoint();
 	glm::vec3 position = v->getPosition();
-	position.y = deepestPoint+1.0f;
+	position.y = deepestPoint+0.0f;
 	Eng::Vertex* projectedVertex = new Vertex(position, v->getNormal());
 	m_vertices.push_back(projectedVertex);
 }

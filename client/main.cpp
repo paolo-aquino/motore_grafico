@@ -111,8 +111,8 @@ void runTests();
 bool EXIT = false;
 bool hideHUD = false;
 
-
-std::string pathName = ".." + getSeparator() + "scene" + getSeparator() + "scene.ovo";
+//".." + getSeparator() +
+std::string pathName =  "scene" + getSeparator() + "scene.ovo";
 
 // Initial window 
 std::string title = "Chess";
@@ -137,6 +137,8 @@ bool blinking = false;
 Camera c1{ "camera1" };
 Camera c2{ "camera2" };
 Camera c3{ "camera3" };
+bool toggledBlackView = false;
+
 Camera c4{ "camera4" };
 
 bool isPointOn = true;
@@ -478,14 +480,14 @@ void rotateCamera(int value) {
 	static bool rotationSense = false;
 	static float angle = 0.0f;
 	glm::mat4 currentTransform = c4.getTransform();
-	float rotation = (rotationSense) ? -0.002f : 0.002f;
+	float rotation = (rotationSense) ? -0.015f : 0.015f;
 
 	currentTransform = glm::rotate_slow(currentTransform, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
 	c4.setTransform(currentTransform);
 
 	if (angle > 1)
 		rotationSense = true;
-	else if (angle < 0)
+	else if (angle < -0.7)
 		rotationSense = false;
 	angle += rotation;
 
@@ -514,43 +516,80 @@ void specialCallback(int key, int x, int y) {
 void keyboardCallback(unsigned char key, int x, int y) {
 	switch (key) {
 		case '1':
+			toggledBlackView = false;
 			eng.setActiveCamera(&c1);
 			break;
 		case '2':
+			toggledBlackView = false;
 			eng.setActiveCamera(&c2);
 			break;
 		case '3':
+			toggledBlackView = true;
 			eng.setActiveCamera(&c3);
 			break;
 		case '4':
+			toggledBlackView = false;
 			eng.setActiveCamera(&c4);
 			break;
 		case 'w':
-			moveUp();
+		case 'W':
+			if (toggledBlackView) {
+				moveDown();
+			}
+			else {
+				moveUp();
+			}
 			break;
 		case 's':
-			moveDown();
+		case 'S':
+			if (toggledBlackView) {
+				moveUp();
+			}
+			else {
+				moveDown();
+			}
 			break;
 		case 'a':
-			moveLeft();
+		case 'A':
+			if (toggledBlackView) {
+				moveRight();
+			}
+			else {
+				moveLeft();
+			}
 			break;
 		case 'd':
-			moveRight();
+		case 'D':
+			if (toggledBlackView) {
+				moveLeft();
+			}
+			else {
+				moveRight();
+			}
 			break;
 		case 'o':
+		case 'O':
 			togglePointLight();
 			break;
 		case 'f':
+		case 'F':
 			toggleSpotLight();//togglePointLight
 			break;
 		case 'r':
+		case 'R':
 			setLightColor(glm::vec3(1.0f, 0.0f, 0.0f));
 			break;
 		case 'g':
+		case 'G':
 			setLightColor(glm::vec3(0.0f, 1.0f, 0.0f));
 			break;
 		case 'b':
+		case 'B':
 			setLightColor(glm::vec3(0.0f, 0.0f, 1.0f));
+			break;
+		case 'v':
+		case 'V':
+			setLightColor(glm::vec3(0.8f, 0.8f, 0.8f));
 			break;
 		case ' ': // Spacebar key
 			acceptMove();
@@ -562,9 +601,11 @@ void keyboardCallback(unsigned char key, int x, int y) {
 			cancel();
 			break;
 		case 'h':
+		case 'H':
 			hideHUD=!hideHUD;
 			break;
 		case 'n':
+		case 'N':
 			resetGame();
 			break;
 	}
@@ -678,12 +719,44 @@ void traverseAndAddToNodeMatrix(List* list) {
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][1] = node;
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][2] = node;
 				std::cout << PIECE_NAME[i] << std::endl;
+				
+				Mesh* mesh = dynamic_cast<Mesh*>(node);
+				if (mesh) {
+					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
+					if (material) {
+
+
+						if (i < 16) {
+							//White-> red
+							material->setColor(glm::vec3(0.1f, 0.001f, 0.001f));
+							material->setShininess(10);
+						}
+						else {
+							//black-> blue
+							glm::vec3 blue = glm::vec3(0.003f, 0.003f, 0.3f);
+							material->setColor(blue);
+						}
+					}
+				}
 				break;
 			}
 		}
 		Position t = parseCellName(nodeName);
 		if ((t.x != -1) && (t.y != -1)) {
 			nodeMatrix[t.x][t.y][0] = node;
+			/*
+			Mesh* mesh = dynamic_cast<Mesh*>(node);
+			if (mesh) {
+				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
+				if (material) {
+					glm::vec3 blue = glm::vec3(0.003f, 0.003f, 0.3f);
+					material->setColor(blue);
+					material->setShininess(0.0f);
+					material->setAmbient(glm::vec4(blue, 0.0f));
+					material->setDiffuse(glm::vec4(blue, 0.0f));
+				}
+			}
+			*/
 		}
 		i++;
 		node = list->getObject(i);
@@ -695,9 +768,8 @@ void traverseAndAddToNodeMatrix(List* list) {
 //CAMERA
 void loadCameras() {
 	c1.setUserTransform(0.0f, 0.0f, -1.0f, -90.0f, 0, -90.0f);
-	//c1.setUserTransform(-1.5, 0.5, 0, 0, -90.0f, 0);
-	c2.setUserTransform(0.024, 1.2f, 0.235, -70, 0.0f, 0);
-	c3.setUserTransform(0.024, 1.2f, -0.2, 70, 180.0f, 0);
+	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
+	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
 	c4.setUserTransform(-1.5, 2, 0, 0, -90.0f, 0);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
@@ -773,9 +845,8 @@ void init() {
 
 	traverseAndAddToNodeMatrix(list);
 
-
-	for (int x = 7; x >= 0; x--) {
-		for (int y = 0; y < 8; y++) {
+	for (int y = 7; y >= 0; y--) {
+		for (int x = 0; x < 8; x++) {
 			std::cout << nodeMatrix[x][y][0]->getName() << " ";
 		}
 		std::cout << std::endl;
@@ -857,7 +928,8 @@ int main(int argc, char* argv[])
 			eng.writeOnScreen("[R]: set ligth color red", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 165.0f), 6);
 			eng.writeOnScreen("[G]: set ligth color gree", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 180.0f), 6);
 			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 195.0f), 6);
-			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 210.0f), 6);
+			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 210.0f), 6);
+			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 225.0f), 6);
 		}
 		else {
 			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
