@@ -85,13 +85,16 @@ void rotateCamera(int value);
 
 std::string  getSeparator();
 
-void loadScene(std::string path);
+void loadScene();
 void loadCameras();
+
+void resetGame();
 
 #pragma endregion
 
 bool EXIT = false;
 
+std::string pathName = ".." + getSeparator() + "scene" + getSeparator() + "scene.ovo";
 
 // Initial window 
 std::string title = "Chess";
@@ -101,7 +104,6 @@ int height = 480;
 // Fps calculation
 int fc;
 int fps;
-int numberOfMoves = 0;
 
 // Object blinking vars
 Node* pickedObject = nullptr;
@@ -119,11 +121,10 @@ Camera c2{ "camera2" };
 Camera c3{ "camera3" };
 Camera c4{ "camera4" };
 
-Position pastPosition;
-Position currentPosition;
-Position nextPosition;
+Position pastPosition{-1,-1};
+Position currentPosition{-1,-1};
+Position nextPosition{-1,-1};
 bool isMoving = false;
-bool toggled = false;
 Node* toggledPiece = nullptr;
 
 
@@ -504,6 +505,7 @@ void keyboardCallback(unsigned char key, int x, int y) {
 		cancel();
 		break;
 	case 'n':
+		//resetGame();
 		break;
 	}
 	eng.postWindowRedisplay();
@@ -562,7 +564,7 @@ void getPickedObject(Node* n, bool mousePressed) {
 // LOADING FUNCTIONS //
 ///////////////////////
 #pragma region Initialization and Loading
-void loadScene(std::string pathName) {
+void loadScene() {
 	eng.loadScene(pathName);
 }
 
@@ -608,13 +610,63 @@ void loadCameras() {
 	eng.setActiveCamera(&c1);
 }
 
+void resetGame()
+{
+
+	// Fps calculation
+	int fc;
+	int fps;
+	pickedObject = nullptr;
+	lastObjectEmission= glm::vec4(0);
+	range = .5f;
+	step = .01f;
+	blinkStep = 0.0f;
+	bool blink = false;
+	blinkerTimerStarted = false;
+
+	blinking = false;
+
+	
+	pastPosition.x = -1; pastPosition.y = -1;
+	currentPosition.x = -1; currentPosition.y = -1;
+	nextPosition.x = -1; nextPosition.y = -1;
+	bool isMoving = false;
+	Node* toggledPiece = nullptr;
+
+
+	int base_board[BOARD_SIZE][BOARD_SIZE] = {
+		{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK },
+		{ WHITE_KNIGHT, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KNIGHT },
+		{ WHITE_BISHOP, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_BISHOP },
+		{ WHITE_QUEEN, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_QUEEN },
+		{ WHITE_KING, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KING },
+		{ WHITE_BISHOP, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_BISHOP },
+		{ WHITE_KNIGHT, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_KNIGHT },
+		{ WHITE_ROOK, WHITE_PAWN, EMPTY, EMPTY, EMPTY, EMPTY, BLACK_PAWN, BLACK_ROOK }
+	};
+	for (int i = 0; i < BOARD_SIZE; i++) {
+		for (int j = 0; j < BOARD_SIZE; j++) {
+			board[i][j] = base_board[i][j];
+		}
+	}
+
+	for (int i = 0; i < BOARD_SIZE; i++) {
+		for (int j = 0; j < BOARD_SIZE; j++) {
+			nodeMatrix[i][j][0] = nullptr;
+			nodeMatrix[i][j][1] = nullptr;
+		}
+	}
+	eng.clearList();
+	//loadScene();
+}
+
 
 void init() {
 	eng.setZBufferUsage(true);
 	eng.init("Chess", width, height);
 
 	loadCameras();
-	loadScene(".." + getSeparator() + "scene" + getSeparator() + "scene.ovo");
+	loadScene();
 
 	List* list = eng.getList();
 
