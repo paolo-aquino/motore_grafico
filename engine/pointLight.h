@@ -3,7 +3,7 @@
 
 class ENG_API PointLight : public Eng::Light {
 
-public:
+public://
 
     PointLight(const std::string name, const int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular, const float cutOff = 180.0f);
     ~PointLight() {};

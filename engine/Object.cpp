@@ -1,4 +1,5 @@
 #include "engine.h"
+//
 
 ENG_API Eng::Object::Object(std::string name) : m_name{ name }, m_id{ getNextId() } {}
 ENG_API Eng::Object::Object() : m_name{ "Default Name" }, m_id{getNextId()} {}

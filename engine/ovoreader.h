@@ -2,7 +2,7 @@
 #pragma once
 
 class ENG_API OvoReader {
-public:
+public://
 
     OvoReader();
     ~OvoReader();

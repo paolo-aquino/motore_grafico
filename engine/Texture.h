@@ -5,7 +5,7 @@
 
 class ENG_API Texture : public Eng::Object {
     //////////
-public: //
+public: ////
     //////////
 
     Texture(const std::string& name);

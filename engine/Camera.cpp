@@ -1,7 +1,5 @@
-
-
 #include "engine.h"
-
+//
 ENG_API Eng::Camera::Camera(std::string name) : Eng::Node::Node{ name } {}
 ENG_API Eng::Camera::~Camera(void) {}
 

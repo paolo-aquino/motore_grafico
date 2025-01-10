@@ -1,4 +1,4 @@
-
+ 
 
 #pragma once
 
@@ -6,7 +6,7 @@
 class ENG_API Camera : public Eng::Node
 {
 //////////
-public: //
+public: // / 
 //////////
 
     Camera(std::string name);

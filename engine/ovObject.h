@@ -5,7 +5,7 @@
 
 class ENG_API OvObject
 {
-public:
+public://
     /**
      * @brief Enumeration representing the type of entities.
      */

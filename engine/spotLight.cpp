@@ -1,4 +1,5 @@
 #include "engine.h"
+//
 
 ENG_API Eng::SpotLight::SpotLight(const std::string name, const int lightNumber, const glm::vec4 ambient,
 	const glm::vec4 diffuse, const glm::vec4 specular, const float cutOff, const glm::vec3 direction)

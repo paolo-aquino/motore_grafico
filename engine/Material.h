@@ -5,7 +5,7 @@
 
 class ENG_API Material : public Eng::Object {
     //////////
-public: //
+public: ///
     //////////
 
 

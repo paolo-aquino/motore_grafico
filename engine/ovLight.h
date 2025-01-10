@@ -4,7 +4,7 @@
 
 class ENG_API OvLight
 {
-public:
+public://
     /**
      * @brief Enumeration representing the kind of light.
      */

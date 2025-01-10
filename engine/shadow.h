@@ -5,7 +5,7 @@
 
 class ENG_API Shadow : public Eng::Node {
     //////////
-public: //
+public: ////
 
     Shadow(Eng::Mesh* mesh);
 

@@ -5,7 +5,7 @@
 
 class ENG_API Mesh : public Eng::Node {
     //////////
-public: //
+public: ///
 
     Mesh(std::string name, Eng::Material material);
     ~Mesh();

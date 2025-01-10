@@ -4,7 +4,7 @@
 
 class ENG_API Node : public Eng::Object {
 	//////////
-public: //
+public: ////
 	//////////
 
 	Node(std::string name);

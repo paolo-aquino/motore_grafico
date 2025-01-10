@@ -1,4 +1,5 @@
 #include "engine.h"
+//
 
 ENG_API Eng::PointLight::PointLight(const std::string name, const int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular, const float cutOff)
 	: Eng::Light::Light(name, lightNumber, ambient, diffuse, specular), m_cutOff{ cutOff } {}

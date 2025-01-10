@@ -4,7 +4,7 @@
 
 class ENG_API OvMesh
 {
-public:
+public://
     /**
      * @brief Enumeration representing the kind of mesh.
      */

@@ -2,7 +2,7 @@
 
 
 class ENG_API List : public Eng::Object {
-public:
+public://
 
     List() {}
     void addEntry(Eng::Node* node);

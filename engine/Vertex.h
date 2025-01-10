@@ -4,7 +4,7 @@
 
 class ENG_API Vertex {
 
-public:
+public://
 
     Vertex(const glm::vec3 position = glm::vec3{ 0.0f }, const glm::vec3 normal = glm::vec3{ 0.0f },
         const glm::vec2 textureCoordinates = glm::vec2{ 0.0f });

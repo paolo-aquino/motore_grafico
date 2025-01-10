@@ -1,5 +1,5 @@
 #include "engine.h"
-
+//
 
 ENG_API Eng::Shadow::Shadow(Mesh* mesh) : Node("ShadowOf" + mesh->getName()), m_meshToShadow{ mesh }
 {

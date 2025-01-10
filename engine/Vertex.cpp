@@ -1,4 +1,5 @@
 #include "engine.h"
+//
 
 ENG_API Eng::Vertex::Vertex(const glm::vec3 position, const glm::vec3 normal, const glm::vec2 textureCoordinates)
 	: m_position{ position }, m_normal{ normal }, m_textureCoordinates{ textureCoordinates } {

@@ -3,7 +3,7 @@
 
 class ENG_API Light : public Eng::Node
 {
-public:
+public://
 
     Light(const std::string name, const int lightNumber, const glm::vec4 ambient, const glm::vec4 diffuse, const glm::vec4 specular);
     ~Light();
