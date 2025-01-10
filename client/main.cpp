@@ -30,8 +30,8 @@
 ////////////////////////
 // DECLARING FUNCTION //
 ////////////////////////
-#pragma region Declaring Function
 using namespace Eng;
+#pragma region Declaring Function
 Base& eng = Base::getInstance();
 
 	// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
@@ -212,7 +212,6 @@ const Position PIECE_STARTING_POSITION[] = {
 // MOVEMENT LOGIC //
 /////////////////////
 #pragma region Movement Logic
-
 void moveUp() { //+y chessboard coordinate
 	if ((pickedObject != nullptr)) {
 		if (!isMoving) {
@@ -722,9 +721,6 @@ void traverseAndAddToNodeMatrix(List* list) {
 				
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
 				if (mesh) {
-					Mesh* reflection = new Mesh("ReflectionOf" + mesh->getName(), *(mesh->getMaterial()));
-
-
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 					if (material) {
 
@@ -740,6 +736,30 @@ void traverseAndAddToNodeMatrix(List* list) {
 							material->setColor(blue);
 						}
 					}
+
+					//create reflection
+					/*
+					Material material = *mesh->getMaterial();
+					Mesh* reflection{ "ReflectionOf" + mesh->getName() , *mesh->getMaterial()};
+
+
+					reflection->setParent(node);
+					reflection->setScale(node->getScale());
+					
+					// Get the parent's transform matrix
+					glm::mat4 parentTransform = node->getTransform();
+					// Create a rotation matrix for 180 degrees around the x-axis
+					glm::mat4 rotationX180 = glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+					// Combine the parent's transform with the rotation 
+					// * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))
+					glm::mat4 newTransform = rotationX180 * parentTransform;
+
+					// Set the new transform to the reflection
+					reflection->setTransform(newTransform);
+					nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][2] = reflection;
+					reflection->getParent()->addChild(reflection);
+					//eng.addNode(reflection);
+					*/
 				}
 				break;
 			}
@@ -747,19 +767,19 @@ void traverseAndAddToNodeMatrix(List* list) {
 		Position t = parseCellName(nodeName);
 		if ((t.x != -1) && (t.y != -1)) {
 			nodeMatrix[t.x][t.y][0] = node;
-			/*
+			
 			Mesh* mesh = dynamic_cast<Mesh*>(node);
 			if (mesh) {
 				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 				if (material) {
-					glm::vec3 blue = glm::vec3(0.003f, 0.003f, 0.3f);
-					material->setColor(blue);
+					glm::vec3 color = material->getAmbient();
+					material->setColor(color);
 					material->setShininess(0.0f);
-					material->setAmbient(glm::vec4(blue, 0.0f));
-					material->setDiffuse(glm::vec4(blue, 0.0f));
+					material->setAmbient(glm::vec4(color, 0.0f));
+					material->setDiffuse(glm::vec4(color, 0.0f));
 				}
 			}
-			*/
+			
 		}
 		i++;
 		node = list->getObject(i);
@@ -931,15 +951,13 @@ int main(int argc, char* argv[])
 			eng.writeOnScreen("[R]: set ligth color red", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 165.0f), 6);
 			eng.writeOnScreen("[G]: set ligth color gree", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 180.0f), 6);
 			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 195.0f), 6);
-			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 210.0f), 6);
+			eng.writeOnScreen("[V]: set ligth color white", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 210.0f), 6);
 			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 225.0f), 6);
 		}
 		else {
 			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
 			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
 		}
-		
-
 
 		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(width-80.0f, height - 15.0f), 6);
 
