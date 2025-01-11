@@ -135,6 +135,8 @@ int fps;
 
 // Object blinking vars
 Node* pickedObject = nullptr;
+std::string pickedObjectName{};
+
 glm::vec4 lastObjectEmission;
 static float range = .5f;
 static float step = .01f;
@@ -144,11 +146,10 @@ bool blinkerTimerStarted = false;
 
 bool blinking = false;
 
+int toggledBlackView = 1;
 Camera c1{ "camera1" };
 Camera c2{ "camera2" };
 Camera c3{ "camera3" };
-bool toggledBlackView = false;
-
 Camera c4{ "camera4" };
 Camera c5{ "camera5" };
 
@@ -661,59 +662,101 @@ void specialCallback(int key, int x, int y) {
 void keyboardCallback(unsigned char key, int x, int y) {
 	switch (key) {
 	case '1':
-		toggledBlackView = false;
+		toggledBlackView = 1;
 		eng.setActiveCamera(&c1);
 		break;
 	case '2':
-		toggledBlackView = false;
+		toggledBlackView = 2;
 		eng.setActiveCamera(&c2);
 		break;
 	case '3':
-		toggledBlackView = true;
+		toggledBlackView = 3;
 		eng.setActiveCamera(&c3);
 		break;
 	case '4':
-		toggledBlackView = false;
 		eng.setActiveCamera(&c4);
 		break;
 	case '5':
-		toggledBlackView = false;
 		eng.setActiveCamera(&c5);
 		break;
+
 	case 'w':
 	case 'W':
-		if (toggledBlackView) {
-			moveDown();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveRight();
+			else if (pickedObjectName == "black")
+				moveRight();
+			break;
+		case 2:
 			moveUp();
+			break;
+		case 3:
+			moveDown();
+		default:
+			break;
 		}
 		break;
+
 	case 's':
 	case 'S':
-		if (toggledBlackView) {
-			moveUp();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveLeft();
+			else if (pickedObjectName == "black")
+				moveLeft();
+			break;
+		case 2:
 			moveDown();
+			break;
+		case 3:
+			moveUp();
+		default:
+			break;
 		}
 		break;
+
 	case 'a':
 	case 'A':
-		if (toggledBlackView) {
-			moveRight();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveUp();
+			else if (pickedObjectName == "black")
+				moveUp();
+			break;
+		case 2:
 			moveLeft();
+			break;
+		case 3:
+			moveRight();
+		default:
+			break;
 		}
 		break;
+
 	case 'd':
 	case 'D':
-		if (toggledBlackView) {
-			moveLeft();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveDown();
+			else if (pickedObjectName == "black")
+				moveDown();
+			break;
+		case 2:
 			moveRight();
+			break;
+		case 3:
+			moveLeft();
+		default:
+			break;
 		}
 		break;
 	case 'o':
@@ -771,13 +814,11 @@ void keyboardCallback(unsigned char key, int x, int y) {
 
 void togglePointLight() {
 	if (isPointOn) {
-		//point->setCutoff(0.0f);
 		point->setIntensity(0.0f);
 		isPointOn = false;
 		return;
 	}
 
-	//point->setCutoff(180.0f);
 	point->setIntensity(2.0f);
 	isPointOn = true;
 }
@@ -827,6 +868,7 @@ void getPickedObject(Node* n, bool mousePressed) {
 				if (newMesh != nullptr) {
 					lastObjectEmission = newMesh->getMaterial()->getEmission();
 					pickedObject = n;
+					pickedObjectName = pickedObject->getName().substr(0, 5);
 				}
 
 				// Start blinker timer if it isn't already running
@@ -965,7 +1007,7 @@ void loadCameras() {
 	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
 	c4.setUserTransform(0, 0, 15.0f, 00.0f, -10.0f, -30.0f);
-	c5.setUserTransform(0, 0, -30.0f, 00.0f, -10.0f, -30.0f);
+	c5.setUserTransform(0, 0, 15.0f, 00.0f, 0.0f, 0.0f);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
 
@@ -998,6 +1040,7 @@ void resetGame()
 	resetEmission();
 
 	pickedObject = nullptr;
+	pickedObjectName = "";
 	blinking = false;
 
 
@@ -1093,16 +1136,16 @@ void runTests() {
 	Texture::test();
 	std::cout << "Texture tests passed!" << std::endl;
 
-	//Light::test();
+	Light::test();
 	std::cout << "Ligth tests passed!" << std::endl;
 
-	//DirectionalLight::test();
+	DirectionalLight::test();
 	std::cout << "DirectionalLight tests passed!" << std::endl;
 
-	//PointLight::test();
+	PointLight::test();
 	std::cout << "PointLight tests passed!" << std::endl;
 
-	//SpotLight::test();
+	SpotLight::test();
 	std::cout << "SpotLight tests passed!" << std::endl;
 
 	std::cout << "All tests completed successfully!" << std::endl;
@@ -1121,12 +1164,12 @@ void runTests() {
  */
 int main(int argc, char* argv[])
 {
-	//runTests();
-
 	// Credits:
 	std::cout << "Client application Chess: Paolo Aquino, Alex Petralli (C) SUPSI" << std::endl;
 	std::cout << std::endl;
 	init();
+
+	runTests();
 
 	eng.startTimer(rotateCamera, 10);
 	eng.startTimer(rotateLigth, 10);
