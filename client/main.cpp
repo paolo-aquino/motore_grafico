@@ -944,11 +944,24 @@ void traverseAndAddToNodeMatrix(List* list) {
 			if (mesh) {
 				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 				if (material) {
-					glm::vec3 color = material->getAmbient();
-					material->setColor(color);
-					material->setShininess(0.0f);
-					material->setAmbient(glm::vec4(color, 0.0f));
-					material->setDiffuse(glm::vec4(color, 0.0f));
+					//glm::vec3 color = material->getAmbient();
+					//material->setColor(color);
+					//material->setShininess(0.0f);
+					//material->setAmbient(glm::vec4(color, 0.0f));
+					//material->setDiffuse(glm::vec4(color, 0.0f));
+					//material->setShininess(0.0f);
+					/*
+					glm::vec4 color = glm::uvec4(0);
+					color = glm::vec4(material->getAmbient());
+					color[3] = 0.8f;
+					material->setAmbient(color);
+					color = glm::vec4(material->getDiffuse());
+					color[3] = 0.8f;
+					material->setDiffuse(color);
+					color = glm::vec4(material->getSpecular());
+					color[3] = 0.8f;
+					material->setSpecular(color);
+					*/
 				}
 			}
 

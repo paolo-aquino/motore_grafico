@@ -48,13 +48,13 @@ bool ENG_API Eng::List::render(glm::mat4 cameraMatrix, void* ptr) {
                 // Handle transparency for Transparent objects
 
                 if ((material->getAmbient()[3] < 1.0f) ||(material->getDiffuse()[3] < 1.0f) || (material->getSpecular()[3] < 1.0f)) {
-                    /*
-                    glm::vec4 color = glm::vec4(material->getAmbient());
-                    color[3] = 0.5;
-                    material->setAmbient(color);
-                    material->setDiffuse(color);
-                    material->setSpecular(color);
-                    */
+                    //std::cout << mesh->getName() << std::endl;
+                    //glm::vec4 color = glm::vec4(material->getAmbient());
+                    //color[3] = 0.8;
+                    //material->setAmbient(color);
+                    //material->setDiffuse(color);
+                    //material->setSpecular(color);
+                    
                     glDepthMask(GL_FALSE);
                     glEnable(GL_BLEND);
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
