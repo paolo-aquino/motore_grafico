@@ -150,6 +150,7 @@ Camera c3{ "camera3" };
 bool toggledBlackView = false;
 
 Camera c4{ "camera4" };
+Camera c5{ "camera5" };
 
 bool isPointOn = true;
 bool isSpotOn = false;
@@ -623,15 +624,11 @@ void rotateLigth(int value) {
 	static float angle = 0.0f;
 	
 	glm::mat4 currentTransform = sun->getTransform();
-	float rotation = (rotationSense) ? -0.01f : 0.01f;
+	float rotation = 0.05f;
 
-	currentTransform = glm::rotate_slow(currentTransform, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
+	currentTransform = glm::rotate_slow(currentTransform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
 	sun->setTransform(currentTransform);
 
-	if (angle > 1)
-		rotationSense = true;
-	else if (angle < -0.7)
-		rotationSense = false;
 	angle += rotation;
 
 	// Restart timer
@@ -678,6 +675,10 @@ void keyboardCallback(unsigned char key, int x, int y) {
 	case '4':
 		toggledBlackView = false;
 		eng.setActiveCamera(&c4);
+		break;
+	case '5':
+		toggledBlackView = false;
+		eng.setActiveCamera(&c5);
 		break;
 	case 'w':
 	case 'W':
@@ -965,6 +966,7 @@ void loadCameras() {
 	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
 	c4.setUserTransform(0, 0, 15.0f, 00.0f, -10.0f, -30.0f);
+	c5.setUserTransform(0, 0, -30.0f, 00.0f, -10.0f, -30.0f);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
 
@@ -1108,30 +1110,35 @@ int main(int argc, char* argv[])
 
 	eng.startTimer(rotateCamera, 10);
 	eng.startTimer(rotateLigth, 10);
+	float i = 15.0f;
+	int j = 1;
 
 	while (!EXIT) {
 		eng.update();
-
+		j = 0;
 		if (hideHUD) {
-			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
-			eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
-			eng.writeOnScreen("[2]: White view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 45.0f), 6);
-			eng.writeOnScreen("[3]: Black view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 60.0f), 6);
-			eng.writeOnScreen("[4]: Moving camera", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 75.0f), 6);
-			eng.writeOnScreen("[SPACE]: Confirm move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 90.0f), 6);
-			eng.writeOnScreen("[BACKSPACE]: Cancle move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 105.0f), 6);
-			eng.writeOnScreen("[WASD]: Move selected piece", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 120.0f), 6);
-			eng.writeOnScreen("[O]: toggle point ligth", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 135.0f), 6);
-			eng.writeOnScreen("[F]: toggle spot ligth", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 150.0f), 6);
-			eng.writeOnScreen("[R]: set ligth color red", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 165.0f), 6);
-			eng.writeOnScreen("[G]: set ligth color gree", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 180.0f), 6);
-			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 195.0f), 6);
-			eng.writeOnScreen("[V]: set ligth color white", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 210.0f), 6);
-			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 225.0f), 6);
+			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - i*(++j)), 6);
+			eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[2]: White view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[3]: Black view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[4]: Moving camera", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[5]: Extern camera", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[SPACE]: Confirm move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[BACKSPACE]: Cancle move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[WASD]: Move selected piece", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[Z]: Undo move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[Y]: Redo move", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[O]: toggle point ligth", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[F]: toggle spot ligth", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[R]: set ligth color red", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[G]: set ligth color gree", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[B]: set ligth color blue", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[V]: set ligth color white", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
 		}
 		else {
-			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
-			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
+			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - i* (++j)), 6);
+			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i* (++j)), 6);
 		}
 
 		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(width - 80.0f, height - 15.0f), 6);
