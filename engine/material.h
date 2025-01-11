@@ -49,10 +49,6 @@ public: ///
 
     virtual bool render(glm::mat4 transform, void* data) override;
 
-    void setAlpha(float alpha);
-
-    float getAlpha();
-
     static void test();
 
 
@@ -60,10 +56,10 @@ public: ///
 private: //
     ///////////
     float alpha;
-    glm::vec4 m_emission;     
-    glm::vec4 m_ambient;     
-    glm::vec4 m_diffuse;   
-    glm::vec4 m_specular;  
-    float m_shininess;       
-    Eng::Texture* m_texture;      
+    glm::vec4 m_emission;
+    glm::vec4 m_ambient;
+    glm::vec4 m_diffuse;
+    glm::vec4 m_specular;
+    float m_shininess;
+    Eng::Texture* m_texture;
 };

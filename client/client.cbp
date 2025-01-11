@@ -46,6 +46,9 @@
 					<Add option="-DNDEBUG" />
 					<Add option="-D_CONSOLE" />
 					<Add directory="../engine/" />
+					<Add directory="../dependencies/glm/" />
+					<Add directory="../dependencies/freeimage/include/" />
+					<Add directory="../dependencies/freeglut/include/" />
 				</Compiler>
 				<Linker>
 					<Add library="../Debug/libengine.so" />
@@ -55,15 +58,15 @@
 		</Build>
 		<Unit filename="main.cpp" />
 		<Unit filename="main.h">
-			<Option target="Debug x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="move.cpp" />
 		<Unit filename="move.h">
-			<Option target="Debug x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="position.cpp" />
 		<Unit filename="position.h">
-			<Option target="Debug x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Extensions />
 	</Project>

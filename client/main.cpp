@@ -124,7 +124,7 @@ bool hideHUD = false;
 //".." + getSeparator() +
 std::string pathName = "scene" + getSeparator() + "scene.ovo";
 
-// Initial window 
+// Initial window
 std::string title = "Chess";
 int width = 640;
 int height = 480;
@@ -352,7 +352,7 @@ void acceptMove() {
 					redoStack.pop();
 				}
 			}
-			
+
 		}
 		resetEmission();
 		pickedObject = nullptr;
@@ -386,7 +386,7 @@ void cancel() {
 }
 
 void saveMove(Node* node) {
-	
+
 	Move currentMove{};
 	currentMove.setFrom(pastPosition);
 	currentMove.setTo(nextPosition);
@@ -418,7 +418,7 @@ void undo()
 			board[i][j] = lastMove.board[i][j];
 		}
 	}
-	
+
 	//restore nodematrix
 	Node* objectToMove = nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1];
 	nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1] = lastMove.getEatenPiece();
@@ -622,7 +622,7 @@ void rotateCamera(int value) {
 void rotateLigth(int value) {
 	static bool rotationSense = false;
 	static float angle = 0.0f;
-	
+
 	glm::mat4 currentTransform = sun->getTransform();
 	float rotation = 0.05f;
 

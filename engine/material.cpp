@@ -68,7 +68,7 @@ bool ENG_API Eng::Material::render(glm::mat4 matrix, void* ptr) {
 
 	if (m_texture != nullptr)
 		m_texture->render(matrix, ptr);
-    
+
     glEnable(GL_BLEND);
 
 	glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, m_shininess);
@@ -79,15 +79,6 @@ bool ENG_API Eng::Material::render(glm::mat4 matrix, void* ptr) {
     return true;
 }
 
-void ENG_API Eng::Material::setAlpha(float value)
-{
-    alpha = value;
-}
-
-float ENG_API Eng::Material::getAlpha()
-{
-    return alpha;
-}
 
 void ENG_API Eng::Material::test() {
     // Create material using parameterized constructor
