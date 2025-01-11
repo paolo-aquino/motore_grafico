@@ -153,7 +153,7 @@ Camera c4{ "camera4" };
 bool isPointOn = true;
 bool isSpotOn = false;
 //DirectionalLight* point = nullptr;
-PointLight* point = nullptr;
+PointLight* point = nullptr; //TODO: make parent rotate Parent: Sun
 SpotLight* spot1 = nullptr;
 SpotLight* spot2 = nullptr;
 SpotLight* spot3 = nullptr;

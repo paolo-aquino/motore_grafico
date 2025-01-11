@@ -21,8 +21,6 @@ std::vector<Eng::Vertex*> ENG_API Eng::Mesh::getVertices(int lod) {
 
 
 bool ENG_API Eng::Mesh::render(glm::mat4 matrix,void* ptr) {
-    rendering(matrix, ptr);
-    /*
     m_material.render(matrix, ptr);
     glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
     glFrontFace(GL_CCW);
@@ -35,8 +33,6 @@ bool ENG_API Eng::Mesh::render(glm::mat4 matrix,void* ptr) {
         glVertex3fv(glm::value_ptr(v->getPosition()*getScale()));
     }
     glEnd();
-    return true;
-    */
     return true;
 }
 
@@ -53,49 +49,6 @@ glm::vec4 ENG_API Eng::Mesh::getColorBasedOnId(int id)
     glm::vec4 color = glm::vec4(r, g, b, 1.0f);
     return color;
 }
-
-
-void ENG_API Eng::Mesh::rendering(glm::mat4 matrix, void* ptr){
-    renderMesh(matrix, ptr);
-    renderShadowMesh(matrix);
-}
-
-
-void ENG_API Eng::Mesh::renderMesh(glm::mat4 matrix, void* ptr){
-    m_material.render(matrix, ptr);
-    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix()));
-    glFrontFace(GL_CCW);
-    glBegin(GL_TRIANGLES);
-    //render with the scale
-    for (Vertex* v : m_vertices.at(m_lod)) {
-        glColor4fv(glm::value_ptr(getColorBasedOnId(getId())));
-        glNormal3fv(glm::value_ptr(v->getNormal() * getScale()));
-        glTexCoord2fv(glm::value_ptr(v->getTextureCoordinates() * getScale()));
-        glVertex3fv(glm::value_ptr(v->getPosition() * getScale()));
-    }
-    glEnd();
-}
-
-void ENG_API Eng::Mesh::renderShadowMesh(const glm::mat4& matrix) {
-    glm::mat4 shadowMatrix = glm::scale(glm::mat4(1.0f), glm::vec3(1.0f, 0.0f, 1.0f));
-    glLoadMatrixf(glm::value_ptr(matrix * getFinalMatrix() * shadowMatrix));
-
-
-    glDisable(GL_LIGHTING);
-    glBegin(GL_TRIANGLES);
-    //render with the scale
-    for (Vertex* v : m_vertices.at(m_lod)) {
-        glNormal3fv(glm::value_ptr(v->getNormal() * getScale()));
-        glColor3f(0.0f, 0.0f, 0.0f);
-        glVertex3fv(glm::value_ptr(v->getPosition() * getScale()));
-    }
-    glEnd();
-    glEnable(GL_LIGHTING);
-}
-
-
-
-
 
 
 

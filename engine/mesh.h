@@ -19,10 +19,6 @@ public: ///
     Eng::Material* getMaterial();
 
     glm::vec4 getColorBasedOnId(int id);
-    void rendering(glm::mat4 matrix, void* ptr);
-    void renderMesh(glm::mat4 matrix, void* ptr);
-
-    void renderShadowMesh(const glm::mat4& camera);
 
     static int test();
     ///////////
