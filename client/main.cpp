@@ -135,6 +135,7 @@ int fps;
 
 // Object blinking vars
 Node* pickedObject = nullptr;
+std::string pickedObjectName{};
 glm::vec4 lastObjectEmission;
 static float range = .5f;
 static float step = .01f;
@@ -144,11 +145,10 @@ bool blinkerTimerStarted = false;
 
 bool blinking = false;
 
+int toggledBlackView = 1;
 Camera c1{ "camera1" };
 Camera c2{ "camera2" };
 Camera c3{ "camera3" };
-bool toggledBlackView = false;
-
 Camera c4{ "camera4" };
 Camera c5{ "camera5" };
 
@@ -661,61 +661,104 @@ void specialCallback(int key, int x, int y) {
 void keyboardCallback(unsigned char key, int x, int y) {
 	switch (key) {
 	case '1':
-		toggledBlackView = false;
+		toggledBlackView = 1;
 		eng.setActiveCamera(&c1);
 		break;
 	case '2':
-		toggledBlackView = false;
+		toggledBlackView = 2;
 		eng.setActiveCamera(&c2);
 		break;
 	case '3':
-		toggledBlackView = true;
+		toggledBlackView = 3;
 		eng.setActiveCamera(&c3);
 		break;
 	case '4':
-		toggledBlackView = false;
 		eng.setActiveCamera(&c4);
 		break;
 	case '5':
-		toggledBlackView = false;
 		eng.setActiveCamera(&c5);
 		break;
+
 	case 'w':
 	case 'W':
-		if (toggledBlackView) {
-			moveDown();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if(pickedObjectName == "white")
+				moveRight();
+			else if(pickedObjectName == "black")
+				moveRight();
+			break;
+		case 2:
 			moveUp();
+			break;
+		case 3:
+			moveDown();
+		default:
+			break;
 		}
 		break;
+
 	case 's':
 	case 'S':
-		if (toggledBlackView) {
-			moveUp();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveLeft();
+			else if (pickedObjectName == "black")
+				moveLeft();
+			break;
+		case 2:
 			moveDown();
+			break;
+		case 3:
+			moveUp();
+		default:
+			break;
 		}
 		break;
+
 	case 'a':
 	case 'A':
-		if (toggledBlackView) {
-			moveRight();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveUp();
+			else if (pickedObjectName == "black")
+				moveUp();
+			break;
+		case 2:
 			moveLeft();
+			break;
+		case 3:
+			moveRight();
+		default:
+			break;
 		}
 		break;
+
 	case 'd':
 	case 'D':
-		if (toggledBlackView) {
-			moveLeft();
-		}
-		else {
+		switch (toggledBlackView)
+		{
+		case 1:
+			if (pickedObjectName == "white")
+				moveDown();
+			else if (pickedObjectName == "black")
+				moveDown();
+			break;
+		case 2:
 			moveRight();
+			break;
+		case 3:
+			moveLeft();
+		default:
+			break;
 		}
 		break;
+
 	case 'o':
 	case 'O':
 		togglePointLight();
@@ -771,13 +814,11 @@ void keyboardCallback(unsigned char key, int x, int y) {
 
 void togglePointLight() {
 	if (isPointOn) {
-		//point->setCutoff(0.0f);
 		point->setIntensity(0.0f);
 		isPointOn = false;
 		return;
 	}
 
-	//point->setCutoff(180.0f);
 	point->setIntensity(2.0f);
 	isPointOn = true;
 }
@@ -827,6 +868,7 @@ void getPickedObject(Node* n, bool mousePressed) {
 				if (newMesh != nullptr) {
 					lastObjectEmission = newMesh->getMaterial()->getEmission();
 					pickedObject = n;
+					pickedObjectName = pickedObject->getName().substr(0,5);
 				}
 
 				// Start blinker timer if it isn't already running
@@ -877,11 +919,13 @@ void traverseAndAddToNodeMatrix(List* list) {
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][3] = node;
 				std::cout << PIECE_NAME[i] << std::endl;
 
+				// Chanfe color to chess pieces
+				/*
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
 				if (mesh) {
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 					if (material) {
-						/*
+						
 						if (i < 16) {
 							//White-> red
 							material->setColor(glm::vec3(0.1f, 0.001f, 0.001f));
@@ -892,9 +936,10 @@ void traverseAndAddToNodeMatrix(List* list) {
 							glm::vec3 blue = glm::vec3(0.003f, 0.003f, 0.3f);
 							material->setColor(blue);
 						}
-						*/
+						
 					}
 				}
+				*/	
 				break;
 			}
 		}
@@ -906,31 +951,15 @@ void traverseAndAddToNodeMatrix(List* list) {
 			if (mesh) {
 				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 				if (material) {
-					//glm::vec3 color = material->getAmbient();
-					//material->setColor(color);
-					//material->setShininess(0.0f);
-					//material->setAmbient(glm::vec4(color, 0.0f));
-					//material->setDiffuse(glm::vec4(color, 0.0f));
-					//material->setShininess(0.0f);
-
 					glm::vec4 color = glm::vec4(0);
-					//color = glm::vec4(material->getAmbient());
-					color[3] = 1.0f;
-					//material->setAmbient(color);
-					//color = glm::vec4(material->getDiffuse());
 					color[3] = 0.5f;
 					material->setDiffuse(color);
-					//color = glm::vec4(material->getSpecular());
-					color[3] = 1.0f;
-					//material->setSpecular(color);
-
 				}
 			}
 
 		}
-
+		/*
 		if (nodeName == "Window") {
-
 			Mesh* mesh = dynamic_cast<Mesh*>(node);
 			if (mesh) {
 				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
@@ -955,6 +984,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 				}
 			}
 		}
+		*/
 		i++;
 		node = list->getObject(i);
 	}
@@ -968,7 +998,7 @@ void loadCameras() {
 	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
 	c4.setUserTransform(0, 0, 15.0f, 00.0f, -10.0f, -30.0f);
-	c5.setUserTransform(0, 0, -30.0f, 00.0f, -10.0f, -30.0f);
+	c5.setUserTransform(0, 0, 15.0f, 00.0f, 0.0f, 0.0f);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
 
@@ -992,6 +1022,7 @@ void resetGame()
 	resetEmission();
 
 	pickedObject = nullptr;
+	pickedObjectName = "";
 	blinking = false;
 
 
@@ -1051,7 +1082,6 @@ void init() {
 		}
 		std::cout << std::endl;
 	}
-
 
 	eng.setKeyboardCallback(keyboardCallback);
 	eng.setWindowResizeHandler(handleWindowResize);
