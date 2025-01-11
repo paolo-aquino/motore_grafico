@@ -105,6 +105,7 @@ T* findLight(Eng::List* node, std::string name);
 void updateFPS(int value);
 
 void rotateCamera(int value);
+void rotateLigth(int value);
 
 std::string  getSeparator();
 
@@ -154,6 +155,7 @@ bool isPointOn = true;
 bool isSpotOn = false;
 //DirectionalLight* point = nullptr;
 PointLight* point = nullptr; //TODO: make parent rotate Parent: Sun
+Node* sun = nullptr;
 SpotLight* spot1 = nullptr;
 SpotLight* spot2 = nullptr;
 SpotLight* spot3 = nullptr;
@@ -615,6 +617,31 @@ void rotateCamera(int value) {
 	// Restart timer
 	eng.startTimer(rotateCamera, 25);
 }
+
+void rotateLigth(int value) {
+	static bool rotationSense = false;
+	static float angle = 0.0f;
+	
+	glm::mat4 currentTransform = sun->getTransform();
+	float rotation = (rotationSense) ? -0.01f : 0.01f;
+
+	currentTransform = glm::rotate_slow(currentTransform, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
+	sun->setTransform(currentTransform);
+
+	if (angle > 1)
+		rotationSense = true;
+	else if (angle < -0.7)
+		rotationSense = false;
+	angle += rotation;
+
+	// Restart timer
+	eng.startTimer(rotateLigth, 25);
+}
+
+
+
+
+
 #pragma endregion
 
 
@@ -853,6 +880,19 @@ void traverseAndAddToNodeMatrix(List* list) {
 				if (mesh) {
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 					if (material) {
+						//SET TRANSPARENCE
+						/*
+						glm::vec4 color = glm::uvec4(0);
+						color = glm::vec4(material->getAmbient());
+						color[3] = 1;
+						material->setAmbient(color);
+						color = glm::vec4(material->getDiffuse());
+						color[3] = 1;
+						material->setDiffuse(color);
+						color = glm::vec4(material->getSpecular());
+						color[3] = 1;
+						material->setSpecular(color);
+						*/
 
 						/*
 						if (i < 16) {
@@ -993,6 +1033,7 @@ void init() {
 
 	//point = findLight<DirectionalLight>(list, std::string("Point"));
 	point = findLight<PointLight>(list, std::string("Point"));
+	sun = point->getParent();
 	point->setIntensity(2.0f);
 	spot1 = findLight<SpotLight>(list, std::string("Spot"));;
 	spot2 = findLight<SpotLight>(list, std::string("Spot.001"));;
@@ -1066,6 +1107,7 @@ int main(int argc, char* argv[])
 	init();
 
 	eng.startTimer(rotateCamera, 10);
+	eng.startTimer(rotateLigth, 10);
 
 	while (!EXIT) {
 		eng.update();
