@@ -45,9 +45,6 @@ bool ENG_API Eng::List::render(glm::mat4 cameraMatrix, void* ptr) {
 
             if (auto mesh = dynamic_cast<Mesh*>(*it)) {
                 auto material = mesh->getMaterial();
-                //layer = (material && material->getAlpha() < 1.0f)
-                 //   ? RenderLayer::Transparent
-                  //  : RenderLayer::Opaque;
                 // Handle transparency for Transparent objects
 
                 if (material->getAmbient()[3] < 1.0f) {
