@@ -32,8 +32,10 @@ public://
 
     void setColor(glm::vec3 color);
 
+    static void test();
+
     static int getNextLightNumber();
-    static int test();
+    
 
 private:
     static int nextNumber;  

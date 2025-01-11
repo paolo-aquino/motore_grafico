@@ -55,7 +55,7 @@ bool ENG_API Eng::List::render(glm::mat4 cameraMatrix, void* ptr) {
                 auto material = mesh->getMaterial();
                 // Handle transparency for Transparent objects
 
-                if ((material->getAmbient()[3] < 1.0f)) {
+                if ((material->getAmbient()[3] < 1.0f) || (material->getDiffuse()[3] < 1.0f) || (material->getSpecular()[3] < 1.0f)) {
                     //std::cout << mesh->getName() << std::endl;
                     //glm::vec4 color = glm::vec4(material->getAmbient());
                     //color[3] = 0.8;

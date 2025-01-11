@@ -99,3 +99,48 @@ bool ENG_API Eng::Light::render(glm::mat4 matrix, void* ptr) {
 
 	return true;
 }
+
+void ENG_API Eng::Light::test() {
+    // Create a Light instance
+    glm::vec4 ambient(0.2f, 0.2f, 0.2f, 1.0f);
+    glm::vec4 diffuse(0.5f, 0.5f, 0.5f, 1.0f);
+    glm::vec4 specular(1.0f, 1.0f, 1.0f, 1.0f);
+    Eng::Light light("TestLight", GL_LIGHT0, ambient, diffuse, specular);
+
+    // Verify initial properties
+    assert(light.getName() == "TestLight");
+    assert(light.getLightNumber() == GL_LIGHT0);
+    assert(light.getConstantAttenuation() == 1.0f);
+    assert(light.getLinearAttenuation() == 0.0f);
+    assert(light.getQuadraticAttenuation() == 0.0f);
+
+    // Test setting and getting position
+    glm::vec3 position(1.0f, 2.0f, 3.0f);
+    light.setPosition(position);
+    assert(light.getPosition() == position);
+
+    // Test setting attenuation factors
+    light.setConstantAttenuation(0.5f);
+    light.setLinearAttenuation(0.3f);
+    light.setQuadraticAttenuation(0.1f);
+    assert(light.getConstantAttenuation() == 0.5f);
+    assert(light.getLinearAttenuation() == 0.3f);
+    assert(light.getQuadraticAttenuation() == 0.1f);
+
+    // Test setting intensity
+    float intensity = 2.0f;
+    light.setIntensity(intensity);
+
+    // Test setting color
+    glm::vec3 color(0.7f, 0.8f, 0.9f);
+    light.setColor(color);
+
+    // Test render method
+    glm::mat4 mockMatrix = glm::mat4(1.0f);
+    void* mockData = nullptr;
+    bool renderSuccess = light.render(mockMatrix, mockData);
+    assert(renderSuccess);
+
+    std::cout << "Light class tests passed!" << std::endl;
+
+}

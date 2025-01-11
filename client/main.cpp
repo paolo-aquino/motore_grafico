@@ -204,8 +204,8 @@ int board[BOARD_SIZE][BOARD_SIZE];
 //
 
 
-// Node matrix for chessboard pieces //0 cell 1 pieces 2 reflection 3 base setup
-static Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE][4] = { nullptr };
+// Node matrix for chessboard pieces //0 cell 1 pieces 2 base setup
+static Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE][3] = { nullptr };
 
 // Models for each piece type
 const std::string PIECE_NAME[] = {
@@ -352,7 +352,7 @@ void acceptMove() {
 					redoStack.pop();
 				}
 			}
-			
+
 		}
 		resetEmission();
 		pickedObject = nullptr;
@@ -386,7 +386,7 @@ void cancel() {
 }
 
 void saveMove(Node* node) {
-	
+
 	Move currentMove{};
 	currentMove.setFrom(pastPosition);
 	currentMove.setTo(nextPosition);
@@ -418,7 +418,7 @@ void undo()
 			board[i][j] = lastMove.board[i][j];
 		}
 	}
-	
+
 	//restore nodematrix
 	Node* objectToMove = nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1];
 	nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1] = lastMove.getEatenPiece();
@@ -622,7 +622,7 @@ void rotateCamera(int value) {
 void rotateLigth(int value) {
 	static bool rotationSense = false;
 	static float angle = 0.0f;
-	
+
 	glm::mat4 currentTransform = sun->getTransform();
 	float rotation = 0.05f;
 
@@ -874,7 +874,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 			if (nodeName == PIECE_NAME[i]) {
 				// Add the node to the appropriate position in the node matrix
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][1] = node;
-				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][3] = node;
+				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][2] = node;
 				std::cout << PIECE_NAME[i] << std::endl;
 
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
@@ -926,32 +926,30 @@ void traverseAndAddToNodeMatrix(List* list) {
 
 				}
 			}
+			if (nodeName == "Window") {
 
-		}
+				Mesh* mesh = dynamic_cast<Mesh*>(node);
+				if (mesh) {
+					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
+					if (material) {
+						//glm::vec3 color = material->getAmbient();
+						//material->setColor(color);
+						//material->setShininess(0.0f);
+						//material->setAmbient(glm::vec4(color, 0.0f));
+						//material->setDiffuse(glm::vec4(color, 0.0f));
+						//material->setShininess(0.0f);
 
-		if (nodeName == "Window") {
-
-			Mesh* mesh = dynamic_cast<Mesh*>(node);
-			if (mesh) {
-				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
-				if (material) {
-					//glm::vec3 color = material->getAmbient();
-					//material->setColor(color);
-					//material->setShininess(0.0f);
-					//material->setAmbient(glm::vec4(color, 0.0f));
-					//material->setDiffuse(glm::vec4(color, 0.0f));
-					//material->setShininess(0.0f);
-
-					glm::vec4 color = glm::vec4(0);
-					//color = glm::vec4(material->getAmbient());
-					color[3] = 1.0f;
-					//material->setAmbient(color);
-					//color = glm::vec4(material->getDiffuse());
-					color[3] = 0.5f;
-					material->setDiffuse(color);
-					//color = glm::vec4(material->getSpecular());
-					color[3] = 1.0f;
-					//material->setSpecular(color);
+						glm::vec4 color = glm::vec4(0);
+						//color = glm::vec4(material->getAmbient());
+						color[3] = 1.0f;
+						//material->setAmbient(color);
+						//color = glm::vec4(material->getDiffuse());
+						color[3] = 0.5f;
+						material->setDiffuse(color);
+						//color = glm::vec4(material->getSpecular());
+						color[3] = 1.0f;
+						//material->setSpecular(color);
+					}
 				}
 			}
 		}
@@ -988,7 +986,16 @@ T* findLight(Eng::List* node, std::string name) {
 }
 
 void resetGame()
-{
+{	
+	
+	while (!redoStack.empty()) {
+		redoStack.pop();
+	}
+	
+	while (!undoStack.empty()) {
+		undoStack.pop();
+	}
+
 	resetEmission();
 
 	pickedObject = nullptr;
@@ -1087,6 +1094,18 @@ void runTests() {
 	Texture::test();
 	std::cout << "Texture tests passed!" << std::endl;
 
+	//Light::test();
+	std::cout << "Ligth tests passed!" << std::endl;
+
+	//DirectionalLight::test();
+	std::cout << "DirectionalLight tests passed!" << std::endl;
+
+	//PointLight::test();
+	std::cout << "PointLight tests passed!" << std::endl;
+
+	//SpotLight::test();
+	std::cout << "SpotLight tests passed!" << std::endl;
+
 	std::cout << "All tests completed successfully!" << std::endl;
 }
 
@@ -1119,7 +1138,7 @@ int main(int argc, char* argv[])
 		eng.update();
 		j = 0;
 		if (hideHUD) {
-			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - i*(++j)), 6);
+			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - i * (++j)), 6);
 			eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
 			eng.writeOnScreen("[2]: White view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
 			eng.writeOnScreen("[3]: Black view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
@@ -1139,8 +1158,8 @@ int main(int argc, char* argv[])
 			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
 		}
 		else {
-			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - i* (++j)), 6);
-			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i* (++j)), 6);
+			eng.writeOnScreen("Press [H] to show commands", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - i * (++j)), 6);
+			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - i * (++j)), 6);
 		}
 
 		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(width - 80.0f, height - 15.0f), 6);

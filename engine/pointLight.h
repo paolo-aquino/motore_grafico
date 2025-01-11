@@ -16,6 +16,8 @@ public://
     ~PointLight() {};
     virtual bool render(glm::mat4 transform, void* data) override;
     virtual void setCutoff(float cutoff);
+    
+    static void test();
 
 private:
 

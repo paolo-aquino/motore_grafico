@@ -20,4 +20,6 @@ public: //
     bool render(glm::mat4 transform, void* data) override;
 
     void setTransform(glm::mat4 transform) override;
+
+    static void test();
 };

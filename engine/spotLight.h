@@ -21,6 +21,8 @@ public://
 
     bool render(glm::mat4 transform, void* data) override;
 
+    static void test();
+
 private:
 
     glm::vec3 m_direction;

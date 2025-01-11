@@ -24,3 +24,25 @@ bool ENG_API Eng::PointLight::render(glm::mat4 matrix, void* ptr) {
 void ENG_API Eng::PointLight::PointLight::setCutoff(float cutoff) {
 	m_cutOff = cutoff;
 }
+
+void ENG_API Eng::PointLight::test() {
+    // Create a PointLight instance
+    glm::vec4 ambient(0.2f, 0.2f, 0.2f, 1.0f);
+    glm::vec4 diffuse(0.5f, 0.5f, 0.5f, 1.0f);
+    glm::vec4 specular(1.0f, 1.0f, 1.0f, 1.0f);
+    float initialCutOff = 45.0f;
+    Eng::PointLight pointLight("TestPointLight", GL_LIGHT0, ambient, diffuse, specular, initialCutOff);
+
+    // Verify initial properties
+    assert(pointLight.getName() == "TestPointLight");
+    assert(pointLight.getLightNumber() == GL_LIGHT0);
+
+    // Test render method
+    glm::mat4 mockMatrix = glm::mat4(1.0f);
+    void* mockData = nullptr;
+    bool renderSuccess = pointLight.render(mockMatrix, mockData);
+    assert(renderSuccess);
+
+    std::cout << "PointLight class tests passed!" << std::endl;
+	
+}
