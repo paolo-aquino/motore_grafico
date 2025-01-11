@@ -16,6 +16,7 @@
 #include "main.h"
 #include "engine.h"
 #include "position.h"
+#include "move.h"
 #include <regex>
 #include <random>
 
@@ -23,6 +24,7 @@
 #include <iostream>
 #include <fstream>
 #include <glm/gtx/string_cast.hpp>
+#include <stack>
 
 // Constants:
 #define PLAYGROUND_SIZE 6
@@ -34,11 +36,11 @@ using namespace Eng;
 #pragma region Declaring Function
 Base& eng = Base::getInstance();
 
-	// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
+// Method to parse the cell name (e.g., "Cell_A_1") and return a Position object
 Position parseCellName(const std::string& cellName);
 
 // Method to determine if a node is on the chessboard based on its ID
-Position isNodeOnChessboard(int id, int n=1);
+Position isNodeOnChessboard(int id, int n = 1);
 
 // set the board to starting state
 void setBoard();
@@ -79,14 +81,22 @@ void acceptMove();
 // Method to cancel chess piece movement
 void cancel();
 //
-void togglePieces(Node* n=nullptr);
+void saveState();
+
+void restoreState(Move move);
+
+void undo();
+
+void redo();
+
+void togglePieces(Node* n = nullptr);
 
 void togglePointLight();
 void toggleSpotLight();
 
 void setLightColor(const glm::vec3& color);
 
-void terminateApp();
+
 
 template <typename T>
 T* findLight(Eng::List* node, std::string name);
@@ -112,7 +122,7 @@ bool EXIT = false;
 bool hideHUD = false;
 
 //".." + getSeparator() +
-std::string pathName =  "scene" + getSeparator() + "scene.ovo";
+std::string pathName = "scene" + getSeparator() + "scene.ovo";
 
 // Initial window 
 std::string title = "Chess";
@@ -143,17 +153,20 @@ Camera c4{ "camera4" };
 
 bool isPointOn = true;
 bool isSpotOn = false;
+//DirectionalLight* point = nullptr;
 PointLight* point = nullptr;
 SpotLight* spot1 = nullptr;
 SpotLight* spot2 = nullptr;
 SpotLight* spot3 = nullptr;
 
-Position pastPosition{-1,-1};
-Position currentPosition{-1,-1};
-Position nextPosition{-1,-1};
+Position pastPosition{ -1,-1 };
+Position currentPosition{ -1,-1 };
+Position nextPosition{ -1,-1 };
 bool isMoving = false;
 Node* toggledPiece = nullptr;
 
+std::stack<Move> undoStack;
+std::stack<Move> redoStack;
 
 
 #pragma region Chess
@@ -330,6 +343,7 @@ void acceptMove() {
 
 				isMoving = false;
 			}
+			saveState();
 		}
 		resetEmission();
 		pickedObject = nullptr;
@@ -351,12 +365,84 @@ void cancel() {
 
 		togglePieces();
 
-		currentPosition.x= pastPosition.x;
-		currentPosition.y= pastPosition.y;
+		currentPosition.x = pastPosition.x;
+		currentPosition.y = pastPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
 		blinking = false;
 		isMoving = false;
 	}
+}
+
+void saveState() {
+	redoStack.empty();
+	Move currentMove{};
+	for (int i = 0; i < BOARD_SIZE; ++i) {
+		for (int j = 0; j < BOARD_SIZE; ++j) {
+			currentMove.setNode(i, j, nodeMatrix[i][j][1]);
+		}
+	}
+	undoStack.push(currentMove);
+}
+
+void restoreState(Move move) {
+	for (int i = 0; i < BOARD_SIZE; ++i) {
+		for (int j = 0; j < BOARD_SIZE; ++j) {
+			Node* node = move.getNode(i, j);
+			if (nodeMatrix[i][j][1] != nullptr) {
+				eng.removeNodeByID(node->getId());
+			}
+			if (node != nullptr) {
+				eng.addNode(toggledPiece);
+			}
+			nodeMatrix[i][j][1] = node;
+		}
+	}
+}
+
+void undo()
+{
+
+	if (undoStack.empty()) {
+		return;
+	}
+
+	// Save the current state before modifying it
+	Move currentMove;
+	for (int i = 0; i < BOARD_SIZE; ++i) {
+		for (int j = 0; j < BOARD_SIZE; ++j) {
+			currentMove.setNode(i, j, nodeMatrix[i][j][1]);
+		}
+	}
+	redoStack.push(currentMove);
+
+	// Restore the last state from the undo stack
+	Move lastMove = undoStack.top();
+	undoStack.pop();
+
+	restoreState(lastMove);
+
+}
+
+void redo()
+{
+	if (redoStack.empty()) {
+		return;
+	}
+
+	// Get the last move from the redo stack
+	Move nextMove = redoStack.top();
+	redoStack.pop();
+
+	// Push the current state to the undoStack
+	Move currentMove;
+	for (int i = 0; i < BOARD_SIZE; ++i) {
+		for (int j = 0; j < BOARD_SIZE; ++j) {
+			currentMove.setNode(i, j, nodeMatrix[i][j][1]);
+		}
+	}
+	undoStack.push(currentMove);
+
+	restoreState(nextMove);
 }
 
 void togglePieces(Node* n) {
@@ -443,7 +529,7 @@ void makeObjectBlink(Node* obj) {
 			if (blinkStep < 0.0f)
 				blink = true;
 		}
-		if(obj !=nullptr) ((Mesh*)obj)->getMaterial()->setEmission(glm::vec4(blinkStep, blinkStep, blinkStep, 1.0f));
+		if (obj != nullptr) ((Mesh*)obj)->getMaterial()->setEmission(glm::vec4(blinkStep, blinkStep, blinkStep, 1.0f));
 	}
 	catch (...) {
 		std::cout << "makeObjectBlink" << std::endl;
@@ -514,99 +600,107 @@ void specialCallback(int key, int x, int y) {
 
 void keyboardCallback(unsigned char key, int x, int y) {
 	switch (key) {
-		case '1':
-			toggledBlackView = false;
-			eng.setActiveCamera(&c1);
-			break;
-		case '2':
-			toggledBlackView = false;
-			eng.setActiveCamera(&c2);
-			break;
-		case '3':
-			toggledBlackView = true;
-			eng.setActiveCamera(&c3);
-			break;
-		case '4':
-			toggledBlackView = false;
-			eng.setActiveCamera(&c4);
-			break;
-		case 'w':
-		case 'W':
-			if (toggledBlackView) {
-				moveDown();
-			}
-			else {
-				moveUp();
-			}
-			break;
-		case 's':
-		case 'S':
-			if (toggledBlackView) {
-				moveUp();
-			}
-			else {
-				moveDown();
-			}
-			break;
-		case 'a':
-		case 'A':
-			if (toggledBlackView) {
-				moveRight();
-			}
-			else {
-				moveLeft();
-			}
-			break;
-		case 'd':
-		case 'D':
-			if (toggledBlackView) {
-				moveLeft();
-			}
-			else {
-				moveRight();
-			}
-			break;
-		case 'o':
-		case 'O':
-			togglePointLight();
-			break;
-		case 'f':
-		case 'F':
-			toggleSpotLight();//togglePointLight
-			break;
-		case 'r':
-		case 'R':
-			setLightColor(glm::vec3(1.0f, 0.0f, 0.0f));
-			break;
-		case 'g':
-		case 'G':
-			setLightColor(glm::vec3(0.0f, 1.0f, 0.0f));
-			break;
-		case 'b':
-		case 'B':
-			setLightColor(glm::vec3(0.0f, 0.0f, 1.0f));
-			break;
-		case 'v':
-		case 'V':
-			setLightColor(glm::vec3(0.8f, 0.8f, 0.8f));
-			break;
-		case ' ': // Spacebar key
-			acceptMove();
-			break;
-		case 27: // ESC key ASCII code
-			EXIT = true;
-			break;
-		case 8: // ASCII code for Backspace
-			cancel();
-			break;
-		case 'h':
-		case 'H':
-			hideHUD=!hideHUD;
-			break;
-		case 'n':
-		case 'N':
-			resetGame();
-			break;
+	case '1':
+		toggledBlackView = false;
+		eng.setActiveCamera(&c1);
+		break;
+	case '2':
+		toggledBlackView = false;
+		eng.setActiveCamera(&c2);
+		break;
+	case '3':
+		toggledBlackView = true;
+		eng.setActiveCamera(&c3);
+		break;
+	case '4':
+		toggledBlackView = false;
+		eng.setActiveCamera(&c4);
+		break;
+	case 'w':
+	case 'W':
+		if (toggledBlackView) {
+			moveDown();
+		}
+		else {
+			moveUp();
+		}
+		break;
+	case 's':
+	case 'S':
+		if (toggledBlackView) {
+			moveUp();
+		}
+		else {
+			moveDown();
+		}
+		break;
+	case 'a':
+	case 'A':
+		if (toggledBlackView) {
+			moveRight();
+		}
+		else {
+			moveLeft();
+		}
+		break;
+	case 'd':
+	case 'D':
+		if (toggledBlackView) {
+			moveLeft();
+		}
+		else {
+			moveRight();
+		}
+		break;
+	case 'o':
+	case 'O':
+		togglePointLight();
+		break;
+	case 'f':
+	case 'F':
+		toggleSpotLight();//togglePointLight
+		break;
+	case 'r':
+	case 'R':
+		setLightColor(glm::vec3(1.0f, 0.0f, 0.0f));
+		break;
+	case 'g':
+	case 'G':
+		setLightColor(glm::vec3(0.0f, 1.0f, 0.0f));
+		break;
+	case 'b':
+	case 'B':
+		setLightColor(glm::vec3(0.0f, 0.0f, 1.0f));
+		break;
+	case 'v':
+	case 'V':
+		setLightColor(glm::vec3(0.8f, 0.8f, 0.8f));
+		break;
+	case ' ': // Spacebar key
+		acceptMove();
+		break;
+	case 27: // ESC key ASCII code
+		EXIT = true;
+		break;
+	case 8: // ASCII code for Backspace
+		cancel();
+		break;
+	case 'h':
+	case 'H':
+		hideHUD = !hideHUD;
+		break;
+	case 'n':
+	case 'N':
+		resetGame();
+		break;
+	case 'z':
+	case 'Z':
+		undo();
+		break;
+	case 'y':
+	case 'Y':
+		redo();
+		break;
 	}
 	eng.postWindowRedisplay();
 }
@@ -650,7 +744,7 @@ void getPickedObject(Node* n, bool mousePressed) {
 	try {
 		if (n != nullptr && mousePressed) {
 			Position p = isNodeOnChessboard(n->getId());
-			std::cout<< n->getName() <<std::endl;
+			std::cout << n->getName() << std::endl;
 			if ((p.x != -1) && (p.y != -1)) {
 
 				if (isMoving) {
@@ -718,7 +812,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][1] = node;
 				nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][3] = node;
 				std::cout << PIECE_NAME[i] << std::endl;
-				
+
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
 				if (mesh) {
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
@@ -745,12 +839,12 @@ void traverseAndAddToNodeMatrix(List* list) {
 
 					reflection->setParent(node);
 					reflection->setScale(node->getScale());
-					
+
 					// Get the parent's transform matrix
 					glm::mat4 parentTransform = node->getTransform();
 					// Create a rotation matrix for 180 degrees around the x-axis
 					glm::mat4 rotationX180 = glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-					// Combine the parent's transform with the rotation 
+					// Combine the parent's transform with the rotation
 					// * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))
 					glm::mat4 newTransform = rotationX180 * parentTransform;
 
@@ -767,7 +861,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 		Position t = parseCellName(nodeName);
 		if ((t.x != -1) && (t.y != -1)) {
 			nodeMatrix[t.x][t.y][0] = node;
-			
+
 			Mesh* mesh = dynamic_cast<Mesh*>(node);
 			if (mesh) {
 				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
@@ -779,7 +873,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 					material->setDiffuse(glm::vec4(color, 0.0f));
 				}
 			}
-			
+
 		}
 		i++;
 		node = list->getObject(i);
@@ -793,6 +887,7 @@ void loadCameras() {
 	c1.setUserTransform(0.0f, 0.0f, -1.0f, -90.0f, 0, -90.0f);
 	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
+	//c4.setUserTransform(-1.5, 2, 0, 0, -90.0f, 0);
 	c4.setUserTransform(0, 0, 15.0f, 0.0f, 0.0f, -30.0f);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
@@ -819,7 +914,7 @@ void resetGame()
 	pickedObject = nullptr;
 	blinking = false;
 
-	
+
 	pastPosition.x = -1; pastPosition.y = -1;
 	currentPosition.x = -1; currentPosition.y = -1;
 	nextPosition.x = -1; nextPosition.y = -1;
@@ -827,25 +922,25 @@ void resetGame()
 	toggledPiece = nullptr;
 
 	setBoard();
-	
+
 	for (int i = 0; i < BOARD_SIZE; i++) {
 		for (int j = 0; j < BOARD_SIZE; j++) {
 			//reset cell
 			if (nodeMatrix[i][j][1] != nullptr) {
 				nodeMatrix[i][j][0]->removeChild(nodeMatrix[i][j][1]);
 			}
-			
+
 			if (nodeMatrix[i][j][2] != nullptr) {
 				nodeMatrix[i][j][0]->addChild(nodeMatrix[i][j][2]);
 			}
-			
+
 			if (nodeMatrix[i][j][2] != nullptr) {
 				nodeMatrix[i][j][2]->setParent(nodeMatrix[i][j][0]);
 			}
 			nodeMatrix[i][j][1] = nodeMatrix[i][j][2];
 		}
 	}
-	
+
 }
 
 
@@ -860,6 +955,7 @@ void init() {
 
 	List* list = eng.getList();
 
+	//point = findLight<DirectionalLight>(list, std::string("Point"));
 	point = findLight<PointLight>(list, std::string("Point"));
 	point->setIntensity(2.0f);
 	spot1 = findLight<SpotLight>(list, std::string("Spot"));;
@@ -875,12 +971,12 @@ void init() {
 		std::cout << std::endl;
 	}
 
-	
+
 	eng.setKeyboardCallback(keyboardCallback);
 	eng.setWindowResizeHandler(handleWindowResize);
 	eng.setSpecialCallback(specialCallback);
 	eng.setObjectPickedCallback(getPickedObject);
-	
+
 	eng.setBackgroundColor(0.01f, 0.01f, 0.3f, 1.0f);
 	eng.start();
 	eng.startTimer(updateFPS, 1000);
@@ -934,10 +1030,10 @@ int main(int argc, char* argv[])
 	init();
 
 	eng.startTimer(rotateCamera, 10);
-	
+
 	while (!EXIT) {
 		eng.update();
-		
+
 		if (hideHUD) {
 			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
 			eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
@@ -960,7 +1056,7 @@ int main(int argc, char* argv[])
 			eng.writeOnScreen("[Esc]: close app", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
 		}
 
-		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(width-80.0f, height - 15.0f), 6);
+		eng.writeOnScreen("FPS: " + std::to_string(fps), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(width - 80.0f, height - 15.0f), 6);
 
 		eng.refreshAndSwapBuffers();
 		fc++;

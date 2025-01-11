@@ -1,19 +1,28 @@
 #pragma once
-/*
-#include "engine.h"
 
-class move
+#include "engine.h"
+#include <iostream>
+using namespace Eng;
+
+class Move
 {
 public:
+    // Static constant for board size
+    static const int BOARD_SIZE = 8;
 
-	std::shared_ptr<Eng::Node> eatenPieceNode;
-	std::shared_ptr<Eng::Node> movedPieceNode;
+    // Constructor
+    Move();
 
-	glm::mat4 pastPositionMatrix = glm::mat4(1.0f);
-	glm::mat4 nextPositionMatrix = glm::mat4(1.0f);
-	Position pastPosition;
-	Position nextPosition;
+    // Copy the state of another matrix into this one
+    void copyNodeMatrix(Node* sourceMatrix[BOARD_SIZE][BOARD_SIZE]);
 
+    // Get a specific node
+    Node* getNode(int row, int col) const;
+
+    // Set a specific node
+    void setNode(int row, int col, Node* node);
+
+
+private:
+    Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE]; // BOARD_SIZE x BOARD_SIZE matrix
 };
-
-*/
