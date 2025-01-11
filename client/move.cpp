@@ -1,41 +1,50 @@
 #include "move.h"
 
 // Constructor
-Move::Move() {
-    // Initialize the matrix with nullptr
+Move::Move() : from(Position(-1, -1)), to(Position(-1, -1)), eatenPiece(nullptr) {
+    // Initialize the board with zeros
     for (int i = 0; i < BOARD_SIZE; ++i) {
         for (int j = 0; j < BOARD_SIZE; ++j) {
-            nodeMatrix[i][j] = nullptr;
+            board[i][j] = 0;
         }
     }
 }
 
-// Copy the state of another matrix into this one
-void Move::copyNodeMatrix(Node* sourceMatrix[BOARD_SIZE][BOARD_SIZE]) {
+// Set the starting position
+void Move::setFrom(Position position) {
+    from = position;
+}
+
+// Get the starting position
+Position Move::getFrom() {
+    return from;
+}
+
+// Set the target position
+void Move::setTo(Position position) {
+    to = position;
+}
+
+// Get the target position
+Position Move::getTo() {
+    return to;
+}
+
+// Set the eaten piece
+void Move::setEatenPiece(Node* node) {
+    eatenPiece = node;
+}
+
+// Get the eaten piece
+Node* Move::getEatenPiece() {
+    return eatenPiece;
+}
+
+// Save the numbers of a given matrix into the board
+void Move::saveBoard(const int inputBoard[BOARD_SIZE][BOARD_SIZE]) {
     for (int i = 0; i < BOARD_SIZE; ++i) {
         for (int j = 0; j < BOARD_SIZE; ++j) {
-            if (sourceMatrix[i][j]) {
-                // Deep copy if Node has a copy constructor
-                nodeMatrix[i][j] = new Node(*sourceMatrix[i][j]);
-            }
-            else {
-                nodeMatrix[i][j] = nullptr;
-            }
+            board[i][j] = inputBoard[i][j];
         }
-    }
-}
-
-// Get a specific node
-Node* Move::getNode(int row, int col) const {
-    if (row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE) {
-        return nodeMatrix[row][col];
-    }
-    return nullptr;
-}
-
-// Set a specific node
-void Move::setNode(int row, int col, Node* node) {
-    if (row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE) {
-        nodeMatrix[row][col] = node;
     }
 }

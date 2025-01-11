@@ -1,28 +1,32 @@
 #pragma once
 
 #include "engine.h"
+#include "position.h"
 #include <iostream>
 using namespace Eng;
 
 class Move
 {
 public:
-    // Static constant for board size
     static const int BOARD_SIZE = 8;
 
     // Constructor
     Move();
 
-    // Copy the state of another matrix into this one
-    void copyNodeMatrix(Node* sourceMatrix[BOARD_SIZE][BOARD_SIZE]);
+    void setFrom(Position position);
+    Position getFrom();
+    void setTo(Position position);
+    Position getTo();
 
-    // Get a specific node
-    Node* getNode(int row, int col) const;
+    void setEatenPiece(Node* node);
+    Node* getEatenPiece();
 
-    // Set a specific node
-    void setNode(int row, int col, Node* node);
+    void saveBoard(const int inputBoard[BOARD_SIZE][BOARD_SIZE]);
 
+    int board[BOARD_SIZE][BOARD_SIZE];
 
 private:
-    Node* nodeMatrix[BOARD_SIZE][BOARD_SIZE]; // BOARD_SIZE x BOARD_SIZE matrix
+    Position from;
+    Position to;
+    Node* eatenPiece;
 };

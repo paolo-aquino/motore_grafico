@@ -81,9 +81,8 @@ void acceptMove();
 // Method to cancel chess piece movement
 void cancel();
 //
-void saveState();
+void saveMove(Node* node);
 
-void restoreState(Move move);
 
 void undo();
 
@@ -329,6 +328,9 @@ void acceptMove() {
 			if (pastPosition.x >= 0 && pastPosition.y >= 0 &&
 				nextPosition.x >= 0 && nextPosition.y >= 0) {
 
+				nextPosition.x = currentPosition.x;
+				nextPosition.y = currentPosition.y;
+
 				int t_int = board[pastPosition.x][pastPosition.y];
 				board[pastPosition.x][pastPosition.y] = EMPTY;
 				board[nextPosition.x][nextPosition.y] = t_int;
@@ -342,8 +344,12 @@ void acceptMove() {
 				}
 
 				isMoving = false;
+				saveMove(objectToRemove);
+				while (!redoStack.empty()) {
+					redoStack.pop();
+				}
 			}
-			saveState();
+			
 		}
 		resetEmission();
 		pickedObject = nullptr;
@@ -364,7 +370,10 @@ void cancel() {
 
 
 		togglePieces();
-
+		//
+		resetEmission();
+		pickedObject = nullptr;
+		//
 		currentPosition.x = pastPosition.x;
 		currentPosition.y = pastPosition.y;
 		nextPosition.x = -1; nextPosition.y = -1;
@@ -373,54 +382,61 @@ void cancel() {
 	}
 }
 
-void saveState() {
-	redoStack.empty();
+void saveMove(Node* node) {
+	
 	Move currentMove{};
-	for (int i = 0; i < BOARD_SIZE; ++i) {
-		for (int j = 0; j < BOARD_SIZE; ++j) {
-			currentMove.setNode(i, j, nodeMatrix[i][j][1]);
-		}
-	}
+	currentMove.setFrom(pastPosition);
+	currentMove.setTo(nextPosition);
+	currentMove.setEatenPiece(node);
+	currentMove.saveBoard(board);
 	undoStack.push(currentMove);
-}
-
-void restoreState(Move move) {
-	for (int i = 0; i < BOARD_SIZE; ++i) {
-		for (int j = 0; j < BOARD_SIZE; ++j) {
-			Node* node = move.getNode(i, j);
-			if (nodeMatrix[i][j][1] != nullptr) {
-				eng.removeNodeByID(node->getId());
-			}
-			if (node != nullptr) {
-				eng.addNode(toggledPiece);
-			}
-			nodeMatrix[i][j][1] = node;
-		}
-	}
 }
 
 void undo()
 {
-
 	if (undoStack.empty()) {
 		return;
 	}
-
-	// Save the current state before modifying it
-	Move currentMove;
-	for (int i = 0; i < BOARD_SIZE; ++i) {
-		for (int j = 0; j < BOARD_SIZE; ++j) {
-			currentMove.setNode(i, j, nodeMatrix[i][j][1]);
-		}
-	}
-	redoStack.push(currentMove);
-
 	// Restore the last state from the undo stack
 	Move lastMove = undoStack.top();
 	undoStack.pop();
 
-	restoreState(lastMove);
+	// save status in redo
+	Move currentMove{};
+	currentMove.setFrom(lastMove.getTo());
+	currentMove.setTo(lastMove.getFrom());
+	currentMove.setEatenPiece(lastMove.getEatenPiece());
+	currentMove.saveBoard(board);
+	redoStack.push(currentMove);
 
+	//restore board
+	for (int i = 0; i < BOARD_SIZE; ++i) {
+		for (int j = 0; j < BOARD_SIZE; ++j) {
+			board[i][j] = lastMove.board[i][j];
+		}
+	}
+	
+	//restore nodematrix
+	Node* objectToMove = nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1];
+	nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1] = lastMove.getEatenPiece();
+	nodeMatrix[lastMove.getFrom().x][lastMove.getFrom().y][1] = objectToMove;
+
+	//position the moved piece on the board
+	objectToMove->getParent()->removeChild(objectToMove);
+	objectToMove->setParent(nodeMatrix[lastMove.getFrom().x][lastMove.getFrom().y][0]);
+
+	if (lastMove.getEatenPiece() != nullptr) {
+		lastMove.getEatenPiece()->setParent(nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][0]);
+		eng.addNode(lastMove.getEatenPiece());
+	}
+	//
+	isMoving = false;
+	resetEmission();
+	pickedObject = nullptr;
+	toggledPiece = nullptr;
+	currentPosition.x = pastPosition.x; currentPosition.y = pastPosition.y;
+	nextPosition.x = -1; nextPosition.y = -1;
+	blinking = false;
 }
 
 void redo()
@@ -428,21 +444,41 @@ void redo()
 	if (redoStack.empty()) {
 		return;
 	}
-
-	// Get the last move from the redo stack
-	Move nextMove = redoStack.top();
+	// Restore the last state from the undo stack
+	Move lastMove = redoStack.top();
 	redoStack.pop();
 
-	// Push the current state to the undoStack
-	Move currentMove;
+	//restore board
 	for (int i = 0; i < BOARD_SIZE; ++i) {
 		for (int j = 0; j < BOARD_SIZE; ++j) {
-			currentMove.setNode(i, j, nodeMatrix[i][j][1]);
+			board[i][j] = lastMove.board[i][j];
 		}
 	}
-	undoStack.push(currentMove);
 
-	restoreState(nextMove);
+	//restore nodematrix
+	Node* objectToMove = nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1];
+	nodeMatrix[lastMove.getTo().x][lastMove.getTo().y][1] = nullptr;
+	nodeMatrix[lastMove.getFrom().x][lastMove.getFrom().y][1] = objectToMove;
+
+	objectToMove->setParent(nodeMatrix[lastMove.getFrom().x][lastMove.getFrom().y][0]);
+	if (lastMove.getEatenPiece() != nullptr) {
+		eng.removeNodeByID(lastMove.getEatenPiece()->getId());
+	}
+
+	Move currentMove{};
+	currentMove.setFrom(lastMove.getTo());
+	currentMove.setTo(lastMove.getFrom());
+	currentMove.setEatenPiece(lastMove.getEatenPiece());
+	undoStack.push(currentMove);
+	//
+	isMoving = false;
+	resetEmission();
+	pickedObject = nullptr;
+	toggledPiece = nullptr;
+	pastPosition.x = -1; pastPosition.y = -1;
+	currentPosition.x = -1; currentPosition.y = -1;
+	nextPosition.x = -1; nextPosition.y = -1;
+	blinking = false;
 }
 
 void togglePieces(Node* n) {
@@ -565,7 +601,7 @@ void rotateCamera(int value) {
 	static bool rotationSense = false;
 	static float angle = 0.0f;
 	glm::mat4 currentTransform = c4.getTransform();
-	float rotation = (rotationSense) ? -0.015f : 0.015f;
+	float rotation = (rotationSense) ? -0.01f : 0.01f;
 
 	currentTransform = glm::rotate_slow(currentTransform, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
 	c4.setTransform(currentTransform);
@@ -818,7 +854,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 					if (material) {
 
-
+						/*
 						if (i < 16) {
 							//White-> red
 							material->setColor(glm::vec3(0.1f, 0.001f, 0.001f));
@@ -829,6 +865,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 							glm::vec3 blue = glm::vec3(0.003f, 0.003f, 0.3f);
 							material->setColor(blue);
 						}
+						*/
 					}
 
 					//create reflection
