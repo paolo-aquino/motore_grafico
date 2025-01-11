@@ -143,7 +143,7 @@ Camera c4{ "camera4" };
 
 bool isPointOn = true;
 bool isSpotOn = false;
-DirectionalLight* point = nullptr;
+PointLight* point = nullptr;
 SpotLight* spot1 = nullptr;
 SpotLight* spot2 = nullptr;
 SpotLight* spot3 = nullptr;
@@ -793,7 +793,7 @@ void loadCameras() {
 	c1.setUserTransform(0.0f, 0.0f, -1.0f, -90.0f, 0, -90.0f);
 	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
-	c4.setUserTransform(-1.5, 2, 0, 0, -90.0f, 0);
+	c4.setUserTransform(0, 0, 15.0f, 0.0f, 0.0f, -30.0f);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
 
@@ -860,7 +860,7 @@ void init() {
 
 	List* list = eng.getList();
 
-	point = findLight<DirectionalLight>(list, std::string("Point"));
+	point = findLight<PointLight>(list, std::string("Point"));
 	point->setIntensity(2.0f);
 	spot1 = findLight<SpotLight>(list, std::string("Spot"));;
 	spot2 = findLight<SpotLight>(list, std::string("Spot.001"));;
@@ -937,6 +937,7 @@ int main(int argc, char* argv[])
 	
 	while (!EXIT) {
 		eng.update();
+		
 		if (hideHUD) {
 			eng.writeOnScreen("Commands: [H] to hide", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(10.0f, height - 15.0f), 6);
 			eng.writeOnScreen("[1]: Top view", glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(20.0f, height - 30.0f), 6);
