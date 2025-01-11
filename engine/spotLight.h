@@ -1,3 +1,11 @@
+/**
+ * @file		SpotLight.h
+ * @brief		Declaration of the SpotLight class for managing spotlight properties, including direction and rendering.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 
 #pragma once
 

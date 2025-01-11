@@ -1,3 +1,10 @@
+/**
+ * @file		Material.h
+ * @brief		Declaration of the Material class for defining material properties in the graphics engine.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
 
 
 #pragma once

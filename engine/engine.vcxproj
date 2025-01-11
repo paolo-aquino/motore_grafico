@@ -99,7 +99,6 @@
     <ClInclude Include="ovObject.h" />
     <ClInclude Include="ovoReader.h" />
     <ClInclude Include="pointLight.h" />
-    <ClInclude Include="shadow.h" />
     <ClInclude Include="spotLight.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vertex.h" />
@@ -116,7 +115,6 @@
     <ClCompile Include="object.cpp" />
     <ClCompile Include="ovoReader.cpp" />
     <ClCompile Include="pointLight.cpp" />
-    <ClCompile Include="shadow.cpp" />
     <ClCompile Include="spotLight.cpp" />
     <ClCompile Include="texture.cpp" />
     <ClCompile Include="vertex.cpp" />

@@ -1,3 +1,10 @@
+/**
+ * @file		DirectionalLight.h
+ * @brief		Declaration of the DirectionalLight class for managing directional light properties and transformations.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
 
 
 #pragma once

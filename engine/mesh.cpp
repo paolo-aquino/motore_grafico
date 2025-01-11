@@ -1,3 +1,12 @@
+/**
+ * @file		Mesh.cpp
+ * @brief		Implementation of the Mesh class for managing 3D mesh data, vertices, materials, and rendering in the graphics engine.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
+
 #include "engine.h"
 //
 

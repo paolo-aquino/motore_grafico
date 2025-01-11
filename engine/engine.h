@@ -87,7 +87,6 @@ namespace Eng {
     #include "mesh.h"
     #include "camera.h"
     #include "light.h"
-    #include "shadow.h"
     #include "pointLight.h"
     #include "spotLight.h"
     #include "directionalLight.h"

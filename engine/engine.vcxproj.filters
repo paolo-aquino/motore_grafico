@@ -57,9 +57,6 @@
     <ClInclude Include="pointLight.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="shadow.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="spotLight.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -102,9 +99,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="pointLight.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="shadow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="spotLight.cpp">

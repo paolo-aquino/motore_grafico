@@ -1,3 +1,11 @@
+/**
+ * @file		OvoReader.h
+ * @brief		Declaration of the OvoReader class for reading and loading Ovo files into engine nodes.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 
 #pragma once
 

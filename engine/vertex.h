@@ -1,3 +1,10 @@
+/**
+ * @file		Vertex.h
+ * @brief		Declaration of the Vertex class for representing 3D vertex data, including position, normal, and texture coordinates.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
 
 #pragma once
 

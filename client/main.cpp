@@ -556,7 +556,7 @@ void setBoard() {
 
 void makeObjectBlink(Node* obj) {
 	try {
-		step = 0.01f;
+		step = 0.05f;
 
 		if (blink) {
 			blinkStep += step;
@@ -881,20 +881,6 @@ void traverseAndAddToNodeMatrix(List* list) {
 				if (mesh) {
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
 					if (material) {
-						//SET TRANSPARENCE
-						/*
-						glm::vec4 color = glm::uvec4(0);
-						color = glm::vec4(material->getAmbient());
-						color[3] = 1;
-						material->setAmbient(color);
-						color = glm::vec4(material->getDiffuse());
-						color[3] = 1;
-						material->setDiffuse(color);
-						color = glm::vec4(material->getSpecular());
-						color[3] = 1;
-						material->setSpecular(color);
-						*/
-
 						/*
 						if (i < 16) {
 							//White-> red
@@ -908,30 +894,6 @@ void traverseAndAddToNodeMatrix(List* list) {
 						}
 						*/
 					}
-
-					//create reflection
-					/*
-					Material material = *mesh->getMaterial();
-					Mesh* reflection{ "ReflectionOf" + mesh->getName() , *mesh->getMaterial()};
-
-
-					reflection->setParent(node);
-					reflection->setScale(node->getScale());
-
-					// Get the parent's transform matrix
-					glm::mat4 parentTransform = node->getTransform();
-					// Create a rotation matrix for 180 degrees around the x-axis
-					glm::mat4 rotationX180 = glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-					// Combine the parent's transform with the rotation
-					// * glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 1.0f, 0.0f))
-					glm::mat4 newTransform = rotationX180 * parentTransform;
-
-					// Set the new transform to the reflection
-					reflection->setTransform(newTransform);
-					nodeMatrix[PIECE_STARTING_POSITION[i].x][PIECE_STARTING_POSITION[i].y][2] = reflection;
-					reflection->getParent()->addChild(reflection);
-					//eng.addNode(reflection);
-					*/
 				}
 				break;
 			}
@@ -950,7 +912,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 					//material->setAmbient(glm::vec4(color, 0.0f));
 					//material->setDiffuse(glm::vec4(color, 0.0f));
 					//material->setShininess(0.0f);
-					
+
 					glm::vec4 color = glm::vec4(0);
 					//color = glm::vec4(material->getAmbient());
 					color[3] = 1.0f;
@@ -961,10 +923,37 @@ void traverseAndAddToNodeMatrix(List* list) {
 					//color = glm::vec4(material->getSpecular());
 					color[3] = 1.0f;
 					//material->setSpecular(color);
-					
+
 				}
 			}
 
+		}
+
+		if (nodeName == "Window") {
+
+			Mesh* mesh = dynamic_cast<Mesh*>(node);
+			if (mesh) {
+				Material* material = dynamic_cast<Material*>(mesh->getMaterial());
+				if (material) {
+					//glm::vec3 color = material->getAmbient();
+					//material->setColor(color);
+					//material->setShininess(0.0f);
+					//material->setAmbient(glm::vec4(color, 0.0f));
+					//material->setDiffuse(glm::vec4(color, 0.0f));
+					//material->setShininess(0.0f);
+
+					glm::vec4 color = glm::vec4(0);
+					//color = glm::vec4(material->getAmbient());
+					color[3] = 1.0f;
+					//material->setAmbient(color);
+					//color = glm::vec4(material->getDiffuse());
+					color[3] = 0.5f;
+					material->setDiffuse(color);
+					//color = glm::vec4(material->getSpecular());
+					color[3] = 1.0f;
+					//material->setSpecular(color);
+				}
+			}
 		}
 		i++;
 		node = list->getObject(i);

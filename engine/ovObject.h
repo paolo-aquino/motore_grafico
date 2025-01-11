@@ -1,3 +1,10 @@
+/**
+ * @file		OvObject.h
+ * @brief		Declaration of the OvObject class and its Type enumeration for categorizing various engine entities.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
 
 
 #pragma once

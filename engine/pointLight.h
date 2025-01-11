@@ -1,3 +1,10 @@
+/**
+ * @file		PointLight.h
+ * @brief		Declaration of the PointLight class for managing point light properties, cutoff, and rendering.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
 
 #pragma once
 

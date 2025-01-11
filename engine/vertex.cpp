@@ -1,3 +1,11 @@
+/**
+ * @file		Vertex.cpp
+ * @brief		Implementation of the Vertex class for managing 3D vertex data, including position, normal, and texture coordinates.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 #include "engine.h"
 //
 

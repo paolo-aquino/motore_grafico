@@ -1,3 +1,11 @@
+/**
+ * @file		Texture.cpp
+ * @brief		Implementation of the Texture class for managing texture loading, settings, and rendering in the graphics engine.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 #include "engine.h"
 //
 

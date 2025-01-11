@@ -1,3 +1,11 @@
+/**
+ * @file		Light.h
+ * @brief		Declaration of the Light class for managing light properties, attenuation, and transformations.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 
 #pragma once
 

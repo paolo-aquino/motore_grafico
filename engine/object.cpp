@@ -1,3 +1,12 @@
+/**
+ * @file		Object.cpp
+ * @brief		Implementation of the Object class for managing unique IDs, names, and rendering functionality in the graphics engine.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
+
 #include "engine.h"
 //
 

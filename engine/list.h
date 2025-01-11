@@ -1,3 +1,12 @@
+/**
+ * @file		List.h
+ * @brief		Declaration of the List class for managing collections of engine nodes, including rendering and node manipulation.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
+
 #pragma once
 
 

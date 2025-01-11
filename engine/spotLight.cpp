@@ -1,3 +1,11 @@
+/**
+ * @file		SpotLight.cpp
+ * @brief		Implementation of the SpotLight class for managing spotlight properties, including direction and rendering in the graphics engine.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 #include "engine.h"
 //
 

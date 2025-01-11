@@ -1,3 +1,11 @@
+/**
+ * @file		EngList.cpp
+ * @brief		Implementation of the List class for managing graphics engine nodes.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 #include "engine.h"
 //
 
@@ -47,14 +55,14 @@ bool ENG_API Eng::List::render(glm::mat4 cameraMatrix, void* ptr) {
                 auto material = mesh->getMaterial();
                 // Handle transparency for Transparent objects
 
-                if ((material->getAmbient()[3] < 1.0f) ||(material->getDiffuse()[3] < 1.0f) || (material->getSpecular()[3] < 1.0f)) {
+                if ((material->getAmbient()[3] < 1.0f)) {
                     //std::cout << mesh->getName() << std::endl;
                     //glm::vec4 color = glm::vec4(material->getAmbient());
                     //color[3] = 0.8;
                     //material->setAmbient(color);
                     //material->setDiffuse(color);
                     //material->setSpecular(color);
-                    
+
                     glDepthMask(GL_FALSE);
                     glEnable(GL_BLEND);
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

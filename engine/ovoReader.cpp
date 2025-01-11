@@ -1,3 +1,11 @@
+/**
+ * @file		OvoReader.cpp
+ * @brief		Implementation of the OvoReader class for parsing and loading Ovo files into engine nodes, materials, and meshes.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
+
 #include "engine.h"
 //
 
@@ -324,12 +332,6 @@ Eng::Node ENG_API* Eng::OvoReader::recursiveLoad(FILE* dat)
 			
 			std::string meshName{thisMesh->getName().substr(0, 5)};
 			
-			/*
-			if ( meshName == "black" || meshName == "white") {
-				Shadow* shadow = new Shadow(thisMesh);
-				thisMesh->addChild(shadow);
-			}
-			*/
 			
 			m_tempVertices.clear();
 		}

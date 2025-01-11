@@ -1,3 +1,10 @@
+/**
+ * @file		Object.h
+ * @brief		Declaration of the Object class as the base class for all engine objects, with unique ID management and rendering capabilities.
+ *
+ * @author		Paolo Aquino (C) SUPSI [paolocesar.aquinoonofre@student.supsi.ch]
+ * @author		Alex Petralli (C) SUPSI [alex.petralli@student.supsi.ch]
+ */
 
 #pragma once
 
