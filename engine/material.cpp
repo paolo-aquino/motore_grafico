@@ -71,6 +71,16 @@ bool ENG_API Eng::Material::render(glm::mat4 matrix, void* ptr) {
     return true;
 }
 
+void ENG_API Eng::Material::setAlpha(float value)
+{
+    alpha = value;
+}
+
+float ENG_API Eng::Material::getAlpha()
+{
+    return alpha;
+}
+
 void ENG_API Eng::Material::test() {
     // Create material using parameterized constructor
     glm::vec4 emission(1.0f, 0.5f, 0.2f, 1.0f);
