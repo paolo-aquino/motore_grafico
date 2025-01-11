@@ -927,7 +927,6 @@ void traverseAndAddToNodeMatrix(List* list) {
 				}
 			}
 			if (nodeName == "Window") {
-
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
 				if (mesh) {
 					Material* material = dynamic_cast<Material*>(mesh->getMaterial());
