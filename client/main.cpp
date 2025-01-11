@@ -613,7 +613,7 @@ void rotateCamera(int value) {
 	angle += rotation;
 
 	// Restart timer
-	eng.startTimer(rotateCamera, 10);
+	eng.startTimer(rotateCamera, 25);
 }
 #pragma endregion
 
@@ -924,8 +924,7 @@ void loadCameras() {
 	c1.setUserTransform(0.0f, 0.0f, -1.0f, -90.0f, 0, -90.0f);
 	c2.setUserTransform(0.024, 1.2f, 1, -70, 0.0f, 0);
 	c3.setUserTransform(0.024, 1.2f, -3, 70, 180.0f, 0);
-	//c4.setUserTransform(-1.5, 2, 0, 0, -90.0f, 0);
-	c4.setUserTransform(0, 0, 15.0f, 0.0f, 0.0f, -30.0f);
+	c4.setUserTransform(0, 0, 15.0f, 00.0f, -10.0f, -30.0f);
 	glm::mat4 matrix = c4.getTransform();
 	c4.setTransform(glm::rotate(matrix, glm::radians(30.0f), glm::vec3(matrix[2])));
 

@@ -29,20 +29,49 @@ void ENG_API Eng::List::popEntry() {
     m_objectsList.pop_back();
 }
 
-bool ENG_API Eng::List::render(glm::mat4 cameraMatrix,void* ptr) {
+bool ENG_API Eng::List::render(glm::mat4 cameraMatrix, void* ptr) {
     std::list<Node*>::iterator it;
 
     //Render each list element
     for (it = m_objectsList.begin(); it != m_objectsList.end(); it++)
     {
         if (DirectionalLight* v = dynamic_cast<DirectionalLight*>(*it))
-            v->render(cameraMatrix,ptr);
+            v->render(cameraMatrix, ptr);
         if (PointLight* v = dynamic_cast<PointLight*>(*it))
-            v->render(cameraMatrix,ptr);
+            v->render(cameraMatrix, ptr);
         if (SpotLight* v = dynamic_cast<SpotLight*>(*it))
-            v->render(cameraMatrix,ptr);
-        else
-            (*it)->render(cameraMatrix,ptr);
+            v->render(cameraMatrix, ptr);
+        else {
+
+            if (auto mesh = dynamic_cast<Mesh*>(*it)) {
+                auto material = mesh->getMaterial();
+                //layer = (material && material->getAlpha() < 1.0f)
+                 //   ? RenderLayer::Transparent
+                  //  : RenderLayer::Opaque;
+                // Handle transparency for Transparent objects
+
+                if (material->getAmbient()[3] < 1.0f) {
+                    glm::vec4 color = glm::vec4(material->getAmbient());
+                    color[3] = 0.5;
+
+                    material->setAmbient(color);
+                    material->setDiffuse(color);
+                    material->setSpecular(color);
+
+
+                    glDepthMask(GL_FALSE);
+                    glEnable(GL_BLEND);
+                    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                }
+                else {
+                    glDepthMask(GL_TRUE);
+                    glDisable(GL_BLEND);
+                    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                }
+            }
+
+            (*it)->render(cameraMatrix, ptr);
+        }
     }
     return true;
 }
