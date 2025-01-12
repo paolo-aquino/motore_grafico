@@ -1,0 +1,74 @@
+\doxysection{Eng\+::Texture Class Reference}
+\hypertarget{class_eng_1_1_texture}{}\label{class_eng_1_1_texture}\index{Eng::Texture@{Eng::Texture}}
+Inheritance diagram for Eng\+::Texture\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_eng_1_1_texture}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_texture_ad844373238930d60747526db8df6d20e}\label{class_eng_1_1_texture_ad844373238930d60747526db8df6d20e} 
+{\bfseries Texture} (const std\+::string \&name)
+\item 
+\Hypertarget{class_eng_1_1_texture_a6854080f76390b30376ee232149e0cf5}\label{class_eng_1_1_texture_a6854080f76390b30376ee232149e0cf5} 
+bool {\bfseries load\+From\+File} (const std\+::string \&file\+Path)
+\item 
+\Hypertarget{class_eng_1_1_texture_ac7e1e3408c0ce70ed7f7aff9490b232e}\label{class_eng_1_1_texture_ac7e1e3408c0ce70ed7f7aff9490b232e} 
+void {\bfseries set\+Texture\+Settings} (int width, int height)
+\item 
+\Hypertarget{class_eng_1_1_texture_a1fa87fff97b049f9d391889334af87d1}\label{class_eng_1_1_texture_a1fa87fff97b049f9d391889334af87d1} 
+void {\bfseries set\+Texture\+Id} (std\+::string texture\+Id)
+\item 
+virtual bool \mbox{\hyperlink{class_eng_1_1_texture_af1776808936b3cedcc016d9a81d8a695}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+\Hypertarget{class_eng_1_1_texture_a30eeb985bf2d1a0b1b119e09f374fe3e}\label{class_eng_1_1_texture_a30eeb985bf2d1a0b1b119e09f374fe3e} 
+int {\bfseries get\+Width} ()
+\item 
+\Hypertarget{class_eng_1_1_texture_a2428d2617398a9f78a8caecf78570457}\label{class_eng_1_1_texture_a2428d2617398a9f78a8caecf78570457} 
+int {\bfseries get\+Height} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_texture_a09dfadc5d9cc1bc898d3dcdce184589a}\label{class_eng_1_1_texture_a09dfadc5d9cc1bc898d3dcdce184589a} 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_texture_af1776808936b3cedcc016d9a81d8a695}\index{Eng::Texture@{Eng::Texture}!render@{render}}
+\index{render@{render}!Eng::Texture@{Eng::Texture}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_texture_af1776808936b3cedcc016d9a81d8a695} 
+bool ENG\+\_\+\+API Texture\+::render (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{texture_8cpp}{texture.\+cpp}}\end{DoxyCompactItemize}

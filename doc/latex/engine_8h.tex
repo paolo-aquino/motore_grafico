@@ -1,0 +1,110 @@
+\doxysection{C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/engine.h File Reference}
+\hypertarget{engine_8h}{}\label{engine_8h}\index{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/engine.h@{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/engine.h}}
+
+
+Graphics engine main include file.  
+
+
+{\ttfamily \#include $<$list$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}glm/glm.\+hpp"{}}\newline
+{\ttfamily \#include $<$glm/gtc/type\+\_\+ptr.\+hpp$>$}\newline
+{\ttfamily \#include $<$glm/gtc/matrix\+\_\+transform.\+hpp$>$}\newline
+{\ttfamily \#include $<$glm/gtx/string\+\_\+cast.\+hpp$>$}\newline
+{\ttfamily \#include $<$glm/gtc/packing.\+hpp$>$}\newline
+{\ttfamily \#include $<$GL/freeglut.\+h$>$}\newline
+{\ttfamily \#include $<$Free\+Image.\+h$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include "{}vertex.\+h"{}}\newline
+{\ttfamily \#include "{}object.\+h"{}}\newline
+{\ttfamily \#include "{}texture.\+h"{}}\newline
+{\ttfamily \#include "{}node.\+h"{}}\newline
+{\ttfamily \#include "{}list.\+h"{}}\newline
+{\ttfamily \#include "{}material.\+h"{}}\newline
+{\ttfamily \#include "{}mesh.\+h"{}}\newline
+{\ttfamily \#include "{}camera.\+h"{}}\newline
+{\ttfamily \#include "{}light.\+h"{}}\newline
+{\ttfamily \#include "{}point\+Light.\+h"{}}\newline
+{\ttfamily \#include "{}spot\+Light.\+h"{}}\newline
+{\ttfamily \#include "{}directional\+Light.\+h"{}}\newline
+{\ttfamily \#include "{}ovo\+Reader.\+h"{}}\newline
+{\ttfamily \#include "{}ov\+Light.\+h"{}}\newline
+{\ttfamily \#include "{}ov\+Mesh.\+h"{}}\newline
+{\ttfamily \#include "{}ov\+Object.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_vertex}{Eng\+::\+Vertex}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_texture}{Eng\+::\+Texture}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_mesh}{Eng\+::\+Mesh}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_point_light}{Eng\+::\+Point\+Light}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_spot_light}{Eng\+::\+Spot\+Light}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_directional_light}{Eng\+::\+Directional\+Light}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_ovo_reader}{Eng\+::\+Ovo\+Reader}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_ov_light}{Eng\+::\+Ov\+Light}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_ov_mesh}{Eng\+::\+Ov\+Mesh}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_ov_object}{Eng\+::\+Ov\+Object}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_base}{Eng\+::\+Base}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_eng_1_1_base}{Base} engine main class. This class is a singleton. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{engine_8h_abd75661fe7969e19439052a5f69ba5d1}\label{engine_8h_abd75661fe7969e19439052a5f69ba5d1} 
+\#define {\bfseries GLM\+\_\+\+ENABLE\+\_\+\+EXPERIMENTAL}
+\item 
+\Hypertarget{engine_8h_a00b65957cb070504d8e364031b176737}\label{engine_8h_a00b65957cb070504d8e364031b176737} 
+\#define {\bfseries GL\+\_\+\+TEXTURE\+\_\+\+MAX\+\_\+\+ANISOTROPY\+\_\+\+EXT}~0x84\+FE
+\item 
+\Hypertarget{engine_8h_ad1cf646d8224fdedcce963d095f71c1b}\label{engine_8h_ad1cf646d8224fdedcce963d095f71c1b} 
+\#define {\bfseries GL\+\_\+\+MAX\+\_\+\+TEXTURE\+\_\+\+MAX\+\_\+\+ANISOTROPY\+\_\+\+EXT}~0x84\+FF
+\item 
+\Hypertarget{engine_8h_a6e43beaa714b1bf01ce2271440786e38}\label{engine_8h_a6e43beaa714b1bf01ce2271440786e38} 
+\#define {\bfseries LIB\+\_\+\+NAME}~"{}My Graphics Engine v0.\+1a"{}
+\begin{DoxyCompactList}\small\item\em Library credits. \end{DoxyCompactList}\item 
+\Hypertarget{engine_8h_a1418b909446cf0c11d3f26ef91d8e850}\label{engine_8h_a1418b909446cf0c11d3f26ef91d8e850} 
+\#define {\bfseries LIB\+\_\+\+VERSION}~10
+\begin{DoxyCompactList}\small\item\em Library version (divide by 10) \end{DoxyCompactList}\item 
+\Hypertarget{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}\label{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996} 
+\#define {\bfseries ENG\+\_\+\+API}
+\item 
+\Hypertarget{engine_8h_af68c3a5ad6ffce6c97fff154856a823d}\label{engine_8h_af68c3a5ad6ffce6c97fff154856a823d} 
+\#define {\bfseries SEPARATOR}~"{}/"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Graphics engine main include file. 
+
+\begin{DoxyAuthor}{Author}
+Paolo Aquino (C) SUPSI \mbox{[}\href{mailto:paolocesar.aquinoonofre@student.supsi.ch}{\texttt{ paolocesar.\+aquinoonofre@student.\+supsi.\+ch}}\mbox{]} 
+
+Alex Petralli (C) SUPSI \mbox{[}\href{mailto:alex.petralli@student.supsi.ch}{\texttt{ alex.\+petralli@student.\+supsi.\+ch}}\mbox{]} 
+\end{DoxyAuthor}

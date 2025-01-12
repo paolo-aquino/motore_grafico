@@ -1,0 +1,103 @@
+\doxysection{Material Class Reference}
+\hypertarget{class_material}{}\label{class_material}\index{Material@{Material}}
+Inheritance diagram for Material\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_material}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_material_a550c78c035998d8606aea5245ff31ee3}\label{class_material_a550c78c035998d8606aea5245ff31ee3} 
+{\bfseries Material} (const std\+::string name, glm\+::vec4 \+\_\+emission, glm\+::vec4 \+\_\+ambient, glm\+::vec4 \+\_\+diffuse, glm\+::vec4 \+\_\+specular, float \+\_\+shininess)
+\item 
+\Hypertarget{class_material_a329d0ae8403956a71b1d45b3284f7dd7}\label{class_material_a329d0ae8403956a71b1d45b3284f7dd7} 
+void {\bfseries set\+Shininess} (float shininess)
+\item 
+\Hypertarget{class_material_a8914c063f8e6e5eab55b47c4b8004edb}\label{class_material_a8914c063f8e6e5eab55b47c4b8004edb} 
+void {\bfseries set\+Emission} (glm\+::vec4 emission)
+\item 
+\Hypertarget{class_material_abda7ab5c0a3640c17b23f65a87a5fe5e}\label{class_material_abda7ab5c0a3640c17b23f65a87a5fe5e} 
+void {\bfseries set\+Ambient} (glm\+::vec4 ambient)
+\item 
+\Hypertarget{class_material_a96ffbb01960c4d2229598206bfc0b226}\label{class_material_a96ffbb01960c4d2229598206bfc0b226} 
+void {\bfseries set\+Diffuse} (glm\+::vec4 diffuse)
+\item 
+\Hypertarget{class_material_aea4f58996e000294c1f16ec433b994e5}\label{class_material_aea4f58996e000294c1f16ec433b994e5} 
+void {\bfseries set\+Specular} (glm\+::vec4 specular)
+\item 
+\Hypertarget{class_material_a488caecdfd1e8fbcfed31bfc8c7c1c00}\label{class_material_a488caecdfd1e8fbcfed31bfc8c7c1c00} 
+void {\bfseries set\+Texture} (\mbox{\hyperlink{class_eng_1_1_texture}{Eng\+::\+Texture}} \texorpdfstring{$\ast$}{*}texture)
+\item 
+\Hypertarget{class_material_a98367e6c3ff4f5da195cf4489b5edae9}\label{class_material_a98367e6c3ff4f5da195cf4489b5edae9} 
+glm\+::vec4 {\bfseries get\+Emission} ()
+\item 
+\Hypertarget{class_material_a5dd60583476a8d3e3398022b7fe5cd36}\label{class_material_a5dd60583476a8d3e3398022b7fe5cd36} 
+glm\+::vec4 {\bfseries get\+Ambient} ()
+\item 
+\Hypertarget{class_material_aacea5d2542fc837b58bfc37aaa677857}\label{class_material_aacea5d2542fc837b58bfc37aaa677857} 
+glm\+::vec4 {\bfseries get\+Diffuse} ()
+\item 
+\Hypertarget{class_material_a59a0fb77d79ffa449bb4fe8304ee2a36}\label{class_material_a59a0fb77d79ffa449bb4fe8304ee2a36} 
+glm\+::vec4 {\bfseries get\+Specular} ()
+\item 
+\Hypertarget{class_material_af4a4b75421a39120c621d26403ed2050}\label{class_material_af4a4b75421a39120c621d26403ed2050} 
+float {\bfseries get\+Shininess} ()
+\item 
+\Hypertarget{class_material_a8463061a10c193e8b967834d585ce086}\label{class_material_a8463061a10c193e8b967834d585ce086} 
+\mbox{\hyperlink{class_eng_1_1_texture}{Eng\+::\+Texture}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Texture} ()
+\item 
+\Hypertarget{class_material_aa5fc062eaf8ea8b7fc29150fed74fcb4}\label{class_material_aa5fc062eaf8ea8b7fc29150fed74fcb4} 
+void {\bfseries set\+Color} (glm\+::vec3 color)
+\item 
+virtual bool \mbox{\hyperlink{class_material_a9a7a4f898f7a00d6ad4c728d25360ce5}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+\Hypertarget{class_material_a24b7ebf7ebf1236fc96adabade4d014e}\label{class_material_a24b7ebf7ebf1236fc96adabade4d014e} 
+void {\bfseries set\+Alpha} (float alpha)
+\item 
+\Hypertarget{class_material_acb588dba0411b2255b3ae5a7f0e55d5c}\label{class_material_acb588dba0411b2255b3ae5a7f0e55d5c} 
+float {\bfseries get\+Alpha} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_material_a9e413b5b56aaa787dea1df0001c4b155}\label{class_material_a9e413b5b56aaa787dea1df0001c4b155} 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_material_a9a7a4f898f7a00d6ad4c728d25360ce5}\index{Material@{Material}!render@{render}}
+\index{render@{render}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_material_a9a7a4f898f7a00d6ad4c728d25360ce5} 
+virtual bool Material\+::render (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{material_8h}{material.\+h}}\end{DoxyCompactItemize}

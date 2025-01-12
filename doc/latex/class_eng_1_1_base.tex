@@ -1,0 +1,578 @@
+\doxysection{Eng\+::Base Class Reference}
+\hypertarget{class_eng_1_1_base}{}\label{class_eng_1_1_base}\index{Eng::Base@{Eng::Base}}
+
+
+\doxylink{class_eng_1_1_base}{Base} engine main class. This class is a singleton.  
+
+
+
+
+{\ttfamily \#include $<$engine.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved}{Reserved}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_eng_1_1_base}{Base} class reserved structure (using PIMPL/\+Bridge design pattern \href{https://en.wikipedia.org/wiki/Opaque_pointer}{\texttt{ https\+://en.\+wikipedia.\+org/wiki/\+Opaque\+\_\+pointer}}). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}\label{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69} 
+{\bfseries Base} (\mbox{\hyperlink{class_eng_1_1_base}{Base}} const \&)=delete
+\item 
+\mbox{\hyperlink{class_eng_1_1_base_ae0700f06fa814dd024290dcd2b1a3157}{\texorpdfstring{$\sim$}{\string~}\+Base}} ()
+\item 
+\Hypertarget{class_eng_1_1_base_ac4eb1f66179273abba59260a6b4c5cbd}\label{class_eng_1_1_base_ac4eb1f66179273abba59260a6b4c5cbd} 
+void {\bfseries operator=} (\mbox{\hyperlink{class_eng_1_1_base}{Base}} const \&)=delete
+\item 
+bool \mbox{\hyperlink{class_eng_1_1_base_a6cbe01b1a2021709848efe17928f6fba}{init}} (const char \texorpdfstring{$\ast$}{*}title="{}Window"{}, int width=640, int height=480, int argc=1, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv=nullptr)
+\item 
+bool \mbox{\hyperlink{class_eng_1_1_base_afd7e1923deb411907695c0b27114f62a}{free}} ()
+\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a3ba8d23e2904f40dc7dbd19b86a1229d}{set\+ZBuffer\+Usage}} (bool use\+ZBuffer)
+\begin{DoxyCompactList}\small\item\em Set whether to use Z-\/buffer for rendering. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a8a7943d18ada0aea868634d28808b116}{is\+Perspective}} (bool is\+Perspective)
+\begin{DoxyCompactList}\small\item\em Set whether to prespective projection or ortho. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a4ed13e1fe22d3087f8affcc027ad8b32}{set\+ZNear}} (int value)
+\begin{DoxyCompactList}\small\item\em Set near plane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a120784861d213706794e1ad4d9ef200b}{set\+ZFar}} (int value)
+\begin{DoxyCompactList}\small\item\em Set far plane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a314df2218eace012a3bc2a1a691d99b9}{set\+Fovy}} (int value)
+\begin{DoxyCompactList}\small\item\em Set feald of view in degree. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a093c89b6b5c67938a3d281a4c9f27c2b}{set\+Background\+Color}} (float r, float g, float b, float a)
+\begin{DoxyCompactList}\small\item\em Set the background color of the graphical window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a6d21ae2f7611d6d5312e3163e29af7d0}{set\+Window\+Resize\+Handler}} (void(\texorpdfstring{$\ast$}{*}func)(int, int))
+\begin{DoxyCompactList}\small\item\em Set the window resize handler function. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_eng_1_1_base_adbcb70de3e4528a68c3e5f891ecf1686}{is\+Running}} ()
+\begin{DoxyCompactList}\small\item\em Check if the graphical engine is running. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a69cfa13a646a2034902058d9f8a43714}{clear\+Window}} ()
+\begin{DoxyCompactList}\small\item\em Clear the graphical window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a97a4fd8cd48e6222fbd5f8921ad2cb8f}{swap\+Buffers}} ()
+\begin{DoxyCompactList}\small\item\em Swap the front and back buffers of the graphical window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a01c48712c77644ae8c6ba6755b50bcd7}{start}} ()
+\begin{DoxyCompactList}\small\item\em Start the main loop of the graphical engine. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a926d11bf0da5398db5dcfec36d43049d}{reshape\+Callback}} (int width, int height)
+\begin{DoxyCompactList}\small\item\em Callback function for reshaping the graphical window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a072f4a005feadfbd9f874074a4d134b0}{post\+Window\+Redisplay}} ()
+\begin{DoxyCompactList}\small\item\em Force redisplay of the window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_af22d0c95d0e1789fe1f4a298c36c0df0}{update}} ()
+\begin{DoxyCompactList}\small\item\em Update the graphical engine. \end{DoxyCompactList}\item 
+\Hypertarget{class_eng_1_1_base_aef1e3ac48140342691f60a7a36f20ba1}\label{class_eng_1_1_base_aef1e3ac48140342691f60a7a36f20ba1} 
+void {\bfseries refresh\+And\+Swap\+Buffers} ()
+\begin{DoxyCompactList}\small\item\em Refresh and swap buffers of the graphical window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a8ae217bdf22174d0621070237a4edaa1}{set\+Keyboard\+Callback}} (void(\texorpdfstring{$\ast$}{*}func)(unsigned char, int, int))
+\begin{DoxyCompactList}\small\item\em Set the keyboard callback function. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a19860794748e757044a0c5724bc7ff7f}{set\+Special\+Callback}} (void(\texorpdfstring{$\ast$}{*}func)(int, int, int))
+\begin{DoxyCompactList}\small\item\em Set the special key callback function. \end{DoxyCompactList}\item 
+\Hypertarget{class_eng_1_1_base_a1e4f2978e9846113bf7034f11f6373e2}\label{class_eng_1_1_base_a1e4f2978e9846113bf7034f11f6373e2} 
+void {\bfseries remove\+Object\+Picked\+Callback} ()
+\begin{DoxyCompactList}\small\item\em Remove the object picked callback function. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_aab7a360ff7a18c0e525f1c0b4c8e2343}{set\+Object\+Picked\+Callback}} (void(\texorpdfstring{$\ast$}{*}func)(\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}, bool))
+\begin{DoxyCompactList}\small\item\em Set the object picked callback function. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_ab974ee67591b80c5443089d6fb7c644b}{load\+Scene}} (std\+::string scene\+File)
+\begin{DoxyCompactList}\small\item\em Load a scene from a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a8ff9a3fb79a0ca51dce942a485b67d69}{set\+Active\+Camera}} (\mbox{\hyperlink{class_eng_1_1_camera}{Camera}} \texorpdfstring{$\ast$}{*}camera)
+\begin{DoxyCompactList}\small\item\em Set the active camera. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Node}} \mbox{\hyperlink{class_eng_1_1_base_af9942db86a1d78d8a928717f5bd8d7dd}{load\+Node}} (std\+::string node\+File)
+\begin{DoxyCompactList}\small\item\em Load a node from a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_aa8bd79ea47184f20c86ae0c4c0be9db8}{add\+Entry}} (\mbox{\hyperlink{class_eng_1_1_node}{Node}} node)
+\begin{DoxyCompactList}\small\item\em Add a \doxylink{class_eng_1_1_node}{Node} to the graphical engine. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_ab7c7a6b76fa5d49270546d574c023156}{add\+Node}} (\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}node)
+\begin{DoxyCompactList}\small\item\em Add child of a \doxylink{class_eng_1_1_node}{Node} to the graphical engine. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a4d48d7d54ae7c1beaf47d0b2db55b1b2}{write\+On\+Screen}} (std\+::string text, glm\+::vec3 color, glm\+::vec2 coord, int text\+Type)
+\begin{DoxyCompactList}\small\item\em Write text on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_base_a88949acf85d254434b513ca8b48d5bfa}{start\+Timer}} (void(\texorpdfstring{$\ast$}{*}func)(int), int duration)
+\begin{DoxyCompactList}\small\item\em Start a timer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_list}{List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_base_a52ac83684b22cb7ecae96bbe9be01f90}{get\+List}} ()
+\begin{DoxyCompactList}\small\item\em Get the \doxylink{class_eng_1_1_list}{List} associated with the graphical engine. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_base_a457e43f28dcacaa6fe562ec6fcedeb73}{remove\+Node\+By\+ID}} (int ID)
+\begin{DoxyCompactList}\small\item\em Remove from the rendering list the node with the given id. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_eng_1_1_base_af0f6a058a31312299071707408f63d55}{clear\+List}} ()
+\begin{DoxyCompactList}\small\item\em Clear the \doxylink{class_eng_1_1_list}{List} associated with the graphical engine. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_eng_1_1_base}{Base}} \& \mbox{\hyperlink{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518}{get\+Instance}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_eng_1_1_base}{Base} engine main class. This class is a singleton. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_eng_1_1_base_ae0700f06fa814dd024290dcd2b1a3157}\index{Eng::Base@{Eng::Base}!````~Base@{\texorpdfstring{$\sim$}{\string~}Base}}
+\index{````~Base@{\texorpdfstring{$\sim$}{\string~}Base}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Base()}{\string~Base()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ae0700f06fa814dd024290dcd2b1a3157} 
+ENG\+\_\+\+API Eng\+::\+Base\+::\texorpdfstring{$\sim$}{\string~}\+Base (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Destructor. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_base_aa8bd79ea47184f20c86ae0c4c0be9db8}\index{Eng::Base@{Eng::Base}!addEntry@{addEntry}}
+\index{addEntry@{addEntry}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{addEntry()}{addEntry()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_aa8bd79ea47184f20c86ae0c4c0be9db8} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::add\+Entry (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Node}}}]{node}{}\end{DoxyParamCaption})}
+
+
+
+Add a \doxylink{class_eng_1_1_node}{Node} to the graphical engine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The \doxylink{class_eng_1_1_node}{Node} to add. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_ab7c7a6b76fa5d49270546d574c023156}\index{Eng::Base@{Eng::Base}!addNode@{addNode}}
+\index{addNode@{addNode}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{addNode()}{addNode()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ab7c7a6b76fa5d49270546d574c023156} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::add\+Node (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}}]{node}{}\end{DoxyParamCaption})}
+
+
+
+Add child of a \doxylink{class_eng_1_1_node}{Node} to the graphical engine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & pointer of The \doxylink{class_eng_1_1_node}{Node} to add, not itsel. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_af0f6a058a31312299071707408f63d55}\index{Eng::Base@{Eng::Base}!clearList@{clearList}}
+\index{clearList@{clearList}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{clearList()}{clearList()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_af0f6a058a31312299071707408f63d55} 
+bool ENG\+\_\+\+API Eng\+::\+Base\+::clear\+List (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Clear the \doxylink{class_eng_1_1_list}{List} associated with the graphical engine. 
+
+\begin{DoxyReturn}{Returns}
+A boolean indicating the success of clearing the \doxylink{class_eng_1_1_list}{List}. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a69cfa13a646a2034902058d9f8a43714}\index{Eng::Base@{Eng::Base}!clearWindow@{clearWindow}}
+\index{clearWindow@{clearWindow}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{clearWindow()}{clearWindow()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a69cfa13a646a2034902058d9f8a43714} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::clear\+Window (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Clear the graphical window. 
+
+This function clears the contents off the frame leaving the background color. \Hypertarget{class_eng_1_1_base_afd7e1923deb411907695c0b27114f62a}\index{Eng::Base@{Eng::Base}!free@{free}}
+\index{free@{free}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{free()}{free()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_afd7e1923deb411907695c0b27114f62a} 
+bool ENG\+\_\+\+API Eng\+::\+Base\+::free (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Free internal components. \begin{DoxyReturn}{Returns}
+TF 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518}\index{Eng::Base@{Eng::Base}!getInstance@{getInstance}}
+\index{getInstance@{getInstance}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{getInstance()}{getInstance()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518} 
+\mbox{\hyperlink{class_eng_1_1_base}{Eng\+::\+Base}} ENG\+\_\+\+API \& Eng\+::\+Base\+::get\+Instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Gets a reference to the (unique) singleton instance. \begin{DoxyReturn}{Returns}
+reference to singleton instance 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a52ac83684b22cb7ecae96bbe9be01f90}\index{Eng::Base@{Eng::Base}!getList@{getList}}
+\index{getList@{getList}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{getList()}{getList()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a52ac83684b22cb7ecae96bbe9be01f90} 
+\mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}} ENG\+\_\+\+API \texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::get\+List (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Get the \doxylink{class_eng_1_1_list}{List} associated with the graphical engine. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the \doxylink{class_eng_1_1_list}{List}. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a6cbe01b1a2021709848efe17928f6fba}\index{Eng::Base@{Eng::Base}!init@{init}}
+\index{init@{init}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a6cbe01b1a2021709848efe17928f6fba} 
+bool ENG\+\_\+\+API Eng\+::\+Base\+::init (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{title}{ = {\ttfamily "{}Window"{}}, }\item[{int}]{width}{ = {\ttfamily 640}, }\item[{int}]{height}{ = {\ttfamily 480}, }\item[{int}]{argc}{ = {\ttfamily 1}, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+Init internal components. \begin{DoxyReturn}{Returns}
+TF 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a8a7943d18ada0aea868634d28808b116}\index{Eng::Base@{Eng::Base}!isPerspective@{isPerspective}}
+\index{isPerspective@{isPerspective}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{isPerspective()}{isPerspective()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a8a7943d18ada0aea868634d28808b116} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::is\+Perspective (\begin{DoxyParamCaption}\item[{bool}]{status}{}\end{DoxyParamCaption})}
+
+
+
+Set whether to prespective projection or ortho. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em is\+Perspective} & A boolean. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_adbcb70de3e4528a68c3e5f891ecf1686}\index{Eng::Base@{Eng::Base}!isRunning@{isRunning}}
+\index{isRunning@{isRunning}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{isRunning()}{isRunning()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_adbcb70de3e4528a68c3e5f891ecf1686} 
+bool ENG\+\_\+\+API Eng\+::\+Base\+::is\+Running (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Check if the graphical engine is running. 
+
+\begin{DoxyReturn}{Returns}
+A boolean indicating whether the engine is running.
+\end{DoxyReturn}
+This function defines if the engine is still running. \begin{DoxyReturn}{Returns}
+true on running status, false on stop status 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_af9942db86a1d78d8a928717f5bd8d7dd}\index{Eng::Base@{Eng::Base}!loadNode@{loadNode}}
+\index{loadNode@{loadNode}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{loadNode()}{loadNode()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_af9942db86a1d78d8a928717f5bd8d7dd} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} ENG\+\_\+\+API Eng\+::\+Base\+::load\+Node (\begin{DoxyParamCaption}\item[{std\+::string}]{node\+File}{}\end{DoxyParamCaption})}
+
+
+
+Load a node from a file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node\+File} & The file path of the node to load. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The loaded \doxylink{class_eng_1_1_node}{Node}. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_ab974ee67591b80c5443089d6fb7c644b}\index{Eng::Base@{Eng::Base}!loadScene@{loadScene}}
+\index{loadScene@{loadScene}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{loadScene()}{loadScene()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ab974ee67591b80c5443089d6fb7c644b} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::load\+Scene (\begin{DoxyParamCaption}\item[{std\+::string}]{scene\+File}{}\end{DoxyParamCaption})}
+
+
+
+Load a scene from a file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em scene\+File} & The file path of the scene to load. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a072f4a005feadfbd9f874074a4d134b0}\index{Eng::Base@{Eng::Base}!postWindowRedisplay@{postWindowRedisplay}}
+\index{postWindowRedisplay@{postWindowRedisplay}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{postWindowRedisplay()}{postWindowRedisplay()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a072f4a005feadfbd9f874074a4d134b0} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::post\+Window\+Redisplay (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Force redisplay of the window. 
+
+This function forces a rendering refresh. \Hypertarget{class_eng_1_1_base_a457e43f28dcacaa6fe562ec6fcedeb73}\index{Eng::Base@{Eng::Base}!removeNodeByID@{removeNodeByID}}
+\index{removeNodeByID@{removeNodeByID}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{removeNodeByID()}{removeNodeByID()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a457e43f28dcacaa6fe562ec6fcedeb73} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} ENG\+\_\+\+API \texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::remove\+Node\+By\+ID (\begin{DoxyParamCaption}\item[{int}]{ID}{}\end{DoxyParamCaption})}
+
+
+
+Remove from the rendering list the node with the given id. 
+
+\begin{DoxyReturn}{Returns}
+return the removed Node\texorpdfstring{$\ast$}{*}. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a926d11bf0da5398db5dcfec36d43049d}\index{Eng::Base@{Eng::Base}!reshapeCallback@{reshapeCallback}}
+\index{reshapeCallback@{reshapeCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{reshapeCallback()}{reshapeCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a926d11bf0da5398db5dcfec36d43049d} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::reshape\+Callback (\begin{DoxyParamCaption}\item[{int}]{width}{, }\item[{int}]{height}{}\end{DoxyParamCaption})}
+
+
+
+Callback function for reshaping the graphical window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & The new width of the window. \\
+\hline
+{\em height} & The new height of the window. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a8ff9a3fb79a0ca51dce942a485b67d69}\index{Eng::Base@{Eng::Base}!setActiveCamera@{setActiveCamera}}
+\index{setActiveCamera@{setActiveCamera}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setActiveCamera()}{setActiveCamera()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a8ff9a3fb79a0ca51dce942a485b67d69} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Active\+Camera (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_camera}{Camera}} \texorpdfstring{$\ast$}{*}}]{camera}{}\end{DoxyParamCaption})}
+
+
+
+Set the active camera. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & The index of the camera to set as active. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a093c89b6b5c67938a3d281a4c9f27c2b}\index{Eng::Base@{Eng::Base}!setBackgroundColor@{setBackgroundColor}}
+\index{setBackgroundColor@{setBackgroundColor}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setBackgroundColor()}{setBackgroundColor()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a093c89b6b5c67938a3d281a4c9f27c2b} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Background\+Color (\begin{DoxyParamCaption}\item[{float}]{r}{, }\item[{float}]{g}{, }\item[{float}]{b}{, }\item[{float}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Set the background color of the graphical window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em r} & Red component of the background color. \\
+\hline
+{\em g} & Green component of the background color. \\
+\hline
+{\em b} & Blue component of the background color. \\
+\hline
+{\em a} & Alpha component of the background color.\\
+\hline
+\end{DoxyParams}
+This function sets the frames background color. 
+\begin{DoxyParams}{Parameters}
+{\em r} & red rgba color component \\
+\hline
+{\em g} & green rgba color component \\
+\hline
+{\em b} & blue rgba color component \\
+\hline
+{\em a} & alpha rgba color component \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a314df2218eace012a3bc2a1a691d99b9}\index{Eng::Base@{Eng::Base}!setFovy@{setFovy}}
+\index{setFovy@{setFovy}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setFovy()}{setFovy()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a314df2218eace012a3bc2a1a691d99b9} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Fovy (\begin{DoxyParamCaption}\item[{int}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Set feald of view in degree. 
+
+Set far plane.
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & int of view in degree.\\
+\hline
+{\em value} & int of far plane. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a8ae217bdf22174d0621070237a4edaa1}\index{Eng::Base@{Eng::Base}!setKeyboardCallback@{setKeyboardCallback}}
+\index{setKeyboardCallback@{setKeyboardCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setKeyboardCallback()}{setKeyboardCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a8ae217bdf22174d0621070237a4edaa1} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Keyboard\+Callback (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{func~}{)(unsigned char, int, int)}\end{DoxyParamCaption})}
+
+
+
+Set the keyboard callback function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The function to be called on keyboard input.\\
+\hline
+\end{DoxyParams}
+This callback connects the given function handler with the glut\+Keyboard\+Func function. 
+\begin{DoxyParams}{Parameters}
+{\em func} & function handler \\
+\hline
+{\em key} & pressed key character \\
+\hline
+{\em x} & mouse x position relative to the window when the key gets pressed \\
+\hline
+{\em y} & mouse y position relative to the window when the key gets pressed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_aab7a360ff7a18c0e525f1c0b4c8e2343}\index{Eng::Base@{Eng::Base}!setObjectPickedCallback@{setObjectPickedCallback}}
+\index{setObjectPickedCallback@{setObjectPickedCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setObjectPickedCallback()}{setObjectPickedCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_aab7a360ff7a18c0e525f1c0b4c8e2343} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Object\+Picked\+Callback (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{func~}{)(\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}, bool)}\end{DoxyParamCaption})}
+
+
+
+Set the object picked callback function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The function to be called when an object is picked. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a19860794748e757044a0c5724bc7ff7f}\index{Eng::Base@{Eng::Base}!setSpecialCallback@{setSpecialCallback}}
+\index{setSpecialCallback@{setSpecialCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setSpecialCallback()}{setSpecialCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a19860794748e757044a0c5724bc7ff7f} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Special\+Callback (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{func~}{)(int, int, int)}\end{DoxyParamCaption})}
+
+
+
+Set the special key callback function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The function to be called on special key input.\\
+\hline
+\end{DoxyParams}
+This callback connects the given function handler with the glut\+Special\+Func function. 
+\begin{DoxyParams}{Parameters}
+{\em func} & function handler \\
+\hline
+{\em key} & pressed key integer \\
+\hline
+{\em x} & mouse x position relative to the window when the key gets pressed \\
+\hline
+{\em y} & mouse y position relative to the window when the key gets pressed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a6d21ae2f7611d6d5312e3163e29af7d0}\index{Eng::Base@{Eng::Base}!setWindowResizeHandler@{setWindowResizeHandler}}
+\index{setWindowResizeHandler@{setWindowResizeHandler}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setWindowResizeHandler()}{setWindowResizeHandler()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a6d21ae2f7611d6d5312e3163e29af7d0} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+Window\+Resize\+Handler (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{func~}{)(int, int)}\end{DoxyParamCaption})}
+
+
+
+Set the window resize handler function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The function to be called when the window is resized. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a3ba8d23e2904f40dc7dbd19b86a1229d}\index{Eng::Base@{Eng::Base}!setZBufferUsage@{setZBufferUsage}}
+\index{setZBufferUsage@{setZBufferUsage}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setZBufferUsage()}{setZBufferUsage()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a3ba8d23e2904f40dc7dbd19b86a1229d} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+ZBuffer\+Usage (\begin{DoxyParamCaption}\item[{bool}]{status}{}\end{DoxyParamCaption})}
+
+
+
+Set whether to use Z-\/buffer for rendering. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em use\+ZBuffer} & A boolean indicating whether to use Z-\/buffer.\\
+\hline
+\end{DoxyParams}
+This function defines if the Z-\/buffer will be used. 
+\begin{DoxyParams}{Parameters}
+{\em status} & boolean that defines use\+ZBuffer\textquotesingle{}s value \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a120784861d213706794e1ad4d9ef200b}\index{Eng::Base@{Eng::Base}!setZFar@{setZFar}}
+\index{setZFar@{setZFar}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setZFar()}{setZFar()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a120784861d213706794e1ad4d9ef200b} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+ZFar (\begin{DoxyParamCaption}\item[{int}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Set far plane. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & int of far plane. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a4ed13e1fe22d3087f8affcc027ad8b32}\index{Eng::Base@{Eng::Base}!setZNear@{setZNear}}
+\index{setZNear@{setZNear}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setZNear()}{setZNear()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a4ed13e1fe22d3087f8affcc027ad8b32} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::set\+ZNear (\begin{DoxyParamCaption}\item[{int}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Set near plane. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & int of near plane. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a01c48712c77644ae8c6ba6755b50bcd7}\index{Eng::Base@{Eng::Base}!start@{start}}
+\index{start@{start}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a01c48712c77644ae8c6ba6755b50bcd7} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Start the main loop of the graphical engine. 
+
+This function starts the engine activating the glut\+Main\+Loop. \Hypertarget{class_eng_1_1_base_a88949acf85d254434b513ca8b48d5bfa}\index{Eng::Base@{Eng::Base}!startTimer@{startTimer}}
+\index{startTimer@{startTimer}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{startTimer()}{startTimer()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a88949acf85d254434b513ca8b48d5bfa} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::start\+Timer (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{func~}{)(int), }\item[{int}]{duration}{}\end{DoxyParamCaption})}
+
+
+
+Start a timer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The function to be called when the timer expires. \\
+\hline
+{\em duration} & The duration of the timer in milliseconds. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a97a4fd8cd48e6222fbd5f8921ad2cb8f}\index{Eng::Base@{Eng::Base}!swapBuffers@{swapBuffers}}
+\index{swapBuffers@{swapBuffers}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{swapBuffers()}{swapBuffers()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a97a4fd8cd48e6222fbd5f8921ad2cb8f} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::swap\+Buffers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Swap the front and back buffers of the graphical window. 
+
+This function swaps the buffers to display. \Hypertarget{class_eng_1_1_base_af22d0c95d0e1789fe1f4a298c36c0df0}\index{Eng::Base@{Eng::Base}!update@{update}}
+\index{update@{update}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_af22d0c95d0e1789fe1f4a298c36c0df0} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Update the graphical engine. 
+
+This function calls the glut\+Main\+Loop\+Event (instead of using glut\+Main\+Loop that blocks the whole program). \Hypertarget{class_eng_1_1_base_a4d48d7d54ae7c1beaf47d0b2db55b1b2}\index{Eng::Base@{Eng::Base}!writeOnScreen@{writeOnScreen}}
+\index{writeOnScreen@{writeOnScreen}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{writeOnScreen()}{writeOnScreen()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a4d48d7d54ae7c1beaf47d0b2db55b1b2} 
+void ENG\+\_\+\+API Eng\+::\+Base\+::write\+On\+Screen (\begin{DoxyParamCaption}\item[{std\+::string}]{text}{, }\item[{glm\+::vec3}]{color}{, }\item[{glm\+::vec2}]{coord}{, }\item[{int}]{text\+Type}{}\end{DoxyParamCaption})}
+
+
+
+Write text on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The text to write. \\
+\hline
+{\em coord} & The position on the screen to write the text. \\
+\hline
+{\em color} & The color of the text. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8cpp}{engine.\+cpp}}\end{DoxyCompactItemize}

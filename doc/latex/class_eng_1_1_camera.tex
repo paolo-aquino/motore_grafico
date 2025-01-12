@@ -1,0 +1,92 @@
+\doxysection{Eng\+::Camera Class Reference}
+\hypertarget{class_eng_1_1_camera}{}\label{class_eng_1_1_camera}\index{Eng::Camera@{Eng::Camera}}
+Inheritance diagram for Eng\+::Camera\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_eng_1_1_camera}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_camera_a683b0a4edff83c44be76c236bfb34761}\label{class_eng_1_1_camera_a683b0a4edff83c44be76c236bfb34761} 
+{\bfseries Camera} (std\+::string name)
+\item 
+\Hypertarget{class_eng_1_1_camera_a084442e98f9ca362ae8f3edaf2f21ea5}\label{class_eng_1_1_camera_a084442e98f9ca362ae8f3edaf2f21ea5} 
+glm\+::mat4 {\bfseries get\+Inverse\+Camera\+Mat} ()
+\item 
+\Hypertarget{class_eng_1_1_camera_a82363ff993cd49e6bcf2c94e5a3abf27}\label{class_eng_1_1_camera_a82363ff993cd49e6bcf2c94e5a3abf27} 
+void {\bfseries set\+User\+Transform} (float x, float y, float z, float rx, float ry, float rz)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Node} (std\+::string name)
+\item 
+glm\+::mat4 {\bfseries get\+Transform} () const
+\item 
+virtual void {\bfseries set\+Transform} (glm\+::mat4 transform)
+\item 
+glm\+::mat4 {\bfseries get\+Final\+Matrix} () const
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Child\+At} (int index)
+\item 
+glm\+::vec3 {\bfseries get\+World\+Position} () const
+\item 
+virtual void {\bfseries set\+World\+Position} (glm\+::vec3 position)
+\item 
+bool {\bfseries add\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+bool {\bfseries remove\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries get\+Children} ()
+\item 
+void {\bfseries set\+Children} (std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ children)
+\item 
+unsigned int {\bfseries get\+Number\+Of\+Children} ()
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Parent} ()
+\item 
+void {\bfseries set\+Parent} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}parent)
+\item 
+virtual bool \mbox{\hyperlink{class_eng_1_1_node_a2a24a6399a5a54a81b0cc90320a8fe6d}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+void {\bfseries set\+Scale} (float scale)
+\item 
+float {\bfseries get\+Scale} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_camera_a70decccbb99e2e04e8d68e1252cad5ba}\label{class_eng_1_1_camera_a70decccbb99e2e04e8d68e1252cad5ba} 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{camera_8cpp}{camera.\+cpp}}\end{DoxyCompactItemize}

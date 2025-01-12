@@ -1,0 +1,110 @@
+\doxysection{Mesh Class Reference}
+\hypertarget{class_mesh}{}\label{class_mesh}\index{Mesh@{Mesh}}
+Inheritance diagram for Mesh\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_mesh}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_mesh_a8713d01e895478c4e1f41e61c55f01cc}\label{class_mesh_a8713d01e895478c4e1f41e61c55f01cc} 
+{\bfseries Mesh} (std\+::string name, \mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}} material)
+\item 
+\Hypertarget{class_mesh_a3aaf7561254214e0a3dce91bcd715a80}\label{class_mesh_a3aaf7561254214e0a3dce91bcd715a80} 
+void {\bfseries add\+Vertex} (\mbox{\hyperlink{class_eng_1_1_vertex}{Eng\+::\+Vertex}} \texorpdfstring{$\ast$}{*}v, int lod)
+\item 
+\Hypertarget{class_mesh_a8bf90e773f1ec3e45fb905404f9bc313}\label{class_mesh_a8bf90e773f1ec3e45fb905404f9bc313} 
+std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_vertex}{Eng\+::\+Vertex}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries get\+Vertices} (int lod)
+\item 
+virtual bool \mbox{\hyperlink{class_mesh_a9b2f280cbfa2a8145419e451b850b368}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+\Hypertarget{class_mesh_aa2b2c79ee4f1db04f0b97844eec1038f}\label{class_mesh_aa2b2c79ee4f1db04f0b97844eec1038f} 
+\mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Material} ()
+\item 
+\Hypertarget{class_mesh_a9d5a608537bc3867d28ba3b6b1dff312}\label{class_mesh_a9d5a608537bc3867d28ba3b6b1dff312} 
+glm\+::vec4 {\bfseries get\+Color\+Based\+On\+Id} (int id)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Node} (std\+::string name)
+\item 
+glm\+::mat4 {\bfseries get\+Transform} () const
+\item 
+virtual void {\bfseries set\+Transform} (glm\+::mat4 transform)
+\item 
+glm\+::mat4 {\bfseries get\+Final\+Matrix} () const
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Child\+At} (int index)
+\item 
+glm\+::vec3 {\bfseries get\+World\+Position} () const
+\item 
+virtual void {\bfseries set\+World\+Position} (glm\+::vec3 position)
+\item 
+bool {\bfseries add\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+bool {\bfseries remove\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries get\+Children} ()
+\item 
+void {\bfseries set\+Children} (std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ children)
+\item 
+unsigned int {\bfseries get\+Number\+Of\+Children} ()
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Parent} ()
+\item 
+void {\bfseries set\+Parent} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}parent)
+\item 
+void {\bfseries set\+Scale} (float scale)
+\item 
+float {\bfseries get\+Scale} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_mesh_aeaa4ded8079b40ff0cc61ff282a21018}\label{class_mesh_aeaa4ded8079b40ff0cc61ff282a21018} 
+static int {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_mesh_a9b2f280cbfa2a8145419e451b850b368}\index{Mesh@{Mesh}!render@{render}}
+\index{render@{render}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_mesh_a9b2f280cbfa2a8145419e451b850b368} 
+virtual bool Mesh\+::render (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{mesh_8h}{mesh.\+h}}\end{DoxyCompactItemize}

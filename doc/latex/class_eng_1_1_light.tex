@@ -1,0 +1,148 @@
+\doxysection{Eng\+::Light Class Reference}
+\hypertarget{class_eng_1_1_light}{}\label{class_eng_1_1_light}\index{Eng::Light@{Eng::Light}}
+Inheritance diagram for Eng\+::Light\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=5.000000cm]{class_eng_1_1_light}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_light_a5b4d58e301209664d4c38b3138cd5178}\label{class_eng_1_1_light_a5b4d58e301209664d4c38b3138cd5178} 
+{\bfseries Light} (const std\+::string name, const int light\+Number, const glm\+::vec4 ambient, const glm\+::vec4 diffuse, const glm\+::vec4 specular)
+\item 
+\Hypertarget{class_eng_1_1_light_a912b5ab02b9d47742f860ec8b2cd70cf}\label{class_eng_1_1_light_a912b5ab02b9d47742f860ec8b2cd70cf} 
+int {\bfseries get\+Light\+Number} ()
+\item 
+\Hypertarget{class_eng_1_1_light_ac1c756bfa0c10a2ccc163219736903d0}\label{class_eng_1_1_light_ac1c756bfa0c10a2ccc163219736903d0} 
+void {\bfseries set\+Position} ()
+\item 
+\Hypertarget{class_eng_1_1_light_a91c3a9ed363732c292666d186286d8aa}\label{class_eng_1_1_light_a91c3a9ed363732c292666d186286d8aa} 
+void {\bfseries set\+Position} (glm\+::vec3 pos)
+\item 
+\Hypertarget{class_eng_1_1_light_a16f41a51b02ade4ce84a54b96c2ddf8b}\label{class_eng_1_1_light_a16f41a51b02ade4ce84a54b96c2ddf8b} 
+glm\+::vec3 {\bfseries get\+Position} ()
+\item 
+\Hypertarget{class_eng_1_1_light_a774e8e2c460e0785f8e40b753b7e0042}\label{class_eng_1_1_light_a774e8e2c460e0785f8e40b753b7e0042} 
+float {\bfseries get\+Constant\+Attenuation} ()
+\item 
+\Hypertarget{class_eng_1_1_light_adc00e1dc6aab137bfb101eaf017827ee}\label{class_eng_1_1_light_adc00e1dc6aab137bfb101eaf017827ee} 
+float {\bfseries get\+Linear\+Attenuation} ()
+\item 
+\Hypertarget{class_eng_1_1_light_a9a8d26c1eb03d82b2aae70915a190a79}\label{class_eng_1_1_light_a9a8d26c1eb03d82b2aae70915a190a79} 
+float {\bfseries get\+Quadratic\+Attenuation} ()
+\item 
+\Hypertarget{class_eng_1_1_light_aca4c2a84b40482f6aaf8e90808e39de7}\label{class_eng_1_1_light_aca4c2a84b40482f6aaf8e90808e39de7} 
+void {\bfseries set\+Constant\+Attenuation} (float constant\+Attenuation)
+\item 
+\Hypertarget{class_eng_1_1_light_ae52673638e43aedfa61f82d010f54e62}\label{class_eng_1_1_light_ae52673638e43aedfa61f82d010f54e62} 
+void {\bfseries set\+Linear\+Attenuation} (float linear\+Attenuation)
+\item 
+\Hypertarget{class_eng_1_1_light_a75988c6e4e1561b20f9df5b1ae81e434}\label{class_eng_1_1_light_a75988c6e4e1561b20f9df5b1ae81e434} 
+void {\bfseries set\+Quadratic\+Attenuation} (float quadratic\+Attenuation)
+\item 
+\Hypertarget{class_eng_1_1_light_a43c82fed9661071c242fdbcde7ea8ec8}\label{class_eng_1_1_light_a43c82fed9661071c242fdbcde7ea8ec8} 
+void {\bfseries set\+Intensity} (float intensity)
+\item 
+virtual bool \mbox{\hyperlink{class_eng_1_1_light_a538a0971c7a5e7bd5253892f74b8b1ef}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+virtual void \mbox{\hyperlink{class_eng_1_1_light_a3bebe6d4a236e88b52721a7e896bd938}{set\+Transform}} (glm\+::mat4 transform) override
+\item 
+\Hypertarget{class_eng_1_1_light_a584116e73e571efd4b934a0e4172c5c6}\label{class_eng_1_1_light_a584116e73e571efd4b934a0e4172c5c6} 
+void {\bfseries set\+Color} (glm\+::vec3 color)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Node} (std\+::string name)
+\item 
+glm\+::mat4 {\bfseries get\+Transform} () const
+\item 
+glm\+::mat4 {\bfseries get\+Final\+Matrix} () const
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Child\+At} (int index)
+\item 
+glm\+::vec3 {\bfseries get\+World\+Position} () const
+\item 
+virtual void {\bfseries set\+World\+Position} (glm\+::vec3 position)
+\item 
+bool {\bfseries add\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+bool {\bfseries remove\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries get\+Children} ()
+\item 
+void {\bfseries set\+Children} (std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ children)
+\item 
+unsigned int {\bfseries get\+Number\+Of\+Children} ()
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Parent} ()
+\item 
+void {\bfseries set\+Parent} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}parent)
+\item 
+void {\bfseries set\+Scale} (float scale)
+\item 
+float {\bfseries get\+Scale} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_light_adf7c98dcf361c3cd9d65a951a8c3944d}\label{class_eng_1_1_light_adf7c98dcf361c3cd9d65a951a8c3944d} 
+static void {\bfseries test} ()
+\item 
+\Hypertarget{class_eng_1_1_light_aa4140a85ffb1f9827bd4e3a9c65eeb49}\label{class_eng_1_1_light_aa4140a85ffb1f9827bd4e3a9c65eeb49} 
+static int {\bfseries get\+Next\+Light\+Number} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_light_a538a0971c7a5e7bd5253892f74b8b1ef}\index{Eng::Light@{Eng::Light}!render@{render}}
+\index{render@{render}!Eng::Light@{Eng::Light}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_light_a538a0971c7a5e7bd5253892f74b8b1ef} 
+bool ENG\+\_\+\+API Light\+::render (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}.
+
+\Hypertarget{class_eng_1_1_light_a3bebe6d4a236e88b52721a7e896bd938}\index{Eng::Light@{Eng::Light}!setTransform@{setTransform}}
+\index{setTransform@{setTransform}!Eng::Light@{Eng::Light}}
+\doxysubsubsection{\texorpdfstring{setTransform()}{setTransform()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_light_a3bebe6d4a236e88b52721a7e896bd938} 
+void ENG\+\_\+\+API Light\+::set\+Transform (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{light_8cpp}{light.\+cpp}}\end{DoxyCompactItemize}

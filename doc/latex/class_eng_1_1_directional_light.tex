@@ -1,0 +1,145 @@
+\doxysection{Eng\+::Directional\+Light Class Reference}
+\hypertarget{class_eng_1_1_directional_light}{}\label{class_eng_1_1_directional_light}\index{Eng::DirectionalLight@{Eng::DirectionalLight}}
+Inheritance diagram for Eng\+::Directional\+Light\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=4.000000cm]{class_eng_1_1_directional_light}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_directional_light_a8bf43ee03541481869947c87ae4e6cbe}\label{class_eng_1_1_directional_light_a8bf43ee03541481869947c87ae4e6cbe} 
+{\bfseries Directional\+Light} (const std\+::string name, const int light\+Number, const glm\+::vec4 ambient, const glm\+::vec4 diffuse, const glm\+::vec4 specular)
+\item 
+bool \mbox{\hyperlink{class_eng_1_1_directional_light_a03e3dc224eee7b6c0b7941f6c9c84f80}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+void \mbox{\hyperlink{class_eng_1_1_directional_light_a74f3a5dd9bfe20aa6e8ed8620a0b261c}{set\+Transform}} (glm\+::mat4 transform) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Light} (const std\+::string name, const int light\+Number, const glm\+::vec4 ambient, const glm\+::vec4 diffuse, const glm\+::vec4 specular)
+\item 
+int {\bfseries get\+Light\+Number} ()
+\item 
+void {\bfseries set\+Position} ()
+\item 
+void {\bfseries set\+Position} (glm\+::vec3 pos)
+\item 
+glm\+::vec3 {\bfseries get\+Position} ()
+\item 
+float {\bfseries get\+Constant\+Attenuation} ()
+\item 
+float {\bfseries get\+Linear\+Attenuation} ()
+\item 
+float {\bfseries get\+Quadratic\+Attenuation} ()
+\item 
+void {\bfseries set\+Constant\+Attenuation} (float constant\+Attenuation)
+\item 
+void {\bfseries set\+Linear\+Attenuation} (float linear\+Attenuation)
+\item 
+void {\bfseries set\+Quadratic\+Attenuation} (float quadratic\+Attenuation)
+\item 
+void {\bfseries set\+Intensity} (float intensity)
+\item 
+void {\bfseries set\+Color} (glm\+::vec3 color)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Node} (std\+::string name)
+\item 
+glm\+::mat4 {\bfseries get\+Transform} () const
+\item 
+glm\+::mat4 {\bfseries get\+Final\+Matrix} () const
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Child\+At} (int index)
+\item 
+glm\+::vec3 {\bfseries get\+World\+Position} () const
+\item 
+virtual void {\bfseries set\+World\+Position} (glm\+::vec3 position)
+\item 
+bool {\bfseries add\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+bool {\bfseries remove\+Child} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}child)
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries get\+Children} ()
+\item 
+void {\bfseries set\+Children} (std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} $>$ children)
+\item 
+unsigned int {\bfseries get\+Number\+Of\+Children} ()
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Parent} ()
+\item 
+void {\bfseries set\+Parent} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}parent)
+\item 
+void {\bfseries set\+Scale} (float scale)
+\item 
+float {\bfseries get\+Scale} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_directional_light_a2fec7c9b988b195c498b4c2c9956ae6f}\label{class_eng_1_1_directional_light_a2fec7c9b988b195c498b4c2c9956ae6f} 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\item 
+static int {\bfseries get\+Next\+Light\+Number} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_directional_light_a03e3dc224eee7b6c0b7941f6c9c84f80}\index{Eng::DirectionalLight@{Eng::DirectionalLight}!render@{render}}
+\index{render@{render}!Eng::DirectionalLight@{Eng::DirectionalLight}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_directional_light_a03e3dc224eee7b6c0b7941f6c9c84f80} 
+bool ENG\+\_\+\+API Directional\+Light\+::render (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}.
+
+\Hypertarget{class_eng_1_1_directional_light_a74f3a5dd9bfe20aa6e8ed8620a0b261c}\index{Eng::DirectionalLight@{Eng::DirectionalLight}!setTransform@{setTransform}}
+\index{setTransform@{setTransform}!Eng::DirectionalLight@{Eng::DirectionalLight}}
+\doxysubsubsection{\texorpdfstring{setTransform()}{setTransform()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_directional_light_a74f3a5dd9bfe20aa6e8ed8620a0b261c} 
+void ENG\+\_\+\+API Directional\+Light\+::set\+Transform (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{directional_light_8cpp}{directional\+Light.\+cpp}}\end{DoxyCompactItemize}

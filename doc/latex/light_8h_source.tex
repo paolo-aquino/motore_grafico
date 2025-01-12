@@ -1,0 +1,51 @@
+\doxysection{light.\+h}
+\hypertarget{light_8h_source}{}\label{light_8h_source}\index{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/light.h@{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/light.h}}
+\mbox{\hyperlink{light_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }ENG\_API\ \mbox{\hyperlink{class_light}{Light}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}}
+\DoxyCodeLine{00013\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:\textcolor{comment}{//}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{class_light}{Light}}(\textcolor{keyword}{const}\ std::string\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ lightNumber,\ \textcolor{keyword}{const}\ glm::vec4\ ambient,\ \textcolor{keyword}{const}\ glm::vec4\ diffuse,\ \textcolor{keyword}{const}\ glm::vec4\ specular);}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{class_light}{\string~Light}}();}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ getLightNumber();}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ setPosition();}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ setPosition(glm::vec3\ pos);}
+\DoxyCodeLine{00022\ \ \ \ \ glm::vec3\ getPosition();}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{float}\ getConstantAttenuation();}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{float}\ getLinearAttenuation();}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{float}\ getQuadraticAttenuation();}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ setConstantAttenuation(\textcolor{keywordtype}{float}\ constantAttenuation);}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ setLinearAttenuation(\textcolor{keywordtype}{float}\ linearAttenuation);}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ setQuadraticAttenuation(\textcolor{keywordtype}{float}\ quadraticAttenuation);}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ setIntensity(\textcolor{keywordtype}{float}\ intensity);}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ render(glm::mat4\ transform,\ \textcolor{keywordtype}{void}*\ data)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ setTransform(glm::mat4\ transform)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ setColor(glm::vec3\ color);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ test();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ getNextLightNumber();}
+\DoxyCodeLine{00038\ \ \ \ \ }
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ nextNumber;\ \ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ m\_lightNumber;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ glm::vec4\ m\_ambient;\ \ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \ \ glm::vec4\ m\_diffuse;\ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \ \ glm::vec4\ m\_specular;\ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ glm::vec3\ m\_position;\ \ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{float}\ m\_constantAttenuation;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{float}\ m\_linearAttenuation;}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{float}\ m\_quadraticAttenuation;}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{float}\ m\_intensity;}
+\DoxyCodeLine{00053\ \};}
+
+\end{DoxyCode}

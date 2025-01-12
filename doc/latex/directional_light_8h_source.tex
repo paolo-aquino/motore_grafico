@@ -1,0 +1,23 @@
+\doxysection{directional\+Light.\+h}
+\hypertarget{directional_light_8h_source}{}\label{directional_light_8h_source}\index{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/directionalLight.h@{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/directionalLight.h}}
+\mbox{\hyperlink{directional_light_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }ENG\_API\ \mbox{\hyperlink{class_directional_light}{DirectionalLight}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_light}{Eng::Light}}\ \{}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{public}:\ \textcolor{comment}{//}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{class_directional_light}{DirectionalLight}}(\textcolor{keyword}{const}\ std::string\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ lightNumber,\ \textcolor{keyword}{const}\ glm::vec4\ ambient,\ \textcolor{keyword}{const}\ glm::vec4\ diffuse,\ \textcolor{keyword}{const}\ glm::vec4\ specular);}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{class_directional_light}{\string~DirectionalLight}}();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ render(glm::mat4\ transform,\ \textcolor{keywordtype}{void}*\ data)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ setTransform(glm::mat4\ transform)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ test();}
+\DoxyCodeLine{00025\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,30 @@
+\doxysection{object.\+h}
+\hypertarget{object_8h_source}{}\label{object_8h_source}\index{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/object.h@{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/object.h}}
+\mbox{\hyperlink{object_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }ENG\_API\ \mbox{\hyperlink{class_object}{Object}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:\ }
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{class_object}{Object}}(std::string\ name);}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{class_object}{Object}}();}
+\DoxyCodeLine{00018\ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ getId();}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ setId(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00021\ \ \ \ \ std::string\ getName();}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ setName(std::string\ name);}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ render(glm::mat4\ transform,\ \textcolor{keywordtype}{void}*\ data)\ =\ 0;}
+\DoxyCodeLine{00024\ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \textcolor{keyword}{static}\ test();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{private}:\ \textcolor{comment}{//}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ idCounter;}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ getNextId();}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ m\_id;}
+\DoxyCodeLine{00034\ \ \ \ \ std::string\ m\_name;}
+\DoxyCodeLine{00035\ \};}
+
+\end{DoxyCode}

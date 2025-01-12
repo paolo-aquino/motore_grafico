@@ -1,0 +1,95 @@
+\doxysection{Eng\+::List Class Reference}
+\hypertarget{class_eng_1_1_list}{}\label{class_eng_1_1_list}\index{Eng::List@{Eng::List}}
+Inheritance diagram for Eng\+::List\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_eng_1_1_list}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_list_afa0983c651ba5afe22dae132b61a7dd2}\label{class_eng_1_1_list_afa0983c651ba5afe22dae132b61a7dd2} 
+void {\bfseries add\+Entry} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}node)
+\item 
+\Hypertarget{class_eng_1_1_list_aafbc25b9f61bdd83079e8ebd8839db16}\label{class_eng_1_1_list_aafbc25b9f61bdd83079e8ebd8839db16} 
+void {\bfseries pop\+Entry} ()
+\item 
+bool \mbox{\hyperlink{class_eng_1_1_list_ac04baccc2de41db33e2869239b0e527f}{render}} (glm\+::mat4 transform, void \texorpdfstring{$\ast$}{*}data) override
+\item 
+\Hypertarget{class_eng_1_1_list_a62473df641380744a906c13b4eb1ade1}\label{class_eng_1_1_list_a62473df641380744a906c13b4eb1ade1} 
+void {\bfseries clear} ()
+\item 
+\Hypertarget{class_eng_1_1_list_aa9a0bc6ab1905664b4e4e8e873e91e02}\label{class_eng_1_1_list_aa9a0bc6ab1905664b4e4e8e873e91e02} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Object} (int index)
+\item 
+\Hypertarget{class_eng_1_1_list_aa35eaddba1360adeb25387262d31d74e}\label{class_eng_1_1_list_aa35eaddba1360adeb25387262d31d74e} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Object\+By\+Id} (int id)
+\item 
+\Hypertarget{class_eng_1_1_list_ab0789da0d0b02049cb8f449a8482652b}\label{class_eng_1_1_list_ab0789da0d0b02049cb8f449a8482652b} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Object\+By\+Name} (std\+::string name)
+\item 
+\Hypertarget{class_eng_1_1_list_a2ad85d293ef639f28d18e1d1f6c72f6d}\label{class_eng_1_1_list_a2ad85d293ef639f28d18e1d1f6c72f6d} 
+int {\bfseries size} ()
+\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_list_a07ecdcf4de372f6407a8e17079b65586}{remove\+Node\+By\+ID}} (int ID)
+\begin{DoxyCompactList}\small\item\em Remove from the rendering list the node with the given id. \end{DoxyCompactList}\item 
+\Hypertarget{class_eng_1_1_list_ab6c13e9c5f09854b25371afb53a796aa}\label{class_eng_1_1_list_ab6c13e9c5f09854b25371afb53a796aa} 
+void {\bfseries add\+Node} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}node)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Object} (std\+::string name)
+\item 
+unsigned int {\bfseries get\+Id} ()
+\item 
+void {\bfseries set\+Id} (unsigned int id)
+\item 
+std\+::string {\bfseries get\+Name} ()
+\item 
+void {\bfseries set\+Name} (std\+::string name)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_eng_1_1_list_a259615df855bdcd0fd737c6bbda0f92a}\label{class_eng_1_1_list_a259615df855bdcd0fd737c6bbda0f92a} 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+static void {\bfseries test} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_list_a07ecdcf4de372f6407a8e17079b65586}\index{Eng::List@{Eng::List}!removeNodeByID@{removeNodeByID}}
+\index{removeNodeByID@{removeNodeByID}!Eng::List@{Eng::List}}
+\doxysubsubsection{\texorpdfstring{removeNodeByID()}{removeNodeByID()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_list_a07ecdcf4de372f6407a8e17079b65586} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} ENG\+\_\+\+API \texorpdfstring{$\ast$}{*} List\+::remove\+Node\+By\+ID (\begin{DoxyParamCaption}\item[{int}]{ID}{}\end{DoxyParamCaption})}
+
+
+
+Remove from the rendering list the node with the given id. 
+
+\begin{DoxyReturn}{Returns}
+return the removed Node\texorpdfstring{$\ast$}{*}. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_list_ac04baccc2de41db33e2869239b0e527f}\index{Eng::List@{Eng::List}!render@{render}}
+\index{render@{render}!Eng::List@{Eng::List}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_list_ac04baccc2de41db33e2869239b0e527f} 
+bool ENG\+\_\+\+API List\+::render (\begin{DoxyParamCaption}\item[{glm\+::mat4}]{transform}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/list.\+cpp\end{DoxyCompactItemize}

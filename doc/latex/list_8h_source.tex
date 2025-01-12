@@ -1,0 +1,32 @@
+\doxysection{list.\+h}
+\hypertarget{list_8h_source}{}\label{list_8h_source}\index{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/list.h@{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/list.h}}
+\mbox{\hyperlink{list_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }ENG\_API\ \mbox{\hyperlink{class_list}{List}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_object}{Eng::Object}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:\textcolor{comment}{//}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{class_list}{List}}()\ \{\}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ addEntry(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ node);}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ popEntry();}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ render(glm::mat4\ transform,\ \textcolor{keywordtype}{void}*\ data)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ clear();}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ getObject(\textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ getObjectById(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ getObjectByName(std::string\ name);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ size();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ \mbox{\hyperlink{class_list_a2855e8ab8b67f6f7203fe9e805167b6c}{removeNodeByID}}(\textcolor{keywordtype}{int}\ ID);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ addNode(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ node);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \textcolor{keyword}{static}\ test();}
+\DoxyCodeLine{00036\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ \ \ std::list<Eng::Node*>\ m\_objectsList;}
+\DoxyCodeLine{00038\ \};}
+
+\end{DoxyCode}

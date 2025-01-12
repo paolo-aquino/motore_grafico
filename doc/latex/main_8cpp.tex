@@ -1,0 +1,398 @@
+\doxysection{C\+:/\+Users/paolo/\+Desktop/\+Git-\/\+Progetti/cg/\+CLASSES/main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/main.cpp@{C:/Users/paolo/Desktop/Git-\/Progetti/cg/CLASSES/main.cpp}}
+
+
+Client application (that uses the graphics engine)  
+
+
+{\ttfamily \#include "{}main.\+h"{}}\newline
+{\ttfamily \#include "{}engine.\+h"{}}\newline
+{\ttfamily \#include "{}position.\+h"{}}\newline
+{\ttfamily \#include "{}move.\+h"{}}\newline
+{\ttfamily \#include $<$regex$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$glm/gtx/string\+\_\+cast.\+hpp$>$}\newline
+{\ttfamily \#include $<$stack$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_af0052ba4a8d3a184c3baa17ec82c6c28}\label{main_8cpp_af0052ba4a8d3a184c3baa17ec82c6c28} 
+\#define {\bfseries PLAYGROUND\+\_\+\+SIZE}~6
+\item 
+\Hypertarget{main_8cpp_ad51ded0bbd705f02f73fc60c0b721ced}\label{main_8cpp_ad51ded0bbd705f02f73fc60c0b721ced} 
+\#define {\bfseries BLOCK\+\_\+\+SIZE}~2.\+25f
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_a378c0ba84355be4faf7c29b4050b28af}\label{main_8cpp_a378c0ba84355be4faf7c29b4050b28af} 
+\mbox{\hyperlink{class_position}{Position}} {\bfseries parse\+Cell\+Name} (const std\+::string \&cell\+Name)
+\item 
+\Hypertarget{main_8cpp_ac48076c03772e383f525fa180a1f745c}\label{main_8cpp_ac48076c03772e383f525fa180a1f745c} 
+\mbox{\hyperlink{class_position}{Position}} {\bfseries is\+Node\+On\+Chessboard} (int id, int n=1)
+\item 
+\Hypertarget{main_8cpp_aee3097bb779596cc4d1f200dbf3425b7}\label{main_8cpp_aee3097bb779596cc4d1f200dbf3425b7} 
+void {\bfseries set\+Board} ()
+\item 
+\Hypertarget{main_8cpp_aabe40237e86373b52cf2a259f7c8ce89}\label{main_8cpp_aabe40237e86373b52cf2a259f7c8ce89} 
+void {\bfseries keyboard\+Callback} (unsigned char key, int x, int y)
+\item 
+void \mbox{\hyperlink{main_8cpp_ac83cd8167196272436d156f148654095}{special\+Callback}} (int key, int x, int y)
+\item 
+\Hypertarget{main_8cpp_a4192c96fda10e6227a6ed0cb403648b8}\label{main_8cpp_a4192c96fda10e6227a6ed0cb403648b8} 
+void {\bfseries handle\+Window\+Resize} (int w, int h)
+\item 
+\Hypertarget{main_8cpp_a034614e6b817f98d8c58bdb4e9ebccc3}\label{main_8cpp_a034614e6b817f98d8c58bdb4e9ebccc3} 
+void {\bfseries get\+Picked\+Object} (\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}n, bool mouse\+Pressed)
+\item 
+\Hypertarget{main_8cpp_a303abbef458e8ddd7894c80b4c07d12f}\label{main_8cpp_a303abbef458e8ddd7894c80b4c07d12f} 
+void {\bfseries traverse\+And\+Add\+To\+Node\+Matrix} (\mbox{\hyperlink{class_eng_1_1_list}{List}} \texorpdfstring{$\ast$}{*}list)
+\item 
+\Hypertarget{main_8cpp_a75e03afeaf9e13a6399279ed36c0c59f}\label{main_8cpp_a75e03afeaf9e13a6399279ed36c0c59f} 
+void {\bfseries move\+Up} ()
+\item 
+\Hypertarget{main_8cpp_a486267210dfc8118e23e6b1bc6090286}\label{main_8cpp_a486267210dfc8118e23e6b1bc6090286} 
+void {\bfseries move\+Down} ()
+\item 
+\Hypertarget{main_8cpp_a7a5379770a3d9a90ee4d827046d26eb0}\label{main_8cpp_a7a5379770a3d9a90ee4d827046d26eb0} 
+void {\bfseries move\+Left} ()
+\item 
+\Hypertarget{main_8cpp_a8f1aff0fabeb87f42932d5ce436f4d5c}\label{main_8cpp_a8f1aff0fabeb87f42932d5ce436f4d5c} 
+void {\bfseries move\+Right} ()
+\item 
+\Hypertarget{main_8cpp_a17ba1f023464e5900f74c3ea25ba847a}\label{main_8cpp_a17ba1f023464e5900f74c3ea25ba847a} 
+void {\bfseries update\+Blinking} (int value)
+\item 
+\Hypertarget{main_8cpp_a2c1829df1074752357df097890598080}\label{main_8cpp_a2c1829df1074752357df097890598080} 
+void {\bfseries make\+Object\+Blink} (\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}obj)
+\item 
+\Hypertarget{main_8cpp_a4f497cfa51ac1e6686c2e72f72521e4e}\label{main_8cpp_a4f497cfa51ac1e6686c2e72f72521e4e} 
+void {\bfseries reset\+Emission} ()
+\item 
+\Hypertarget{main_8cpp_a04614f6002558a1e466911bb8142c779}\label{main_8cpp_a04614f6002558a1e466911bb8142c779} 
+void {\bfseries accept\+Move} ()
+\item 
+\Hypertarget{main_8cpp_a02d5fa6b14e221f3012a794b905be166}\label{main_8cpp_a02d5fa6b14e221f3012a794b905be166} 
+void {\bfseries cancel} ()
+\item 
+\Hypertarget{main_8cpp_ab45b3e9d2891024fed3cf08791556707}\label{main_8cpp_ab45b3e9d2891024fed3cf08791556707} 
+void {\bfseries save\+Move} (\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}node)
+\item 
+\Hypertarget{main_8cpp_a0e1e7804a53f6d62efc72c9bdbec8571}\label{main_8cpp_a0e1e7804a53f6d62efc72c9bdbec8571} 
+void {\bfseries undo} ()
+\item 
+\Hypertarget{main_8cpp_a93c48d6ed036e1a381be53ac67643284}\label{main_8cpp_a93c48d6ed036e1a381be53ac67643284} 
+void {\bfseries redo} ()
+\item 
+\Hypertarget{main_8cpp_a6cfbed0f65b24e642032d8ad830956aa}\label{main_8cpp_a6cfbed0f65b24e642032d8ad830956aa} 
+void {\bfseries toggle\+Pieces} (\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*}n=nullptr)
+\item 
+\Hypertarget{main_8cpp_a965a3f1d5a223d8127714e8ed944cc7c}\label{main_8cpp_a965a3f1d5a223d8127714e8ed944cc7c} 
+void {\bfseries toggle\+Point\+Light} ()
+\item 
+\Hypertarget{main_8cpp_a7d47029fdacdd0243d76e4e5a2db4c73}\label{main_8cpp_a7d47029fdacdd0243d76e4e5a2db4c73} 
+void {\bfseries toggle\+Spot\+Light} ()
+\item 
+\Hypertarget{main_8cpp_ac543bd67fd980733bc6675e841327519}\label{main_8cpp_ac543bd67fd980733bc6675e841327519} 
+void {\bfseries set\+Light\+Color} (const glm\+::vec3 \&color)
+\item 
+\Hypertarget{main_8cpp_a17c41906c63d4fc50ed6fa41658771c4}\label{main_8cpp_a17c41906c63d4fc50ed6fa41658771c4} 
+{\footnotesize template$<$typename T $>$ }\\T \texorpdfstring{$\ast$}{*} {\bfseries find\+Light} (\mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}} \texorpdfstring{$\ast$}{*}node, std\+::string name)
+\item 
+\Hypertarget{main_8cpp_ae65c58da9004dab19acf5351515ecc02}\label{main_8cpp_ae65c58da9004dab19acf5351515ecc02} 
+void {\bfseries update\+FPS} (int value)
+\item 
+\Hypertarget{main_8cpp_adad4addcdf386897fe250a09c2bd4cc0}\label{main_8cpp_adad4addcdf386897fe250a09c2bd4cc0} 
+void {\bfseries rotate\+Camera} (int value)
+\item 
+\Hypertarget{main_8cpp_af1da485d5e916cab92843fd47fe467d2}\label{main_8cpp_af1da485d5e916cab92843fd47fe467d2} 
+void {\bfseries rotate\+Ligth} (int value)
+\item 
+\Hypertarget{main_8cpp_a11c9ebd6c61919361f74a10863c83f4a}\label{main_8cpp_a11c9ebd6c61919361f74a10863c83f4a} 
+std\+::string {\bfseries get\+Separator} ()
+\item 
+\Hypertarget{main_8cpp_a1dde55beb6e914c4bcce1d474a260d61}\label{main_8cpp_a1dde55beb6e914c4bcce1d474a260d61} 
+void {\bfseries load\+Scene} ()
+\item 
+\Hypertarget{main_8cpp_a98b6108d51860c7bb7fd19202551aadc}\label{main_8cpp_a98b6108d51860c7bb7fd19202551aadc} 
+void {\bfseries load\+Cameras} ()
+\item 
+\Hypertarget{main_8cpp_af1de076469d08f717d537d1b6b028566}\label{main_8cpp_af1de076469d08f717d537d1b6b028566} 
+void {\bfseries reset\+Game} ()
+\item 
+\Hypertarget{main_8cpp_a5dcb537699bebb9e9db36ab19c5aacf7}\label{main_8cpp_a5dcb537699bebb9e9db36ab19c5aacf7} 
+void {\bfseries run\+Tests} ()
+\item 
+\Hypertarget{main_8cpp_a02fd73d861ef2e4aabb38c0c9ff82947}\label{main_8cpp_a02fd73d861ef2e4aabb38c0c9ff82947} 
+void {\bfseries init} ()
+\item 
+int \mbox{\hyperlink{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_aba7128b392386caf1c31679b9df2bfdf}\label{main_8cpp_aba7128b392386caf1c31679b9df2bfdf} 
+\mbox{\hyperlink{class_eng_1_1_base}{Base}} \& {\bfseries eng} = Base\+::get\+Instance()
+\item 
+\Hypertarget{main_8cpp_ae10a2a27996ec23a89e0b92de62ef7ca}\label{main_8cpp_ae10a2a27996ec23a89e0b92de62ef7ca} 
+bool {\bfseries EXIT} = false
+\item 
+\Hypertarget{main_8cpp_a8f40ead2c597ff5242d8ed7c85c4ff6e}\label{main_8cpp_a8f40ead2c597ff5242d8ed7c85c4ff6e} 
+bool {\bfseries hide\+HUD} = false
+\item 
+\Hypertarget{main_8cpp_a4e8f7f4a2989e114369f005ac4133581}\label{main_8cpp_a4e8f7f4a2989e114369f005ac4133581} 
+std\+::string {\bfseries path\+Name} = "{}scene"{} + get\+Separator() + "{}scene.\+ovo"{}
+\item 
+\Hypertarget{main_8cpp_ac30fed21fe991cc8475ce543929f8b72}\label{main_8cpp_ac30fed21fe991cc8475ce543929f8b72} 
+std\+::string {\bfseries title} = "{}Chess"{}
+\item 
+\Hypertarget{main_8cpp_a2474a5474cbff19523a51eb1de01cda4}\label{main_8cpp_a2474a5474cbff19523a51eb1de01cda4} 
+int {\bfseries width} = 640
+\item 
+\Hypertarget{main_8cpp_ad12fc34ce789bce6c8a05d8a17138534}\label{main_8cpp_ad12fc34ce789bce6c8a05d8a17138534} 
+int {\bfseries height} = 480
+\item 
+\Hypertarget{main_8cpp_a78ccac598d091a161e6c2cb79411d8a2}\label{main_8cpp_a78ccac598d091a161e6c2cb79411d8a2} 
+int {\bfseries fc}
+\item 
+\Hypertarget{main_8cpp_a45b67662d620a977a2cfe519f7ab6273}\label{main_8cpp_a45b67662d620a977a2cfe519f7ab6273} 
+int {\bfseries fps}
+\item 
+\Hypertarget{main_8cpp_a2f1b2656443207180906da012a4fbd2f}\label{main_8cpp_a2f1b2656443207180906da012a4fbd2f} 
+\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*} {\bfseries picked\+Object} = nullptr
+\item 
+\Hypertarget{main_8cpp_a4eaf430a40d9371357afa32454b4e116}\label{main_8cpp_a4eaf430a40d9371357afa32454b4e116} 
+std\+::string {\bfseries picked\+Object\+Name} \{\}
+\item 
+\Hypertarget{main_8cpp_ad7eb9adfce498e2f7c9262d6c6f803ff}\label{main_8cpp_ad7eb9adfce498e2f7c9262d6c6f803ff} 
+glm\+::vec4 {\bfseries last\+Object\+Emission}
+\item 
+\Hypertarget{main_8cpp_a399ff0c757d88aeaa2439212f073f380}\label{main_8cpp_a399ff0c757d88aeaa2439212f073f380} 
+bool {\bfseries blink} = false
+\item 
+\Hypertarget{main_8cpp_a8ca07da7c111ad6b932ec5b80bd2d8c8}\label{main_8cpp_a8ca07da7c111ad6b932ec5b80bd2d8c8} 
+bool {\bfseries blinker\+Timer\+Started} = false
+\item 
+\Hypertarget{main_8cpp_a308fc1c65074944b165c745205961246}\label{main_8cpp_a308fc1c65074944b165c745205961246} 
+bool {\bfseries blinking} = false
+\item 
+\Hypertarget{main_8cpp_aea70e28920facaa69254e4f391704e01}\label{main_8cpp_aea70e28920facaa69254e4f391704e01} 
+int {\bfseries toggled\+Black\+View} = 1
+\item 
+\Hypertarget{main_8cpp_a0ab852a6e89fc2abc057d39a030d5a49}\label{main_8cpp_a0ab852a6e89fc2abc057d39a030d5a49} 
+\mbox{\hyperlink{class_camera}{Camera}} {\bfseries c1} \{ "{}camera1"{} \}
+\item 
+\Hypertarget{main_8cpp_af80927300c42b844e1d0462cdfc4f5b3}\label{main_8cpp_af80927300c42b844e1d0462cdfc4f5b3} 
+\mbox{\hyperlink{class_camera}{Camera}} {\bfseries c2} \{ "{}camera2"{} \}
+\item 
+\Hypertarget{main_8cpp_a77423e76b152ba6b155f5b5aab3c5ca3}\label{main_8cpp_a77423e76b152ba6b155f5b5aab3c5ca3} 
+\mbox{\hyperlink{class_camera}{Camera}} {\bfseries c3} \{ "{}camera3"{} \}
+\item 
+\Hypertarget{main_8cpp_a29a47287cdbeb941a219099186a50933}\label{main_8cpp_a29a47287cdbeb941a219099186a50933} 
+\mbox{\hyperlink{class_camera}{Camera}} {\bfseries c4} \{ "{}camera4"{} \}
+\item 
+\Hypertarget{main_8cpp_a78c726b6d115e72aa63db4e3f850abb6}\label{main_8cpp_a78c726b6d115e72aa63db4e3f850abb6} 
+\mbox{\hyperlink{class_camera}{Camera}} {\bfseries c5} \{ "{}camera5"{} \}
+\item 
+\Hypertarget{main_8cpp_af3f5186de42f821a384ebdd375ddce2c}\label{main_8cpp_af3f5186de42f821a384ebdd375ddce2c} 
+bool {\bfseries is\+Point\+On} = true
+\item 
+\Hypertarget{main_8cpp_ab084eb4b7adbd77f0c9f1ecb6affce46}\label{main_8cpp_ab084eb4b7adbd77f0c9f1ecb6affce46} 
+bool {\bfseries is\+Spot\+On} = false
+\item 
+\Hypertarget{main_8cpp_a680058dd999385b9e0be8fc77dd9b5e0}\label{main_8cpp_a680058dd999385b9e0be8fc77dd9b5e0} 
+\mbox{\hyperlink{class_eng_1_1_point_light}{Point\+Light}} \texorpdfstring{$\ast$}{*} {\bfseries point} = nullptr
+\item 
+\Hypertarget{main_8cpp_ab33017ea5986cddef1bd4fec5d1af5b4}\label{main_8cpp_ab33017ea5986cddef1bd4fec5d1af5b4} 
+\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*} {\bfseries sun} = nullptr
+\item 
+\Hypertarget{main_8cpp_abdca3f76373823dce060d148803875b7}\label{main_8cpp_abdca3f76373823dce060d148803875b7} 
+\mbox{\hyperlink{class_eng_1_1_spot_light}{Spot\+Light}} \texorpdfstring{$\ast$}{*} {\bfseries spot1} = nullptr
+\item 
+\Hypertarget{main_8cpp_afcc7c407232afc350ba9bf78e9e12c28}\label{main_8cpp_afcc7c407232afc350ba9bf78e9e12c28} 
+\mbox{\hyperlink{class_eng_1_1_spot_light}{Spot\+Light}} \texorpdfstring{$\ast$}{*} {\bfseries spot2} = nullptr
+\item 
+\Hypertarget{main_8cpp_aa7691e45d485e2a76112c19e6dd3a02c}\label{main_8cpp_aa7691e45d485e2a76112c19e6dd3a02c} 
+\mbox{\hyperlink{class_eng_1_1_spot_light}{Spot\+Light}} \texorpdfstring{$\ast$}{*} {\bfseries spot3} = nullptr
+\item 
+\Hypertarget{main_8cpp_a445ee07afe3df432e532b20fec009e94}\label{main_8cpp_a445ee07afe3df432e532b20fec009e94} 
+\mbox{\hyperlink{class_position}{Position}} {\bfseries past\+Position} \{ -\/1,-\/1 \}
+\item 
+\Hypertarget{main_8cpp_ad1b997e4de9fd28f6608e10788c461bf}\label{main_8cpp_ad1b997e4de9fd28f6608e10788c461bf} 
+\mbox{\hyperlink{class_position}{Position}} {\bfseries current\+Position} \{ -\/1,-\/1 \}
+\item 
+\Hypertarget{main_8cpp_a0a4e496cf640c180dbb0c91178d34364}\label{main_8cpp_a0a4e496cf640c180dbb0c91178d34364} 
+\mbox{\hyperlink{class_position}{Position}} {\bfseries next\+Position} \{ -\/1,-\/1 \}
+\item 
+\Hypertarget{main_8cpp_a420415c6b665fb9669a388e0e96ceb02}\label{main_8cpp_a420415c6b665fb9669a388e0e96ceb02} 
+bool {\bfseries is\+Moving} = false
+\item 
+\Hypertarget{main_8cpp_a48799236c7e83c7ea68fa53cde237d02}\label{main_8cpp_a48799236c7e83c7ea68fa53cde237d02} 
+\mbox{\hyperlink{class_eng_1_1_node}{Node}} \texorpdfstring{$\ast$}{*} {\bfseries toggled\+Piece} = nullptr
+\item 
+\Hypertarget{main_8cpp_a88fa324efd81e76f1969f9c527ed32d4}\label{main_8cpp_a88fa324efd81e76f1969f9c527ed32d4} 
+std\+::stack$<$ \mbox{\hyperlink{class_move}{Move}} $>$ {\bfseries undo\+Stack}
+\item 
+\Hypertarget{main_8cpp_a72c93248c666951cf0d909e2c8b14834}\label{main_8cpp_a72c93248c666951cf0d909e2c8b14834} 
+std\+::stack$<$ \mbox{\hyperlink{class_move}{Move}} $>$ {\bfseries redo\+Stack}
+\item 
+\Hypertarget{main_8cpp_aa7a2b8ea2c784a4ad8b58a3262bb4f07}\label{main_8cpp_aa7a2b8ea2c784a4ad8b58a3262bb4f07} 
+const int {\bfseries BOARD\+\_\+\+SIZE} = 8
+\item 
+\Hypertarget{main_8cpp_a8adcd57e318ecb77a2ffe6ec188f005b}\label{main_8cpp_a8adcd57e318ecb77a2ffe6ec188f005b} 
+const int {\bfseries TILE\+\_\+\+SIZE} = 10
+\item 
+\Hypertarget{main_8cpp_af0380e8edbdaff655a37ac1dcd0e3c38}\label{main_8cpp_af0380e8edbdaff655a37ac1dcd0e3c38} 
+const int {\bfseries EMPTY} = 0
+\item 
+\Hypertarget{main_8cpp_adf69f925a4c317392b1c5b8c8297e87a}\label{main_8cpp_adf69f925a4c317392b1c5b8c8297e87a} 
+const int {\bfseries WHITE\+\_\+\+KING} = 1
+\item 
+\Hypertarget{main_8cpp_ab3564e6be24c3ead33b28e444f7b2e59}\label{main_8cpp_ab3564e6be24c3ead33b28e444f7b2e59} 
+const int {\bfseries WHITE\+\_\+\+QUEEN} = 2
+\item 
+\Hypertarget{main_8cpp_a47f6be3a2eb32d39dc4e41c941581072}\label{main_8cpp_a47f6be3a2eb32d39dc4e41c941581072} 
+const int {\bfseries WHITE\+\_\+\+ROOK} = 3
+\item 
+\Hypertarget{main_8cpp_a8d6ccdd5649877e14ca3922a368f300b}\label{main_8cpp_a8d6ccdd5649877e14ca3922a368f300b} 
+const int {\bfseries WHITE\+\_\+\+BISHOP} = 4
+\item 
+\Hypertarget{main_8cpp_afac4eeed097233d16af3369dab6ff60b}\label{main_8cpp_afac4eeed097233d16af3369dab6ff60b} 
+const int {\bfseries WHITE\+\_\+\+KNIGHT} = 5
+\item 
+\Hypertarget{main_8cpp_ae5f73c7187bccba04fb4f8504ed0ea9a}\label{main_8cpp_ae5f73c7187bccba04fb4f8504ed0ea9a} 
+const int {\bfseries WHITE\+\_\+\+PAWN} = 6
+\item 
+\Hypertarget{main_8cpp_a5c32b947af66a2d7806ca98d66f2bf2f}\label{main_8cpp_a5c32b947af66a2d7806ca98d66f2bf2f} 
+const int {\bfseries BLACK\+\_\+\+KING} = -\/1
+\item 
+\Hypertarget{main_8cpp_a650d6f35c5f7e7ef3c6b093940113efa}\label{main_8cpp_a650d6f35c5f7e7ef3c6b093940113efa} 
+const int {\bfseries BLACK\+\_\+\+QUEEN} = -\/2
+\item 
+\Hypertarget{main_8cpp_a62b670d37d226bb198a394f393b41779}\label{main_8cpp_a62b670d37d226bb198a394f393b41779} 
+const int {\bfseries BLACK\+\_\+\+ROOK} = -\/3
+\item 
+\Hypertarget{main_8cpp_a54f1a2b75c7c2aecaa1ee674ae600950}\label{main_8cpp_a54f1a2b75c7c2aecaa1ee674ae600950} 
+const int {\bfseries BLACK\+\_\+\+BISHOP} = -\/4
+\item 
+\Hypertarget{main_8cpp_a80cb4eceb24089d259dfad0ed8d8824e}\label{main_8cpp_a80cb4eceb24089d259dfad0ed8d8824e} 
+const int {\bfseries BLACK\+\_\+\+KNIGHT} = -\/5
+\item 
+\Hypertarget{main_8cpp_aaa3afde903b1b148f6931a962ac1b202}\label{main_8cpp_aaa3afde903b1b148f6931a962ac1b202} 
+const int {\bfseries BLACK\+\_\+\+PAWN} = -\/6
+\item 
+\Hypertarget{main_8cpp_a784444e796ad4206ca2b2d963e56daa1}\label{main_8cpp_a784444e796ad4206ca2b2d963e56daa1} 
+const glm\+::vec3 {\bfseries OFFSET\+\_\+\+CHESSBOARD\+\_\+\+PICES} \{ -\/4.\+0f, 0.\+0f, -\/4.\+0f \}
+\item 
+const int \mbox{\hyperlink{main_8cpp_aeeac583ca7fe95e130d1a0e131d5780b}{base\+\_\+board}} \mbox{[}BOARD\+\_\+\+SIZE\mbox{]}\mbox{[}BOARD\+\_\+\+SIZE\mbox{]}
+\item 
+\Hypertarget{main_8cpp_af3deb41098187a53ec1518351d5eb7df}\label{main_8cpp_af3deb41098187a53ec1518351d5eb7df} 
+int {\bfseries board} \mbox{[}BOARD\+\_\+\+SIZE\mbox{]}\mbox{[}BOARD\+\_\+\+SIZE\mbox{]}
+\item 
+const std\+::string \mbox{\hyperlink{main_8cpp_ad4db51b8e41a557a71537de32b5564d1}{PIECE\+\_\+\+NAME}} \mbox{[}$\,$\mbox{]}
+\item 
+const \mbox{\hyperlink{class_position}{Position}} \mbox{\hyperlink{main_8cpp_a7ae2990c1b4745e99bd3e2d578776059}{PIECE\+\_\+\+STARTING\+\_\+\+POSITION}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Client application (that uses the graphics engine) 
+
+\begin{DoxyAuthor}{Author}
+Paolo Aquino (C) SUPSI \mbox{[}\href{mailto:paolocesar.aquinoonofre@student.supsi.ch}{\texttt{ paolocesar.\+aquinoonofre@student.\+supsi.\+ch}}\mbox{]} 
+
+Alex Petralli (C) SUPSI \mbox{[}\href{mailto:alex.petralli@student.supsi.ch}{\texttt{ alex.\+petralli@student.\+supsi.\+ch}}\mbox{]} 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\mbox{[}$\,$\mbox{]}}\end{DoxyParamCaption})}
+
+Application entry point. 
+\begin{DoxyParams}{Parameters}
+{\em argc} & number of command-\/line arguments passed \\
+\hline
+{\em argv} & array containing up to argc passed arguments \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+error code (0 on success, error code otherwise) 
+\end{DoxyReturn}
+\Hypertarget{main_8cpp_ac83cd8167196272436d156f148654095}\index{main.cpp@{main.cpp}!specialCallback@{specialCallback}}
+\index{specialCallback@{specialCallback}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{specialCallback()}{specialCallback()}}
+{\footnotesize\ttfamily \label{main_8cpp_ac83cd8167196272436d156f148654095} 
+void special\+Callback (\begin{DoxyParamCaption}\item[{int}]{key}{, }\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})}
+
+This callback gets invoked when a special character on the keyboard gets pressed. 
+\begin{DoxyParams}{Parameters}
+{\em key} & pressed keyboard key as integer \\
+\hline
+{\em x} & mouse x position relative to the window when the key gets pressed \\
+\hline
+{\em y} & mouse y position relative to the window when the key gets pressed \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8cpp_aeeac583ca7fe95e130d1a0e131d5780b}\index{main.cpp@{main.cpp}!base\_board@{base\_board}}
+\index{base\_board@{base\_board}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{base\_board}{base\_board}}
+{\footnotesize\ttfamily \label{main_8cpp_aeeac583ca7fe95e130d1a0e131d5780b} 
+const int base\+\_\+board\mbox{[}BOARD\+\_\+\+SIZE\mbox{]}\mbox{[}BOARD\+\_\+\+SIZE\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_ROOK,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_ROOK\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_KNIGHT,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_KNIGHT\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_BISHOP,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_BISHOP\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_QUEEN,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_QUEEN\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_KING,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_KING\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_BISHOP,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_BISHOP\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_KNIGHT,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_KNIGHT\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ WHITE\_ROOK,\ WHITE\_PAWN,\ EMPTY,\ EMPTY,\ EMPTY,\ EMPTY,\ BLACK\_PAWN,\ BLACK\_ROOK\ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{main_8cpp_ad4db51b8e41a557a71537de32b5564d1}\index{main.cpp@{main.cpp}!PIECE\_NAME@{PIECE\_NAME}}
+\index{PIECE\_NAME@{PIECE\_NAME}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{PIECE\_NAME}{PIECE\_NAME}}
+{\footnotesize\ttfamily \label{main_8cpp_ad4db51b8e41a557a71537de32b5564d1} 
+const std\+::string PIECE\+\_\+\+NAME\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \ \textcolor{stringliteral}{"{}white\_king"{}},\ \textcolor{stringliteral}{"{}white\_queen"{}},\ \textcolor{stringliteral}{"{}white\_rook\_1"{}},\textcolor{stringliteral}{"{}white\_rook\_2"{}},\ \textcolor{stringliteral}{"{}white\_knight\_1"{}},\ \textcolor{stringliteral}{"{}white\_knight\_2"{}},\textcolor{stringliteral}{"{}white\_bishop\_1"{}},\ \textcolor{stringliteral}{"{}white\_bishop\_2"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{stringliteral}{"{}white\_pawn\_1"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_2"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_3"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_4"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_5"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_6"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_7"{}},\ \textcolor{stringliteral}{"{}white\_pawn\_8"{}},}
+\DoxyCodeLine{\ \ \ \ \ \textcolor{stringliteral}{"{}black\_king"{}},\ \textcolor{stringliteral}{"{}black\_queen"{}},\ \textcolor{stringliteral}{"{}black\_rook\_1"{}},\ \textcolor{stringliteral}{"{}black\_rook\_2"{}},\ \textcolor{stringliteral}{"{}black\_knight\_1"{}},\ \textcolor{stringliteral}{"{}black\_knight\_2"{}},\ \textcolor{stringliteral}{"{}black\_bishop\_1"{}},\ \textcolor{stringliteral}{"{}black\_bishop\_2"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{stringliteral}{"{}black\_pawn\_1"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_2"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_3"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_4"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_5"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_6"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_7"{}},\ \textcolor{stringliteral}{"{}black\_pawn\_8"{}}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{main_8cpp_a7ae2990c1b4745e99bd3e2d578776059}\index{main.cpp@{main.cpp}!PIECE\_STARTING\_POSITION@{PIECE\_STARTING\_POSITION}}
+\index{PIECE\_STARTING\_POSITION@{PIECE\_STARTING\_POSITION}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{PIECE\_STARTING\_POSITION}{PIECE\_STARTING\_POSITION}}
+{\footnotesize\ttfamily \label{main_8cpp_a7ae2990c1b4745e99bd3e2d578776059} 
+const \mbox{\hyperlink{class_position}{Position}} PIECE\+\_\+\+STARTING\+\_\+\+POSITION\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{class_position}{Position}}(4,0),\ \mbox{\hyperlink{class_position}{Position}}(3,0),\ \mbox{\hyperlink{class_position}{Position}}(0,0),\ \mbox{\hyperlink{class_position}{Position}}(7,0),\ \mbox{\hyperlink{class_position}{Position}}(1,0),\ \mbox{\hyperlink{class_position}{Position}}(6,0),\ \mbox{\hyperlink{class_position}{Position}}(2,0),\ \mbox{\hyperlink{class_position}{Position}}(5,0),}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{class_position}{Position}}(0,1),\ \mbox{\hyperlink{class_position}{Position}}(1,1),\ \mbox{\hyperlink{class_position}{Position}}(2,1),\ \mbox{\hyperlink{class_position}{Position}}(3,1),\ \mbox{\hyperlink{class_position}{Position}}(4,1),\ \mbox{\hyperlink{class_position}{Position}}(5,1),\ \mbox{\hyperlink{class_position}{Position}}(6,1),\ \mbox{\hyperlink{class_position}{Position}}(7,1),}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{class_position}{Position}}(4,7),\ \mbox{\hyperlink{class_position}{Position}}(3,7),\ \mbox{\hyperlink{class_position}{Position}}(0,7),\ \mbox{\hyperlink{class_position}{Position}}(7,7),\ \mbox{\hyperlink{class_position}{Position}}(1,7),\ \mbox{\hyperlink{class_position}{Position}}(6,7),\ \mbox{\hyperlink{class_position}{Position}}(2,7),\ \mbox{\hyperlink{class_position}{Position}}(5,7),}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{class_position}{Position}}(0,6),\ \mbox{\hyperlink{class_position}{Position}}(1,6),\ \mbox{\hyperlink{class_position}{Position}}(2,6),\ \mbox{\hyperlink{class_position}{Position}}(3,6),\ \mbox{\hyperlink{class_position}{Position}}(4,6),\ \mbox{\hyperlink{class_position}{Position}}(5,6),\ \mbox{\hyperlink{class_position}{Position}}(6,6),\ \mbox{\hyperlink{class_position}{Position}}(7,6)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}

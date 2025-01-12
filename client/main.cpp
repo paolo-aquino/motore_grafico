@@ -674,9 +674,11 @@ void keyboardCallback(unsigned char key, int x, int y) {
 		eng.setActiveCamera(&c3);
 		break;
 	case '4':
+		toggledBlackView = 2;
 		eng.setActiveCamera(&c4);
 		break;
 	case '5':
+		toggledBlackView = 2;
 		eng.setActiveCamera(&c5);
 		break;
 
