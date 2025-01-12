@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1736641382 source:/home/paolo/Desktop/Git_Progetti/cg/client/main.cpp
+1736643313 source:/home/paolo/Desktop/Git_Progetti/cg/client/main.cpp
 	"main.h"
 	"engine.h"
 	"position.h"
@@ -1073,21 +1073,21 @@
 
 1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//list.h
 
-1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//material.h
+1736642020 /home/paolo/Desktop/Git_Progetti/cg/engine//material.h
 
 1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//mesh.h
 
 1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//camera.h
 
-1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//light.h
+1736642020 /home/paolo/Desktop/Git_Progetti/cg/engine//light.h
 
 1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//shadow.h
 
-1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//pointLight.h
+1736642020 /home/paolo/Desktop/Git_Progetti/cg/engine//pointLight.h
 
-1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//spotLight.h
+1736642020 /home/paolo/Desktop/Git_Progetti/cg/engine//spotLight.h
 
-1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//directionalLight.h
+1736642020 /home/paolo/Desktop/Git_Progetti/cg/engine//directionalLight.h
 
 1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//ovoReader.h
 

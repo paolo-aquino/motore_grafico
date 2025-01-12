@@ -122,7 +122,7 @@ bool EXIT = false;
 bool hideHUD = false;
 
 //".." + getSeparator() +
-std::string pathName = "scene" + getSeparator() + "scene.ovo";
+std::string pathName = "./scene" + getSeparator() + "scene.ovo";
 
 // Initial window
 std::string title = "Chess";
