@@ -28,6 +28,13 @@ Execute `Chess.exe`
 
 #### Linux
 
-Go to: ` demo > linux > rush-hour`
+Open: `linux_baseline.workspace` on Code::Blocks IDE
 
-And execute the `rush-hour` executable from a terminal. 
+Select `Debug` or `Release`
+
+Clean and build the `engine` project
+Clean and build the `client` project
+
+Go to: ` demo > linux > debug/release `
+
+And execute the the following command `./Chess` from a terminal. 
