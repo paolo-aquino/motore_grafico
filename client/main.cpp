@@ -124,7 +124,7 @@ bool hideHUD = false;
 //".." + getSeparator() +
 std::string pathName = "scene" + getSeparator() + "scene.ovo";
 
-// Initial window 
+// Initial window
 std::string title = "Chess";
 int width = 640;
 int height = 480;
@@ -968,6 +968,8 @@ void traverseAndAddToNodeMatrix(List* list) {
 
 				}
 			}
+
+			/*
 			if (nodeName == "Window") {
 				Mesh* mesh = dynamic_cast<Mesh*>(node);
 				if (mesh) {
@@ -993,6 +995,7 @@ void traverseAndAddToNodeMatrix(List* list) {
 					}
 				}
 			}
+			*/
 		}
 		i++;
 		node = list->getObject(i);
@@ -1027,12 +1030,12 @@ T* findLight(Eng::List* node, std::string name) {
 }
 
 void resetGame()
-{	
-	
+{
+
 	while (!redoStack.empty()) {
 		redoStack.pop();
 	}
-	
+
 	while (!undoStack.empty()) {
 		undoStack.pop();
 	}

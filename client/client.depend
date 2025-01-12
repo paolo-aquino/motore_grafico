@@ -1,17 +1,19 @@
 # depslib dependency file v1.0
-1736525540 source:/home/paolo/Desktop/Git_Progetti/cg/client/main.cpp
+1736641030 source:/home/paolo/Desktop/Git_Progetti/cg/client/main.cpp
 	"main.h"
 	"engine.h"
 	"position.h"
+	"move.h"
 	<regex>
 	<random>
 	<iostream>
 	<fstream>
 	<glm/gtx/string_cast.hpp>
+	<stack>
 
-1736525515 /home/paolo/Desktop/Git_Progetti/cg/client/main.h
+1736622481 /home/paolo/Desktop/Git_Progetti/cg/client/main.h
 
-1736530602 /home/paolo/Desktop/Git_Progetti/cg/engine//engine.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//engine.h
 	<list>
 	<iostream>
 	<memory>
@@ -38,7 +40,6 @@
 	"mesh.h"
 	"camera.h"
 	"light.h"
-	"shadow.h"
 	"pointLight.h"
 	"spotLight.h"
 	"directionalLight.h"
@@ -1062,48 +1063,50 @@
 	<wchar.h>
 	<inttypes.h>
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//vertex.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//vertex.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//object.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//object.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//texture.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//texture.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//node.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//node.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//list.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//list.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//material.h
+1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//material.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//mesh.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//mesh.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//camera.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//camera.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//light.h
+1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//light.h
 
 1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//shadow.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//pointLight.h
+1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//pointLight.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//spotLight.h
+1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//spotLight.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//directionalLight.h
+1736641030 /home/paolo/Desktop/Git_Progetti/cg/engine//directionalLight.h
 
-1736526962 /home/paolo/Desktop/Git_Progetti/cg/engine//ovoReader.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//ovoReader.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//ovLight.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//ovLight.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//ovMesh.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//ovMesh.h
 
-1736525540 /home/paolo/Desktop/Git_Progetti/cg/engine//ovObject.h
+1736622482 /home/paolo/Desktop/Git_Progetti/cg/engine//ovObject.h
 
-1736525515 /home/paolo/Desktop/Git_Progetti/cg/client/position.h
+1736622481 /home/paolo/Desktop/Git_Progetti/cg/client/position.h
 
-1736525515 source:/home/paolo/Desktop/Git_Progetti/cg/client/move.cpp
+1736622481 source:/home/paolo/Desktop/Git_Progetti/cg/client/move.cpp
 	"move.h"
 
-1736525515 /home/paolo/Desktop/Git_Progetti/cg/client/move.h
+1736622481 /home/paolo/Desktop/Git_Progetti/cg/client/move.h
 	"engine.h"
+	"position.h"
+	<iostream>
 
-1736525515 source:/home/paolo/Desktop/Git_Progetti/cg/client/position.cpp
+1736622481 source:/home/paolo/Desktop/Git_Progetti/cg/client/position.cpp
 	"position.h"
 

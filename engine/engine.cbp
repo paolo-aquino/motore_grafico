@@ -16,6 +16,7 @@
 				<Option createStaticLib="1" />
 				<Compiler>
 					<Add option="-Wall" />
+					<Add option="-fPIC" />
 					<Add option="-g" />
 					<Add option="-fPIC" />
 					<Add option="-DFREEGLUT_STATIC" />
@@ -48,6 +49,7 @@
 				<Option createStaticLib="1" />
 				<Compiler>
 					<Add option="-Wall" />
+					<Add option="-fPIC" />
 					<Add option="-DFREEGLUT_STATIC" />
 					<Add option="-DNDEBUG" />
 					<Add option="-DENGINE_EXPORTS" />
@@ -71,72 +73,68 @@
 		</Build>
 		<Unit filename="camera.cpp" />
 		<Unit filename="camera.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="directionalLight.cpp" />
 		<Unit filename="directionalLight.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="engine.cpp" />
 		<Unit filename="engine.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="light.cpp" />
 		<Unit filename="light.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="list.cpp" />
 		<Unit filename="list.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="material.cpp" />
 		<Unit filename="material.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="mesh.cpp" />
 		<Unit filename="mesh.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="node.cpp" />
 		<Unit filename="node.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="object.cpp" />
 		<Unit filename="object.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="ovLight.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="ovMesh.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="ovObject.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="ovoReader.cpp" />
 		<Unit filename="ovoReader.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="pointLight.cpp" />
 		<Unit filename="pointLight.h">
-			<Option target="Release x64" />
-		</Unit>
-		<Unit filename="shadow.cpp" />
-		<Unit filename="shadow.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="spotLight.cpp" />
 		<Unit filename="spotLight.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="texture.cpp" />
 		<Unit filename="texture.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="vertex.cpp" />
 		<Unit filename="vertex.h">
-			<Option target="Release x64" />
+			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Extensions />
 	</Project>
