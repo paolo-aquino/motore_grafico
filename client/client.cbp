@@ -7,9 +7,8 @@
 		<Option compiler="gcc" />
 		<Build>
 			<Target title="Debug x64">
-				<Option output="../Demo/Linux/Debug/Chess" prefix_auto="1" extension_auto="1" />
-				<Option working_dir="../Demo/Linux/Debug/" />
-				<Option object_output="../Demo/Linux/Debug/Library" />
+				<Option output="../demo/linux/debug/Chess" prefix_auto="1" extension_auto="1" />
+				<Option object_output="../demo/linux/debug/library" />
 				<Option deps_output="../Debug/" />
 				<Option external_deps="./Library/libengine.so;" />
 				<Option type="0" />
@@ -31,15 +30,14 @@
 					<Add directory="../dependencies/freeglut/include/" />
 				</Compiler>
 				<Linker>
-					<Add library="./Library/libengine.so" />
+					<Add library="./library/libengine.so" />
 					<Add directory="../dependencies/freeglut/lib/x64/Debug/" />
 					<Add directory="../dependencies/freeimage/lib/x64/Debug/" />
 				</Linker>
 			</Target>
 			<Target title="Release x64">
-				<Option output="../Demo/Linux/Release/Chess" prefix_auto="1" extension_auto="1" />
-				<Option working_dir="../Demo/Linux/Release/" />
-				<Option object_output="../Demo/Linux/Release/Library" />
+				<Option output="../demo/linux/release/Chess" prefix_auto="1" extension_auto="1" />
+				<Option object_output="../demo/linux/release/library" />
 				<Option deps_output="../Release/" />
 				<Option external_deps="./Library/libengine.so;" />
 				<Option type="0" />
@@ -55,7 +53,7 @@
 					<Add directory="../dependencies/freeglut/include/" />
 				</Compiler>
 				<Linker>
-					<Add library="./Library/libengine.so" />
+					<Add library="./library/libengine.so" />
 					<Add directory="../x64/Release/" />
 				</Linker>
 			</Target>

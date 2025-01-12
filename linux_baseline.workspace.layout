@@ -2,5 +2,5 @@
 <CodeBlocks_workspace_layout_file>
 	<FileVersion major="1" minor="0" />
 	<ActiveProject path="client/client.cbp" />
-	<PreferredTarget name="Debug x64" />
+	<PreferredTarget name="Release x64" />
 </CodeBlocks_workspace_layout_file>
