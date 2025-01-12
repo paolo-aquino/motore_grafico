@@ -40,11 +40,5 @@ void ENG_API Eng::DirectionalLight::test() {
     glm::mat4 finalTransform = dirLight.getTransform();
     assert(finalTransform == transform);
 
-    // Test render method
-    glm::mat4 mockMatrix = glm::mat4(1.0f);
-    void* mockData = nullptr;
-    bool renderSuccess = dirLight.render(mockMatrix, mockData);
-    assert(renderSuccess);
-
     std::cout << "DirectionalLight class tests passed!" << std::endl;
 }

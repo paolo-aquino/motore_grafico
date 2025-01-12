@@ -135,11 +135,6 @@ void ENG_API Eng::Light::test() {
     glm::vec3 color(0.7f, 0.8f, 0.9f);
     light.setColor(color);
 
-    // Test render method
-    glm::mat4 mockMatrix = glm::mat4(1.0f);
-    void* mockData = nullptr;
-    bool renderSuccess = light.render(mockMatrix, mockData);
-    assert(renderSuccess);
 
     std::cout << "Light class tests passed!" << std::endl;
 

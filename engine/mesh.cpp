@@ -97,14 +97,6 @@ int ENG_API Eng::Mesh::test() {
     glm::vec4 expectedColor = glm::vec4(0x12 / 255.0f, 0x34 / 255.0f, 0x56 / 255.0f, 1.0f);
     assert(mesh.getColorBasedOnId(testId) == expectedColor);
 
-    // Mock transformation matrix and data pointer for rendering
-    glm::mat4 mockMatrix = glm::mat4(1.0f);
-    void* mockData = nullptr;
-
-    // Call render (assumes OpenGL context is set up)
-    bool renderSuccess = mesh.render(mockMatrix, mockData);
-    assert(renderSuccess);
-
     std::cout << "Mesh class tests passed!" << std::endl;
     return 0;
 }

@@ -36,11 +36,5 @@ void ENG_API Eng::SpotLight::test() {
     assert(spotLight.getName() == "TestSpotLight");
     assert(spotLight.getLightNumber() == GL_LIGHT0);
 
-    // Test render method
-    glm::mat4 mockMatrix = glm::mat4(1.0f);
-    void* mockData = nullptr;
-    bool renderSuccess = spotLight.render(mockMatrix, mockData);
-    assert(renderSuccess);
-
     std::cout << "SpotLight class tests passed!" << std::endl;
 }

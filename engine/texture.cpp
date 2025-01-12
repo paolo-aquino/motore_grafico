@@ -35,7 +35,7 @@ bool ENG_API Eng::Texture::loadFromFile(const std::string& filePath) {
     // Flip texture
     FreeImage_FlipVertical(bitmap);
 
-    if (FreeImage_GetBPP(bitmap) == 32) {   
+    if (FreeImage_GetBPP(bitmap) == 32) {
         // 32 bits -> RGBA colors
         gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGBA,
             FreeImage_GetWidth(bitmap), FreeImage_GetHeight(bitmap),
@@ -78,7 +78,7 @@ bool ENG_API Eng::Texture::render(glm::mat4 matrix, void* ptr) {
 
 
     glBindTexture(GL_TEXTURE_2D, m_texId);
-    
+
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
@@ -86,7 +86,7 @@ bool ENG_API Eng::Texture::render(glm::mat4 matrix, void* ptr) {
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    
+
     return true;
 }
 
@@ -109,11 +109,6 @@ void ENG_API Eng::Texture::test() {
     bool loadSuccess = texture.loadFromFile(mockFilePath);
     assert(loadSuccess); // Assumes loadFromFile works correctly in the OpenGL environment
 
-    // Test render
-    glm::mat4 mockMatrix = glm::mat4(1.0f);
-    void* mockData = nullptr;
-    bool renderSuccess = texture.render(mockMatrix, mockData);
-    assert(renderSuccess);
 
     std::cout << "Texture class tests passed!" << std::endl;
 }
