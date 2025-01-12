@@ -18,7 +18,6 @@
 					<Add option="-Wall" />
 					<Add option="-fPIC" />
 					<Add option="-g" />
-					<Add option="-fPIC" />
 					<Add option="-DFREEGLUT_STATIC" />
 					<Add option="-D_DEBUG" />
 					<Add option="-DENGINE_EXPORTS" />

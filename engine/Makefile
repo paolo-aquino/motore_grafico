@@ -48,7 +48,6 @@ SRCS = engine.cpp \
        list.cpp \
        vertex.cpp \
        ovoReader.cpp \
-       shadow.cpp \
 
 OBJ_DEBUG = $(SRCS:%.cpp=$(OBJDIR_DEBUG)/%.o)
 OBJ_RELEASE = $(SRCS:%.cpp=$(OBJDIR_RELEASE)/%.o)
